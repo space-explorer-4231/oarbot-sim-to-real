@@ -102,6 +102,15 @@ def main():
                     'p95_m':float(torch.quantile(errors[observed],.95)) if bool(observed.any()) else None,
                     'maximum_m':float(errors[observed].max()) if bool(observed.any()) else None,
                     'note':'visible surface estimate versus true cube center; includes sensor noise'}
+                if mode==1:
+                    goal=(core._push_goal-core.scene.env_origins-room.new_tensor(calibration['pos']))@r
+                    error=(room[:,-4:-1]*4-goal).norm(dim=-1)
+                    seen=room[:,-1]>0
+                    snapshot['room_push_goal_center_error_diagnostic']={
+                        'observed_envs':int(seen.sum()),
+                        'median_m':float(error[seen].median()) if bool(seen.any()) else None,
+                        'p95_m':float(torch.quantile(error[seen],.95)) if bool(seen.any()) else None,
+                        'note':'visible marker surface versus desired cube-center goal; marker is 19 mm lower'}
                 modes[str(mode)] = snapshot
                 if args.perception_debug:
                     details=core._vision_diagnostics['room']['blue']

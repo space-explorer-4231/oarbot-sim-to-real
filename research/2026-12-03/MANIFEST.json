@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T20:28:14.655846+00:00",
+  "captured_utc": "2026-12-03T23:19:43.866345+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -263,8 +263,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/check_setup.py",
-      "bytes": 12884,
-      "sha256": "17d7dabe790942a769da68de06b24a849f9fb4616644ce7ec8c85cc37ccd1eaf"
+      "bytes": 13554,
+      "sha256": "56a82a3f8c1a8f540b3445a5953c0d5102d4c4d1ad69623c125398be7d981424"
     },
     {
       "path": "iteration_1_candidate/scripts/kinematics_diagnostic.py",
@@ -300,6 +300,11 @@
       "path": "iteration_1_candidate/scripts/research_play.sh",
       "bytes": 191,
       "sha256": "2e4cf884dd98bb50bd34b9991a05ff5681f761810d7bf84f1e70b72a78a32f3b"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/research_session.py",
+      "bytes": 7369,
+      "sha256": "28e088230f185bfe79ff132ffbcaff36ec636dc29ba83fd78de23f600c158592"
     },
     {
       "path": "iteration_1_candidate/scripts/research_train.sh",
@@ -544,7 +549,7 @@
     {
       "path": "results/validation.json",
       "bytes": 493,
-      "sha256": "f425185f4b1face12e0270c4d71751655d80c52a3205c313714d26d5b8c24e18"
+      "sha256": "d573a2b8bcb7128ac7275a83fb270b5a236daa5d1c8e33aef545fd5c5e5ccf43"
     }
   ]
 }
