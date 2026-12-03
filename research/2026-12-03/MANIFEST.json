@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T17:39:08.361197+00:00",
+  "captured_utc": "2026-12-03T17:42:51.215249+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -10,6 +10,11 @@
       "path": "analyze_episodes.py",
       "bytes": 5188,
       "sha256": "b6605b5ab093bee6704e9424d50b73b318a2dad8e980afc1ec9d6f3a081bf8fc"
+    },
+    {
+      "path": "analyze_full_scalars.py",
+      "bytes": 2095,
+      "sha256": "be65f747526954958acf7373c0bb93b0acef488045481c4c6748abbfc1b01a60"
     },
     {
       "path": "audit_camera_geometry.py",
@@ -127,6 +132,16 @@
       "sha256": "0a105dea9b4acd5a505913654191980678e8587475806efd72bb76ee43bb7222"
     },
     {
+      "path": "results/baseline_full_scalars.csv",
+      "bytes": 247798,
+      "sha256": "85c5f9547ee68c8b7813d159202dd9c2f66b1db7137f02110d89d3ef0fe23a23"
+    },
+    {
+      "path": "results/baseline_full_scalars.png",
+      "bytes": 145660,
+      "sha256": "7cc995f6ac348e133d4720ec8dd67cc97de0dce43759625b02d32eb89dedf136"
+    },
+    {
       "path": "results/camera_geometry.json",
       "bytes": 2576,
       "sha256": "874f1f85743f41d5a509181121f1771188b8b04abfe29520c4229300e2fc0622"
@@ -193,8 +208,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/physics_diagnostic.py",
-      "bytes": 13906,
-      "sha256": "b4a1fa611a3098ac698ba83fe46ecb0a3e59125f2358fc71a0cf6f6cec4abab0"
+      "bytes": 14839,
+      "sha256": "042ea46ff7909fad0d4d631ce108a31f158050dfeb96221ac58ee890cc2a88e0"
     },
     {
       "path": "iteration_1_candidate/scripts/play.sh",
@@ -459,7 +474,7 @@
     {
       "path": "results/validation.json",
       "bytes": 492,
-      "sha256": "2149cc22d370edf41f31df5aa047eb77fd46d08afec10f4bc5e3afe09ba4a2af"
+      "sha256": "2fc4210b1f7ff5112d1bfc48a896ebc5f01d1b96d84645e3ba1267bebad4aa16"
     }
   ]
 }

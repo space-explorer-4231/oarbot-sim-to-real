@@ -151,9 +151,22 @@ def main():
                 camera=core.scene[device+'_depth']
                 actual=quat_apply_inverse(tensor(camera.data.quat_w_ros),
                     cube-tensor(camera.data.pos_w))[0]
+                api_actual=actual.clone()
+                if device=='wrist':
+                    # Native camera Xform metadata can lag Fabric articulation
+                    # transforms. Derive diagnostic truth from the live wrist
+                    # link and the fixed authored mount instead.
+                    wrist=tensor(robot.data.body_link_pose_w)[0,wrist_id]
+                    rw=sensors._rotation(wrist[3:],core.device)
+                    mount=sensors.CALIBRATION['wrist']['depth']
+                    rc=rw@sensors._rotation(mount['quat_xyzw'],core.device)@torch.diag(wrist.new_tensor([1.,-1.,-1.]))
+                    pc=wrist[:3]+rw@wrist.new_tensor(mount['pos'])
+                    actual=(cube[0]-pc)@rc
                 estimated=feature[0,-8:-5]*4
                 conf=float(feature[0,-5])
                 row['cameras'][device]={'true_cube_optical_m':actual.cpu().tolist(),
+                    'camera_api_cube_optical_m':api_actual.cpu().tolist(),
+                    'diagnostic_truth_source':'live wrist link plus fixed mount' if device=='wrist' else 'static room camera',
                     'depth_K':tensor(camera.data.intrinsic_matrices)[0].cpu().tolist(),
                     'rgb_K':tensor(core.scene[device+'_rgb'].data.intrinsic_matrices)[0].cpu().tolist(),
                     'estimated_blue_optical_m':estimated.cpu().tolist(),
