@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {ROOT/'scripts'/name for name in (
-    'view.py', 'check_setup.py', 'evaluate.py', 'rsl_rl/train.py', 'rsl_rl/play.py')}
+    'view.py', 'check_setup.py', 'physics_diagnostic.py', 'evaluate.py', 'rsl_rl/train.py', 'rsl_rl/play.py')}
 
 def active_tasks():
     found = []

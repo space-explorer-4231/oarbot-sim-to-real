@@ -279,12 +279,16 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             # load previously trained model
             saved_info = runner.load(resume_path)
             validate_policy_contract(env_cfg,saved_info)
+            if getattr(env_cfg,'policy_contract_version',0):
+                # RSL-RL 5.0.1 stores the just-completed iteration and starts
+                # learn() at that number. Advance it before collecting new data.
+                runner.current_learning_iteration+=1
             if hasattr(env.unwrapped, '_success_curriculum'):
                 if not isinstance(saved_info, dict) or 'oarbot_curriculum' not in saved_info:
                     raise ValueError('Research resume requires a checkpoint with curriculum evidence. Start a fresh research run.')
                 env.unwrapped._success_curriculum.load_state_dict(saved_info['oarbot_curriculum'])
             env.unwrapped.common_step_counter = saved_info.get('oarbot_control_step',
-                (runner.current_learning_iteration+1)*agent_cfg.num_steps_per_env) if isinstance(saved_info,dict) else 0
+                runner.current_learning_iteration*agent_cfg.num_steps_per_env) if isinstance(saved_info,dict) else 0
             with torch.inference_mode():
                 env.reset()
 

@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T17:54:25.690845+00:00",
+  "captured_utc": "2026-12-03T20:10:40.163326+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -37,6 +37,11 @@
       "sha256": "28667059b09c96b3930a1e661ec4a3589c178f088620565cfb13f5eed3466605"
     },
     {
+      "path": "fit_world_model.py",
+      "bytes": 8281,
+      "sha256": "820725c39a07fab56a7b9a0dc93732f7bfbed2a01cd4474d85dfb32576bc5264"
+    },
+    {
       "path": "inspect_saved_run.py",
       "bytes": 5600,
       "sha256": "ac747403a75ffa3623a4d19892d540e368bbb37fb3c62d627627c3d67383cfcd"
@@ -53,8 +58,8 @@
     },
     {
       "path": "research_findings.tex",
-      "bytes": 25417,
-      "sha256": "1ebbe907aa12eef276e070e282ed6715ebe36add4f9775f4bd0f0a22daf1f54a"
+      "bytes": 26563,
+      "sha256": "0e37beece6870a10599429f3a87fc7e54b805afdc9570bede29264dfa853a5e4"
     },
     {
       "path": "SOURCES.json",
@@ -90,6 +95,11 @@
       "path": "test_vision_targets.py",
       "bytes": 1885,
       "sha256": "48e4e6563e71c55a18375370199e8d5431a6e92bc562e2a2b591050da91584b5"
+    },
+    {
+      "path": "test_world_model.py",
+      "bytes": 1212,
+      "sha256": "563af08a21f2af88f32e9030073bc91fa938953ac456b7440e7692b5df4325c6"
     },
     {
       "path": "iteration_1_candidate/.gitignore",
@@ -222,6 +232,11 @@
       "sha256": "631510e6e40acb0d5ece7ff3fa4c7c970b7d8c0f87d1e710d453f9362a7eaaea"
     },
     {
+      "path": "iteration_1_candidate/scripts/benchmark_scaling.py",
+      "bytes": 3922,
+      "sha256": "bb4abe83439de33db9e659df3b51075bc79cfd6294cc480a05a4ef4d8f3f1258"
+    },
+    {
       "path": "iteration_1_candidate/scripts/check_setup.py",
       "bytes": 11168,
       "sha256": "5eeb3a2411d24d8c49f37251c9c97c7021252bc6bc8f94b42235c97812b4759c"
@@ -253,8 +268,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/processes.py",
-      "bytes": 2384,
-      "sha256": "bde5c5c8e49f47d3cca861c71517ad626bd356e5036127048e8bd604bee0b269"
+      "bytes": 2409,
+      "sha256": "b2ae6de14dd818a155f7085531ca132979e54444db143d2694165d70ed59593c"
     },
     {
       "path": "iteration_1_candidate/scripts/research_play.sh",
@@ -278,8 +293,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/start_overnight.py",
-      "bytes": 2367,
-      "sha256": "e7ddba69ef1d30c7cc18c1fd0b6999d485e19a0eddb2f49e7aa8b5331c2466e4"
+      "bytes": 2662,
+      "sha256": "a4a7ca64341c1e392531303fbee4ad68c80769837c9442d2e6e955507ad13904"
     },
     {
       "path": "iteration_1_candidate/scripts/status.py",
@@ -333,8 +348,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/rsl_rl/train.py",
-      "bytes": 15916,
-      "sha256": "0f052becf192d51c4a9a5f969e6aa900fc0158c0be3850a99bc6b8732fda8fae"
+      "bytes": 16185,
+      "sha256": "5e22cce3bb927a43ec2eac47cc6923e758e504b08bfc5ebadf0dd5de0e91b2fd"
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/pyproject.toml",
@@ -504,7 +519,7 @@
     {
       "path": "results/validation.json",
       "bytes": 493,
-      "sha256": "443900b6effd8288970374c20408927dabee9eb975c12ae934519eb1fc7a3771"
+      "sha256": "fad1fed198e8ce4f297e524b78363a96785f315d26571a6a561f27ace56a4ba2"
     }
   ]
 }

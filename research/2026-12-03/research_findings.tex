@@ -299,7 +299,7 @@ stages cannot promote the next stage. Thresholds are project choices.
 \item \textbf{Logging:} episodes retain their starting stage. Curriculum evidence
 is stored with research checkpoints so a resumed policy does not silently inherit
 the evidence of a newer checkpoint.
-\item \textbf{Offline validation:} 18 regression checks passed across reference
+\item \textbf{Offline validation:} 22 regression checks passed across reference
 reversals and stops, position tracking, per-environment resets, action routing,
 observation shape, legacy compatibility, curriculum and episode filtering.
 These tests use numerical and fake-asset interfaces; the separate native
@@ -309,6 +309,13 @@ learning result and its checkpoints are incompatible with the revised mapping.
 Checkpoint contracts now reject changed action/sensor meanings even when tensor
 dimensions happen to match.
 \end{itemize}
+
+The final combined task also passed a 64-arena native control check: all six
+arm joints responded, fingers reopened, and mecanum lateral/turning motion was
+measured. Two 64-step sampling segments collected 8,192 transitions in 21.13 s
+(about 388 transitions/s), excluding resets, initialization, extra joint tests
+and PPO optimization. Peak process RSS was 10.09 GiB, not total unified GPU
+allocation. These short scripted timings do not establish 1,000-arena throughput.
 
 For nominal angle $q_0$, limits $l,h$, local scale $s=0.5$, and
 $s_+=\min(s,h-q_0)$, $s_-=\min(s,q_0-l)$, the position mapping is
@@ -362,6 +369,16 @@ This is BPTT. The real simulator need not be differentiable. SuperMimic uses
 $H=32$ imagined steps and an 8-step world-model fitting window; those settings
 do not by themselves create a reliable world model for contacts or occlusion.
 No OARBot world-model/BPTT training result is available in this audit.
+
+An optional recorder now saves unstacked camera/internal features, clipped
+normalized actions, rewards, episode IDs and sensor-frame IDs. Terminal
+\texttt{next\_observation} values are auto-reset observations and explicitly
+masked out of dynamics training. The compact prediction prototype uses an MLP
+residual model, not SuperMimic's exact architecture. It fits eight-step windows
+and measures 1-, 8- and 32-step errors against persistence and an action-ignorant
+model on separate episodes. A two-environment, 384-transition recording passed
+the software smoke check; it is far too small to establish model accuracy.
+No actor is optimized through this unvalidated model.
 
 \begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
 Order & Experiment and pass condition\\\midrule
