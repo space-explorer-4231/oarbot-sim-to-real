@@ -12,6 +12,7 @@ def policy_contract(cfg):
         'yaw_rate':cfg.actions.whole_body.yaw_rate,
         'targets':getattr(cfg,'vision_target_mapping','legacy'),
         'fresh_camera_history':getattr(cfg,'fresh_camera_history',False),
+        'actuator_calibration':'hidden_after_reference_v1' if getattr(cfg,'research_controls',False) else 'legacy',
         'cameras':{name:[getattr(cfg.scene,name).width,getattr(cfg.scene,name).height,
                          getattr(cfg.scene,name).update_period]
                    for name in ('room_rgb','room_depth','wrist_rgb','wrist_depth')}}

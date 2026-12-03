@@ -99,7 +99,12 @@ def _camera_frame(env, device_name, near, far):
     rgb_grid = F.interpolate(rgb.permute(0, 3, 1, 2), size=(9, 16), mode='area').flatten(1)
     if getattr(env.cfg,'vision_target_mapping','legacy')=='hsv_component_v1':
         from .vision_targets import hsv_targets
-        targets=hsv_targets(rgb,in_rgb,ru,rv,color_valid,kr,r,translation)
+        debug=getattr(env.cfg,'vision_diagnostics',False)
+        targets=hsv_targets(rgb,in_rgb,ru,rv,color_valid,kr,r,translation,diagnostics=debug)
+        if debug:
+            targets,details=targets
+            if not hasattr(env,'_vision_diagnostics'):env._vision_diagnostics={}
+            env._vision_diagnostics[device_name]=details
         return torch.cat((cloud,rgb_grid,targets),-1).nan_to_num(0,posinf=0,neginf=0)
     blue = color_valid & (registered[..., 2] > registered[..., 0]+0.04) & (registered[..., 2] > registered[..., 1]+0.02)
     green = color_valid & (registered[..., 1] > registered[..., 0]+0.04) & (registered[..., 1] > registered[..., 2]+0.02)

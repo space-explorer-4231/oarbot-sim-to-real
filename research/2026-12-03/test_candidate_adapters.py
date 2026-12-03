@@ -117,5 +117,16 @@ class AdapterTests(unittest.TestCase):
         torch.testing.assert_close(term._arm,start+term.arm_speed/60)
         self.assertEqual(sensors.internal_sensors(env).shape[-1],62)
 
+    def test_hidden_actuator_offset_cannot_enter_actor_controller_memory(self):
+        env,asset,term=make();other,other_asset,other_term=make()
+        env._joint_bias.fill_(.01);other._joint_bias.fill_(-.01)
+        action=torch.full((4,12),.3)
+        for _ in range(20):
+            term.process_actions(action);other_term.process_actions(action)
+        torch.testing.assert_close(sensors.internal_sensors(env),sensors.internal_sensors(other))
+        term.apply_actions();other_term.apply_actions()
+        positive=asset.commands[1][1]['target'];negative=other_asset.commands[1][1]['target']
+        torch.testing.assert_close(positive-negative,torch.full_like(positive,.02))
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

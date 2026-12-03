@@ -272,6 +272,12 @@ wrist diagnostic truth was therefore reconstructed independently from the live
 tool/wrist transform and the fixed mount. Original metadata-based wrist error
 comparisons were invalid and are not treated as perception evidence.
 
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{results/scripted_physics_v2.png}
+\caption{Measured scripted base motion, physical cube lift/release and arm tracking.
+The diagnostic uses privileged state and is not a learned policy.}
+\end{figure}
+
 \section{Experimental code and evidence limits}
 The separate \texttt{iteration\_1\_candidate} project preserves the archived
 baseline task and adds opt-in Controls, Gated, Progress and combined Research
@@ -299,7 +305,7 @@ stages cannot promote the next stage. Thresholds are project choices.
 \item \textbf{Logging:} episodes retain their starting stage. Curriculum evidence
 is stored with research checkpoints so a resumed policy does not silently inherit
 the evidence of a newer checkpoint.
-\item \textbf{Offline validation:} 22 regression checks passed across reference
+\item \textbf{Offline validation:} 23 regression checks passed across reference
 reversals and stops, position tracking, per-environment resets, action routing,
 observation shape, legacy compatibility, curriculum and episode filtering.
 These tests use numerical and fake-asset interfaces; the separate native
@@ -327,8 +333,9 @@ s_-a+(q_0-l-s_-)a^3,& a<0.
 \end{cases}
 \]
 Thus $a=0$ means the ready pose and $a=\pm1$ reaches each practical limit.
-Calibration perturbations are then applied to actuator references separately
-from sensor bias. This mapping is a project design choice, not copied from a paper.
+Unknown actuator offsets are applied after the nominal reference generator;
+their sampled values do not enter the actor through controller-memory fields.
+Encoder bias is configured separately. This mapping is a project design choice, not copied from a paper.
 
 The command generator uses $q_{t+1}=q_t+\Delta t\,v_{t+1}$. For positive speed
 $v$ and acceleration limit $a$, let $k=\lceil v/(a\Delta t)\rceil$. Its discrete
@@ -422,8 +429,8 @@ Collision penalties are not that safety filter, and it would not provide an
 unconditional physical safety guarantee. No real robot was commanded in this work.
 
 \section{Compute implication}
-At the last supplied snapshot, even eliminating the entire 0.535 s PPO optimizer
-time would improve an update by only about $17.91/(17.91-0.535)=1.031\times$.
+At the final recovered update, even eliminating the entire 0.517 s PPO optimizer
+time would improve an update by only about $18.464/(18.464-0.517)=1.029\times$.
 This does not bound a model-based method that reduces expensive simulator data
 collection. It explains why simply replacing the optimizer is insufficient.
 

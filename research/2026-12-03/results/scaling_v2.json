@@ -1,0 +1,246 @@
+{
+  "captured_utc": "2026-12-03T20:12:07.494067+00:00",
+  "task": "Oarbot-Iteration1-Research-v0",
+  "classification": "scripted camera sampling; no PPO optimizer",
+  "steps_per_mode": 32,
+  "memory_reserve_gib": 20,
+  "rows": [
+    {
+      "num_envs": 16,
+      "exit_code": 0,
+      "stop_reason": null,
+      "total_wall_seconds": 29.02208791812882,
+      "minimum_system_available_gib": 106.07984161376953,
+      "rollout_wall_seconds": 9.240108031081036,
+      "transitions": 1024,
+      "transitions_per_second": 110.82121513683194,
+      "process_peak_rss_gib": 8.21426773071289,
+      "camera_outputs": {
+        "room_rgb": {
+          "shape": [
+            16,
+            180,
+            320,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 190.62567138671875
+        },
+        "room_depth": {
+          "shape": [
+            16,
+            144,
+            160,
+            1
+          ],
+          "fov_deg": [
+            75.0,
+            69.25747680664062
+          ],
+          "valid_depth_fraction": 0.36689454317092896
+        },
+        "wrist_rgb": {
+          "shape": [
+            16,
+            90,
+            160,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 164.38446044921875
+        },
+        "wrist_depth": {
+          "shape": [
+            16,
+            128,
+            128,
+            1
+          ],
+          "fov_deg": [
+            120.00000762939453,
+            120.00000762939453
+          ],
+          "valid_depth_fraction": 0.9067726135253906
+        }
+      },
+      "visible_fractions": {
+        "0": {
+          "room_blue_visible_fraction": 0.8125,
+          "room_green_visible_fraction": 0.25,
+          "wrist_blue_visible_fraction": 0.0,
+          "wrist_green_visible_fraction": 0.0
+        },
+        "1": {
+          "room_blue_visible_fraction": 0.875,
+          "room_green_visible_fraction": 0.875,
+          "wrist_blue_visible_fraction": 0.0,
+          "wrist_green_visible_fraction": 0.0
+        }
+      }
+    },
+    {
+      "num_envs": 100,
+      "exit_code": 0,
+      "stop_reason": null,
+      "total_wall_seconds": 71.05192096694373,
+      "minimum_system_available_gib": 99.88833999633789,
+      "rollout_wall_seconds": 11.75013824319467,
+      "transitions": 6400,
+      "transitions_per_second": 544.6744427629768,
+      "process_peak_rss_gib": 11.434215545654297,
+      "camera_outputs": {
+        "room_rgb": {
+          "shape": [
+            100,
+            180,
+            320,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 194.57302856445312
+        },
+        "room_depth": {
+          "shape": [
+            100,
+            144,
+            160,
+            1
+          ],
+          "fov_deg": [
+            75.0,
+            69.25747680664062
+          ],
+          "valid_depth_fraction": 0.3662795126438141
+        },
+        "wrist_rgb": {
+          "shape": [
+            100,
+            90,
+            160,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 164.3926239013672
+        },
+        "wrist_depth": {
+          "shape": [
+            100,
+            128,
+            128,
+            1
+          ],
+          "fov_deg": [
+            120.00000762939453,
+            120.00000762939453
+          ],
+          "valid_depth_fraction": 0.9068206548690796
+        }
+      },
+      "visible_fractions": {
+        "0": {
+          "room_blue_visible_fraction": 0.7699999809265137,
+          "room_green_visible_fraction": 0.09999999403953552,
+          "wrist_blue_visible_fraction": 0.009999999776482582,
+          "wrist_green_visible_fraction": 0.0
+        },
+        "1": {
+          "room_blue_visible_fraction": 0.75,
+          "room_green_visible_fraction": 0.9899999499320984,
+          "wrist_blue_visible_fraction": 0.0,
+          "wrist_green_visible_fraction": 0.0
+        }
+      }
+    },
+    {
+      "num_envs": 1000,
+      "exit_code": 0,
+      "stop_reason": null,
+      "total_wall_seconds": 633.8997590430081,
+      "minimum_system_available_gib": 28.19826889038086,
+      "rollout_wall_seconds": 70.32697225408629,
+      "transitions": 64000,
+      "transitions_per_second": 910.0349119079464,
+      "process_peak_rss_gib": 50.95735549926758,
+      "camera_outputs": {
+        "room_rgb": {
+          "shape": [
+            1000,
+            180,
+            320,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 201.02978515625
+        },
+        "room_depth": {
+          "shape": [
+            1000,
+            144,
+            160,
+            1
+          ],
+          "fov_deg": [
+            75.0,
+            69.25747680664062
+          ],
+          "valid_depth_fraction": 0.3666859269142151
+        },
+        "wrist_rgb": {
+          "shape": [
+            1000,
+            90,
+            160,
+            3
+          ],
+          "fov_deg": [
+            90.0,
+            58.715511322021484
+          ],
+          "mean_rgb": 164.00035095214844
+        },
+        "wrist_depth": {
+          "shape": [
+            1000,
+            128,
+            128,
+            1
+          ],
+          "fov_deg": [
+            120.00000762939453,
+            120.00000762939453
+          ],
+          "valid_depth_fraction": 0.9064692854881287
+        }
+      },
+      "visible_fractions": {
+        "0": {
+          "room_blue_visible_fraction": 0.6580000519752502,
+          "room_green_visible_fraction": 0.0,
+          "wrist_blue_visible_fraction": 0.00800000037997961,
+          "wrist_green_visible_fraction": 0.0
+        },
+        "1": {
+          "room_blue_visible_fraction": 0.5870000123977661,
+          "room_green_visible_fraction": 0.9690000414848328,
+          "wrist_blue_visible_fraction": 0.006000000052154064,
+          "wrist_green_visible_fraction": 0.0
+        }
+      }
+    }
+  ]
+}

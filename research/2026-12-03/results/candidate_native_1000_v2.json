@@ -1,0 +1,103 @@
+{
+  "num_envs": 1000,
+  "action_shape": [
+    1000,
+    12
+  ],
+  "observation_shape": [
+    1000,
+    16104
+  ],
+  "actor_state_audit": true,
+  "modes": {
+    "0": {
+      "mode": "lift",
+      "finite": true,
+      "observed_modes": [
+        0
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.040543414652347565,
+      "room_blue_visible_fraction": 0.6580000519752502,
+      "room_green_visible_fraction": 0.0,
+      "wrist_blue_visible_fraction": 0.00800000037997961,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 36.92903487896547
+    },
+    "1": {
+      "mode": "push",
+      "finite": true,
+      "observed_modes": [
+        1
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.04055100679397583,
+      "room_blue_visible_fraction": 0.5870000123977661,
+      "room_green_visible_fraction": 0.9690000414848328,
+      "wrist_blue_visible_fraction": 0.006000000052154064,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 33.39793737512082
+    }
+  },
+  "camera_outputs": {
+    "room_rgb": {
+      "shape": [
+        1000,
+        180,
+        320,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 201.02978515625
+    },
+    "room_depth": {
+      "shape": [
+        1000,
+        144,
+        160,
+        1
+      ],
+      "fov_deg": [
+        75.0,
+        69.25747680664062
+      ],
+      "valid_depth_fraction": 0.3666859269142151
+    },
+    "wrist_rgb": {
+      "shape": [
+        1000,
+        90,
+        160,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 164.00035095214844
+    },
+    "wrist_depth": {
+      "shape": [
+        1000,
+        128,
+        128,
+        1
+      ],
+      "fov_deg": [
+        120.00000762939453,
+        120.00000762939453
+      ],
+      "valid_depth_fraction": 0.9064692854881287
+    }
+  },
+  "reset_image_change": 5.453038215637207,
+  "transitions": 64000,
+  "wall_seconds": 83.72350616799667,
+  "rollout_wall_seconds": 70.32697225408629,
+  "peak_process_rss_gib": 50.95735549926758,
+  "ppo_updates": 0,
+  "control_check": {}
+}

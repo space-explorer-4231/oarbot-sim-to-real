@@ -1,10 +1,14 @@
 # Iteration 1: OARBot whole-body PPO
 
 **December 3 research candidate:** this copy adds experimental Controls, Gated,
-Progress and combined Research task variants. They have passed offline adapter
-tests and still require native simulator validation. See
-[candidate notes](CANDIDATE_NOTES.txt). The November 23 checks described below
-belong to the archived baseline, and do not validate these new variants.
+Progress and combined Research task variants. The combined task passed native
+64-arena controls, scripted grasp/lift/release, PPO save/resume and policy replay.
+These checks establish execution and scripted feasibility, not learned success.
+See [current candidate notes](CANDIDATE_NOTES.txt) and the
+[current research note](../research_findings.pdf).
+The detailed November 23 settings/evidence below describe the archived baseline;
+the candidate notes and research note specify the experimental differences.
+Default launch wrappers in this candidate now select the combined Research task.
 
 **What you are watching:** copies of the same mobile robot practice in separate
 arenas. Every copy has a table, blue cube, one orange obstacle, two RGB-D camera

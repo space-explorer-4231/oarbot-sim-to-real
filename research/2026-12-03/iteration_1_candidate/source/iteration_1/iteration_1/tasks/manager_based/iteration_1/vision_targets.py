@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 
-def hsv_targets(rgb, xyz_rgb, registered_u, registered_v, valid, kr, rotation, translation):
+def hsv_targets(rgb, xyz_rgb, registered_u, registered_v, valid, kr, rotation, translation,diagnostics=False):
     """Return blue/green XYZ in depth optical coordinates and confidence.
 
     RGB is [N,H,W,3] in [0,1]. xyz_rgb and registration are on the depth grid.
@@ -17,7 +17,7 @@ def hsv_targets(rgb, xyz_rgb, registered_u, registered_v, valid, kr, rotation, t
     Missing depth produces zero confidence rather than a fabricated location.
     """
     pixels=(rgb.detach().clamp(0,1)*255).byte().cpu().numpy()
-    results=[]
+    results=[];details=[]
     # The rendered green goal is deliberately translucent/pale (S about 40-72).
     # Blue remains saturated; independent thresholds avoid widening its mask.
     for lower,upper in (((100,128,38),(135,255,255)),((45,40,38),(90,255,255))):
@@ -52,4 +52,8 @@ def hsv_targets(rgb, xyz_rgb, registered_u, registered_v, valid, kr, rotation, t
         xyz=torch.where(found[:,None],xyz,torch.zeros_like(xyz))
         confidence=(area/8).clamp(0,1)*found.float()
         results.extend((xyz/4.,confidence[:,None]))
-    return torch.cat(results,-1)
+        if diagnostics:
+            details.append({'component_area_rgb':areas,
+                            'valid_depth_samples':support.sum((1,2)).cpu().tolist()})
+    result=torch.cat(results,-1)
+    return (result,dict(zip(('blue','green'),details))) if diagnostics else result

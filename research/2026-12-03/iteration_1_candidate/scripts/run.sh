@@ -15,10 +15,10 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 case "$mode" in
-  train) entry="$project/scripts/rsl_rl/train.py"; task=Oarbot-Iteration1-Mobile-v0; count=101 ;;
-  view) entry="$project/scripts/view.py"; task=Oarbot-Iteration1-Mobile-v0; count=1; watch=1 ;;
-  play) entry="$project/scripts/rsl_rl/play.py"; task=Oarbot-Iteration1-Mobile-Eval-v0; count=8; watch=1 ;;
-  check) entry="$project/scripts/check_setup.py"; task=Oarbot-Iteration1-Mobile-v0; count=4 ;;
+  train) entry="$project/scripts/rsl_rl/train.py"; task=Oarbot-Iteration1-Research-v0; count=100 ;;
+  view) entry="$project/scripts/view.py"; task=Oarbot-Iteration1-Research-v0; count=1; watch=1 ;;
+  play) entry="$project/scripts/rsl_rl/play.py"; task=Oarbot-Iteration1-Research-Eval-v0; count=8; watch=1 ;;
+  check) entry="$project/scripts/check_setup.py"; task=Oarbot-Iteration1-Research-v0; count=4 ;;
   physics) entry="$project/scripts/physics_diagnostic.py"; task=Oarbot-Iteration1-Research-v0; count=1 ;;
   *) echo "Unknown mode: $mode"; exit 2 ;;
 esac

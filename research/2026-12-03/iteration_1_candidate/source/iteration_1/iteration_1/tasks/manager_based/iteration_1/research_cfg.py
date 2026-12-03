@@ -14,7 +14,7 @@ class ResearchRewardsCfg(RewardsCfg):
 
 @configclass
 class ResearchEnvCfg(Iteration1EnvCfg):
-    policy_contract_version: int = 2
+    policy_contract_version: int = 3
     research_controls: bool = True
     success_gated_curriculum: bool = True
     curriculum_min_episodes: int = 50
@@ -24,6 +24,7 @@ class ResearchEnvCfg(Iteration1EnvCfg):
     arm_action_mapping: str = 'ready_centered_cubic_v1'
     vision_target_mapping: str = 'hsv_component_v1'
     fresh_camera_history: bool = True
+    vision_diagnostics: bool = False
     encoder_bias_range: float = 0.
     rewards: ResearchRewardsCfg = ResearchRewardsCfg()
 
@@ -43,6 +44,22 @@ class ResearchEvalEnvCfg(ResearchEnvCfg):
         self.eval_mode = True
         self.seed = 1042
         self.scene.num_envs = 8
+
+
+@configclass
+class HighResResearchEnvCfg(ResearchEnvCfg):
+    """Same observations/actions, more pixels on a 4-cm cube at about 3 m."""
+    def __post_init__(self):
+        super().__post_init__()
+        self.scene.room_rgb.width=640;self.scene.room_rgb.height=360
+        self.scene.room_depth.width=320;self.scene.room_depth.height=288
+
+
+@configclass
+class HighResResearchEvalEnvCfg(HighResResearchEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        self.eval_mode=True;self.seed=1042;self.scene.num_envs=8
 
 
 @configclass

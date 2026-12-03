@@ -65,7 +65,7 @@ class WholeBodyAction(ActionTerm):
             # Start exploration about the ready pose while retaining the full
             # configured joint range through smooth cubic tails.
             desired = centered_joint_target(a[:,3:9],self._nominal,self.lo,self.hi,
-                self._env.cfg.arm_local_action_scale)+self._env._joint_bias
+                self._env.cfg.arm_local_action_scale)
             self._arm.copy_(self._arm_reference.position(desired))
         else:
             self._arm[self._init] = q[self._init]
@@ -86,7 +86,9 @@ class WholeBodyAction(ActionTerm):
     def apply_actions(self):
         self._asset.set_joint_velocity_target_index(target=self._wheel, joint_ids=self.wheel_ids)
         self._asset.set_joint_position_target_index(
-            target=self._arm if self.research else (self._arm+self._env._joint_bias).clamp(self.lo, self.hi),
+            # Unknown actuator calibration acts after the controller reference.
+            # Its sampled offset must not leak through actor controller memory.
+            target=(self._arm+self._env._joint_bias).clamp(self.lo, self.hi),
             joint_ids=self.arm_ids)
         self._asset.set_joint_position_target_index(target=self._finger, joint_ids=self.finger_ids)
 

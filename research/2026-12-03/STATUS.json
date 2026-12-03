@@ -4,33 +4,34 @@
   "baseline_preserved": true,
   "live_server_authentication": "connected successfully with a longer authentication timeout; server GPU idle and 118 GiB RAM available at initial inspection",
   "completed": [
-    "Reviewed all three supplied papers against the archived task",
-    "Inspected pinned RPI MoveIt joint limits and legacy ROS controller",
-    "Recovered 24 historical training metric snapshots",
-    "Computed wrist-camera pre-grasp projection and configured depth blind region",
-    "Audited reward, discount, curriculum, action integration and collection cost",
-    "Implemented isolated Controls, Gated, Progress and combined candidate variants",
-    "Passed 14 offline numerical/adapter/analysis regression checks",
-    "Prepared read-only full-run audit and episode-analysis tools",
-    "Retrieved full baseline logs: 973 complete episodes and zero successes",
-    "Passed native four-environment sensor/control smoke check",
-    "Completed native three-update PPO smoke training and saved checkpoints"
+    "Reviewed all three supplied papers and pinned lab MoveIt/controller sources",
+    "Retrieved the complete historical run: 193 updates, 973 complete episodes, zero successes",
+    "Preserved the original production project, assets and checkpoints",
+    "Deployed an isolated research candidate with controls, curriculum, reward and perception changes",
+    "Passed native 64-arena forward/lateral/yaw, six-joint and gripper checks",
+    "Scripted contact grasp lifted cube 20.09 cm; success first held at 11.75 simulated seconds",
+    "Confirmed wrist close-range blind region and corrected stale pose-metadata comparisons",
+    "Measured one-frame room target error reduction from 10.40 to 2.96 cm",
+    "Passed PPO save, resume and 64-step held-out policy replay execution checks",
+    "Integrated reset-safe camera/internal transition recording",
+    "Implemented an offline world-model prediction prototype and episode-split validation",
+    "Published source, plots, mathematical report and attribution on the research branch"
   ],
   "pending": [
-    "Inspect current server resources, guidance and source changes",
-    "Validate candidate against installed native Isaac APIs and actual physics",
-    "Render and verify camera geometry findings",
-    "Run scripted controllability/contact tests in current task",
-    "Benchmark camera-equipped environment scaling",
-    "Train and evaluate candidate PPO policies",
-    "Collect model data and validate a differentiable world model",
-    "Run matched PPO versus world-model/BPTT comparison",
-    "Learned reachability safety filter and physical robot transfer"
+    "Longer candidate PPO run and complete held-out episode evaluation",
+    "World-model validation on adequate independent trajectories",
+    "Matched PPO versus world-model/BPTT policy comparison",
+    "Learned safety filtering and physical robot transfer"
   ],
   "claims_not_established": [
     "Reliable learned whole-body grasping",
     "Improved held-out task success from these revisions",
     "1000-environment camera-equipped training performance",
     "BPTT speedup or real-robot transfer"
+  ],
+  "as_of": "2026-12-03T15:17:00-05:00",
+  "in_progress": [
+    "Sequential camera-equipped scaling benchmark at 16, 100 and 1000 arenas",
+    "Final calibration-input isolation fix and checkpoint compatibility revision"
   ]
 }

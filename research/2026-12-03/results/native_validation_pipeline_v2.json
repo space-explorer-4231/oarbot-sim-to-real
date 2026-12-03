@@ -1,0 +1,22 @@
+{
+  "started_unix": 1796328670.2205548,
+  "stages": [
+    {
+      "name": "resume_contract_v2",
+      "exit_code": 0,
+      "ended_unix": 1796328704.111015
+    },
+    {
+      "name": "play_contract_v2",
+      "exit_code": 0,
+      "ended_unix": 1796328727.443989
+    },
+    {
+      "name": "scaling",
+      "exit_code": 0,
+      "ended_unix": 1796329461.4735112
+    }
+  ],
+  "running": null,
+  "completed": true
+}

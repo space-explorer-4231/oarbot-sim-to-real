@@ -17,6 +17,7 @@ parser.add_argument('--task', default='Oarbot-Iteration1-Mobile-v0')
 parser.add_argument('--num_envs', type=int, default=4)
 parser.add_argument('--steps', type=int, default=64)
 parser.add_argument('--control_check', action='store_true')
+parser.add_argument('--perception_debug',action='store_true')
 add_launcher_args(parser)
 args, remaining = setup_preset_cli(parser)
 sys.argv = [sys.argv[0]]+remaining
@@ -41,6 +42,7 @@ def main():
     cfg.scene.num_envs = args.num_envs
     cfg.curriculum_stage_override = 2
     cfg.seed = 42
+    cfg.vision_diagnostics=args.perception_debug
     cfg.log_dir = str(root/'logs/setup_check')
     with launch_simulation(cfg, args):
         env = gym.make(args.task, cfg=cfg)
@@ -86,7 +88,27 @@ def main():
                     snapshot[device+'_blue_visible_fraction'] = float((features[:, -5]>0).float().mean().item())
                     snapshot[device+'_green_visible_fraction'] = float((features[:, -1]>0).float().mean().item())
                 snapshot['rollout_wall_seconds']=time.monotonic()-rollout_started
+                # Independent training-only measurement; never an actor input.
+                room=sensors.camera_features(core,'room',.5,3.86)
+                calibration=sensors.CALIBRATION['room']['depth']
+                r=sensors._rotation(calibration['quat_xyzw'],core.device)@torch.diag(room.new_tensor([1.,-1.,-1.]))
+                actual=(tensor(core.scene['cube'].data.root_pos_w)-core.scene.env_origins-
+                        room.new_tensor(calibration['pos']))@r
+                errors=(room[:,-8:-5]*4-actual).norm(dim=-1)
+                observed=room[:,-5]>0
+                snapshot['room_cube_center_error_diagnostic']={
+                    'observed_envs':int(observed.sum()),
+                    'median_m':float(errors[observed].median()) if bool(observed.any()) else None,
+                    'p95_m':float(torch.quantile(errors[observed],.95)) if bool(observed.any()) else None,
+                    'maximum_m':float(errors[observed].max()) if bool(observed.any()) else None,
+                    'note':'visible surface estimate versus true cube center; includes sensor noise'}
                 modes[str(mode)] = snapshot
+                if args.perception_debug:
+                    details=core._vision_diagnostics['room']['blue']
+                    area=torch.tensor(details['component_area_rgb'])
+                    support=torch.tensor(details['valid_depth_samples'])
+                    snapshot['room_blue_rgb_component_fraction']=float((area>=2).float().mean())
+                    snapshot['room_blue_missing_depth_given_rgb_fraction']=float(((area>=2)&(support==0)).float().sum()/(area>=2).sum().clamp_min(1))
                 print('SETUP_CHECK_MODE '+json.dumps(snapshot), flush=True)
                 if mode == 0:
                     first_rgb = core.scene['room_rgb'].data.output['rgb'].torch[0].clone()
