@@ -1,0 +1,32 @@
+{
+  "started_unix": 1796329753.6049516,
+  "stages": [
+    {
+      "name": "perception_low",
+      "exit_code": 0,
+      "ended_unix": 1796329824.3370848
+    },
+    {
+      "name": "perception_high",
+      "exit_code": 0,
+      "ended_unix": 1796329903.4311712
+    },
+    {
+      "name": "ppo_v3",
+      "exit_code": 0,
+      "ended_unix": 1796329962.9698465
+    },
+    {
+      "name": "resume_v3",
+      "exit_code": 0,
+      "ended_unix": 1796330008.8916757
+    },
+    {
+      "name": "play_v3",
+      "exit_code": 0,
+      "ended_unix": 1796330033.0606978
+    }
+  ],
+  "running": null,
+  "completed": true
+}

@@ -128,5 +128,18 @@ class AdapterTests(unittest.TestCase):
         positive=asset.commands[1][1]['target'];negative=other_asset.commands[1][1]['target']
         torch.testing.assert_close(positive-negative,torch.full_like(positive,.02))
 
+    def test_actor_does_not_receive_unpublished_distal_and_finger_velocity_states(self):
+        env,asset,term=make();env.cfg.ros_finger_fields=True
+        asset.data.joint_pos[:,13:16]=.7
+        asset.data.joint_vel[:,10:16]=5.
+        result=sensors.internal_sensors(env)
+        torch.testing.assert_close(result[:,13:16],torch.zeros((4,3)))
+        torch.testing.assert_close(result[:,29:32],torch.ones((4,3)))
+        torch.testing.assert_close(result[:,42:48],torch.zeros((4,6)))
+        env.cfg.ros_finger_fields=False
+        raw=sensors.internal_sensors(env)
+        self.assertTrue(bool((raw[:,13:16]>.6).all()))
+        self.assertTrue(bool((raw[:,42:48]==.5).all()))
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -3,16 +3,11 @@ import os
 import signal
 import time
 from pathlib import Path
-from processes import active_tasks
+from processes import active_tasks,request_stop
 
 tasks = active_tasks()
 if not tasks: print('No Iteration 1 simulation or trainer is running.')
-for pid, path in tasks:
-    try:
-        os.kill(pid, signal.SIGINT)
-        print(f'Requested stop: {pid} {path}')
-    except ProcessLookupError:
-        continue
+for pid,method in request_stop():print(f'Requested stop: {pid} via {method}')
 deadline = time.monotonic()+15
 while active_tasks() and time.monotonic()<deadline:
     time.sleep(.25)

@@ -2,6 +2,8 @@
 from pathlib import Path
 import os
 import sys
+import json
+import signal
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {ROOT/'scripts'/name for name in (
@@ -42,6 +44,23 @@ def active_tasks():
         except (FileNotFoundError, PermissionError, ProcessLookupError):
             pass
     return [(pid, path) for pid, path in found if pid not in parents]
+
+
+def request_stop(allowed_pids=None):
+    tasks=[t for t in active_tasks() if allowed_pids is None or t[0] in allowed_pids]
+    control_file=ROOT/'logs/active_training.json'
+    record=json.loads(control_file.read_text()) if control_file.exists() else {}
+    requested=[]
+    for pid,path in tasks:
+        if record.get('pid')==pid:
+            stop=Path(record['stop_file']).resolve()
+            if not stop.is_relative_to((ROOT/'logs').resolve()):
+                raise ValueError('Training stop path is outside project logs')
+            stop.write_text('Stop requested by project controller.\n')
+            requested.append((pid,'cooperative stop file'))
+        else:
+            os.kill(pid,signal.SIGINT);requested.append((pid,'SIGINT legacy fallback'))
+    return requested
 
 if __name__ == '__main__':
     tasks = active_tasks()

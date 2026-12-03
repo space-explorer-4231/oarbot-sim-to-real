@@ -20,6 +20,12 @@ def internal_sensors(env):
     q[:, 4:10] += env._encoder_bias if research else env._joint_bias
     q += torch.randn_like(q)*env.cfg.encoder_noise_std
     qd = tensor(env.scene['robot'].data.joint_vel)[:, indices]/10.0
+    if research and getattr(env.cfg,'ros_finger_fields',False):
+        # The referenced ROS2 Kinova driver publishes distal positions and all
+        # finger velocities as zeros, not independent physical measurements.
+        # Keep physical finger articulation, but do not reveal unavailable state.
+        q[:,13:16]=0.
+        qd=qd.clone();qd[:,10:16]=0.
     instruction = F.one_hot(env._task_mode, num_classes=2).float()
     fields = [q.sin(), q.cos(), qd.clamp(-3, 3), env.action_manager.action, instruction]
     if research:

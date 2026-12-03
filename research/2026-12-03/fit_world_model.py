@@ -9,6 +9,7 @@ import argparse
 import json
 from pathlib import Path
 import time
+import hashlib
 import numpy as np
 import torch
 from torch import nn
@@ -69,6 +70,26 @@ def evaluate(model,data,starts,horizon,mean,std,device,max_windows=512):
             'final_step_persistence_normalized_mse':baselines[-1]}
 
 
+def evaluate_heads(model,data,mask,reward_scale,max_samples=4096):
+    indices=torch.nonzero(mask,as_tuple=False)
+    if len(indices)>max_samples:
+        indices=indices[torch.linspace(0,len(indices)-1,max_samples,device=indices.device).long()]
+    t,b=indices[:,0],indices[:,1]
+    with torch.no_grad():
+        _,reward,logit=model(data['observation'][t,b],data['action'][t,b])
+        target=data['reward'][t,b];ended=data['done'][t,b].bool()
+        error=(reward-target)*reward_scale;probability=logit.sigmoid()
+        prevalence=ended.float().mean()
+        result={'samples':len(indices),'reward_rmse':float(error.square().mean().sqrt()),
+            'episode_end_positives':int(ended.sum()),'episode_end_brier':float((probability-ended.float()).square().mean()),
+            'constant_prevalence_brier':float((prevalence-ended.float()).square().mean()),
+            'note':'episode-end labels include artificial time limits; these are not physical safety labels'}
+        for label,selected in [('ending',ended),('continuing',~ended)]:
+            result[label+'_samples']=int(selected.sum())
+            result[label+'_reward_rmse']=float(error[selected].square().mean().sqrt()) if bool(selected.any()) else None
+        return result
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('dataset',type=Path);parser.add_argument('--output',type=Path,required=True)
@@ -81,6 +102,7 @@ def main():
     train_mask=raw['episode_id']%5!=0;val_mask=~train_mask
     train_episodes=np.unique(raw['episode_id'][train_mask]);val_episodes=np.unique(raw['episode_id'][val_mask])
     report={'classification':'observation-model prediction pilot, not BPTT policy training',
+            'fitter_source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'source_chunks':[f.name for f in files],'seed':args.seed,
             'training_episodes':len(train_episodes),'validation_episodes':len(val_episodes),
             'episode_split':'episode_id modulo 5 equals zero is held out',
@@ -123,7 +145,9 @@ def main():
         metrics={str(h):evaluate(model,data,windows(raw,h,True),h,mu,sd,device)
                  for h in (1,8,32) if h<=len(raw['done'])}
         report['models'][name]={'wall_seconds':time.monotonic()-start,'final_training_loss':last_loss,
-                                'validation':metrics}
+                                'validation':metrics,
+                                'reward_and_episode_end':evaluate_heads(model,data,
+                                    torch.as_tensor(val_mask,device=device),reward_scale)}
         torch.save({'model':model.state_dict(),'mean':mean,'std':std,'reward_scale':reward_scale,
                     'conditioned':conditioned,'observation_dim':x.shape[-1]},args.output/f'{name}.pt')
         print(name,json.dumps(report['models'][name]),flush=True)
@@ -135,6 +159,7 @@ def main():
             action[str(h)]['persistence_normalized_mse'],ignorant[str(h)]['normalized_mse']) for h in (8,32)))
     report['limitations']=['Partial observations need not be Markov.',
         'Prediction error alone does not validate imagined-policy optimization.',
+        'Episode-end prediction includes time limits without an episode clock; separate true termination labels are needed for actor BPTT.',
         'No physical state, contact labels, real robot validation or learned safety guarantee.']
     (args.output/'prediction_report.json').write_text(json.dumps(report,indent=2)+'\n')
     print('PREDICTION_GATE',report['prediction_gate_passed'],flush=True)

@@ -1,0 +1,16 @@
+{
+  "classification": "counted reset-triggered render requests, not a measured causal timing ablation",
+  "controls_observed": 512,
+  "num_envs": 256,
+  "resetting_control_steps": 146,
+  "num_rerenders_on_reset": 2,
+  "additional_render_requests": 292,
+  "scheduled_render_requests": 128,
+  "combined_request_ratio_to_schedule": 3.28125,
+  "sdk_file_sha256": "a963cfcdb4cd60955cd022ed709d27c99a6935685b69180bb29d74f8983f6566",
+  "sdk_git_commit": "af1bab4dc173ba69b08fab779c14ead61d13fd33",
+  "limitations": [
+    "Actual renderer work can be cached; request count is not GPU frame count.",
+    "An ablation or profiler is required to attribute elapsed time to resets."
+  ]
+}

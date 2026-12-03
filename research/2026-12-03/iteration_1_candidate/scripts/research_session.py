@@ -13,7 +13,7 @@ import signal
 import subprocess
 import sys
 import time
-from processes import ROOT,active_tasks
+from processes import ROOT,active_tasks,request_stop
 
 
 def main():
@@ -56,9 +56,9 @@ def main():
                 if reason:
                     # Signal only this project's native leaf, preserving the
                     # trainer's checkpoint-saving KeyboardInterrupt handler.
-                    native=active_tasks()
+                    native=[t for t in active_tasks() if os.getpgid(t[0])==child.pid]
                     if native:
-                        for pid,path in native:os.kill(pid,signal.SIGINT)
+                        request_stop({pid for pid,path in native})
                     else:os.killpg(child.pid,signal.SIGTERM)
                     try:child.wait(timeout=60)
                     except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGTERM);child.wait(timeout=15)

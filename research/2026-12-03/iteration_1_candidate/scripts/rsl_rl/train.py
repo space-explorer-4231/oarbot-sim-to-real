@@ -24,7 +24,6 @@ import platform
 import sys
 import time
 import signal
-import threading
 import faulthandler
 from datetime import datetime
 faulthandler.register(signal.SIGUSR1,all_threads=True)
@@ -255,6 +254,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             runner = DistillationRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
         else:
             raise ValueError(f"Unsupported runner class: {agent_cfg.class_name}")
+        from training_control import TrainingControl
+        control=TrainingControl(log_dir,float(os.getenv('OARBOT_MAX_TRAIN_HOURS','3')),agent_cfg.num_steps_per_env)
         # Keep success-gated curriculum evidence in the same checkpoint as the
         # policy. A newer sidecar alone would mismatch an older resumed policy.
         from iteration_1.tasks.manager_based.iteration_1.policy_contract import policy_contract, validate_policy_contract
@@ -263,6 +264,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             payload = dict(infos or {})
             payload['oarbot_policy_contract']=policy_contract(env_cfg)
             payload['oarbot_control_step']=int(env.unwrapped.common_step_counter)
+            payload['oarbot_completed_updates']=control.completed_updates
             if hasattr(env.unwrapped, '_success_curriculum'):
                 payload['oarbot_curriculum'] = env.unwrapped._success_curriculum.state_dict()
             original_save(path, payload)
@@ -282,7 +284,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             if getattr(env_cfg,'policy_contract_version',0):
                 # RSL-RL 5.0.1 stores the just-completed iteration and starts
                 # learn() at that number. Advance it before collecting new data.
-                runner.current_learning_iteration+=1
+                control.completed_before=int(saved_info.get('oarbot_completed_updates',runner.current_learning_iteration+1))
+                runner.current_learning_iteration=control.completed_before
             if hasattr(env.unwrapped, '_success_curriculum'):
                 if not isinstance(saved_info, dict) or 'oarbot_curriculum' not in saved_info:
                     raise ValueError('Research resume requires a checkpoint with curriculum evidence. Start a fresh research run.')
@@ -300,12 +303,11 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         # Kit installs its own exit-on-SIGINT handler. Restore Python's handler
         # so Ctrl+C reaches our checkpoint-saving KeyboardInterrupt block.
         signal.signal(signal.SIGINT, signal.default_int_handler)
-        hours = float(os.getenv('OARBOT_MAX_TRAIN_HOURS', '3'))
-        timer = None
-        if hours > 0:
-            timer = threading.Timer(hours*3600, lambda: os.kill(os.getpid(), signal.SIGINT))
-            timer.daemon = True
-            timer.start()
+        # Kit can consume SIGINT during rendering. Check the time limit and a
+        # project stop file at Python step boundaries so checkpoint saving does
+        # not rely on a native signal reaching the learner.
+        control.start()
+        env.step=control.wrap(env.step)
         try:
             if recorder is not None:
                 previous_observation[0]=env.get_observations()['policy'].clone()
@@ -317,9 +319,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             runner.save(checkpoint)
             print('OARBOT_CHECKPOINT_SAVED: '+checkpoint, flush=True)
         finally:
-            if timer is not None:
-                timer.cancel()
             if recorder is not None:recorder.flush()
+            control.close()
             env.close()
 
 

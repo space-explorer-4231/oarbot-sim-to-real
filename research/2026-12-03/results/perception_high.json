@@ -1,0 +1,121 @@
+{
+  "num_envs": 100,
+  "action_shape": [
+    100,
+    12
+  ],
+  "observation_shape": [
+    100,
+    16104
+  ],
+  "actor_state_audit": true,
+  "modes": {
+    "0": {
+      "mode": "lift",
+      "finite": true,
+      "observed_modes": [
+        0
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.0405598059296608,
+      "room_blue_visible_fraction": 1.0,
+      "room_green_visible_fraction": 0.35999998450279236,
+      "wrist_blue_visible_fraction": 0.0,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 8.30646993801929,
+      "room_cube_center_error_diagnostic": {
+        "observed_envs": 100,
+        "median_m": 0.019072728231549263,
+        "p95_m": 0.031629618257284164,
+        "maximum_m": 0.04083844646811485,
+        "note": "visible surface estimate versus true cube center; includes sensor noise"
+      },
+      "room_blue_rgb_component_fraction": 1.0,
+      "room_blue_missing_depth_given_rgb_fraction": 0.0
+    },
+    "1": {
+      "mode": "push",
+      "finite": true,
+      "observed_modes": [
+        1
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.040527112782001495,
+      "room_blue_visible_fraction": 1.0,
+      "room_green_visible_fraction": 1.0,
+      "wrist_blue_visible_fraction": 0.029999999329447746,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 7.512525064870715,
+      "room_cube_center_error_diagnostic": {
+        "observed_envs": 100,
+        "median_m": 0.01975082792341709,
+        "p95_m": 0.029953155666589737,
+        "maximum_m": 0.03504842147231102,
+        "note": "visible surface estimate versus true cube center; includes sensor noise"
+      },
+      "room_blue_rgb_component_fraction": 1.0,
+      "room_blue_missing_depth_given_rgb_fraction": 0.0
+    }
+  },
+  "camera_outputs": {
+    "room_rgb": {
+      "shape": [
+        100,
+        360,
+        640,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 194.0850067138672
+    },
+    "room_depth": {
+      "shape": [
+        100,
+        288,
+        320,
+        1
+      ],
+      "fov_deg": [
+        75.0,
+        69.25747680664062
+      ],
+      "valid_depth_fraction": 0.36947470903396606
+    },
+    "wrist_rgb": {
+      "shape": [
+        100,
+        90,
+        160,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 163.94985961914062
+    },
+    "wrist_depth": {
+      "shape": [
+        100,
+        128,
+        128,
+        1
+      ],
+      "fov_deg": [
+        120.00000762939453,
+        120.00000762939453
+      ],
+      "valid_depth_fraction": 0.906817615032196
+    }
+  },
+  "reset_image_change": 5.81443452835083,
+  "transitions": 6400,
+  "wall_seconds": 19.80802136217244,
+  "rollout_wall_seconds": 15.818995002890006,
+  "peak_process_rss_gib": 11.644596099853516,
+  "ppo_updates": 0,
+  "control_check": {}
+}

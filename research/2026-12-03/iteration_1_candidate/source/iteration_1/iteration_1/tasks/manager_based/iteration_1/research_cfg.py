@@ -14,7 +14,8 @@ class ResearchRewardsCfg(RewardsCfg):
 
 @configclass
 class ResearchEnvCfg(Iteration1EnvCfg):
-    policy_contract_version: int = 3
+    policy_contract_version: int = 4
+    ros_finger_fields: bool = True
     research_controls: bool = True
     success_gated_curriculum: bool = True
     curriculum_min_episodes: int = 50
@@ -64,6 +65,7 @@ class HighResResearchEvalEnvCfg(HighResResearchEnvCfg):
 
 @configclass
 class ControlsOnlyEnvCfg(ResearchEnvCfg):
+    ros_finger_fields: bool = False
     success_gated_curriculum: bool = False
     rewards: RewardsCfg = RewardsCfg()
     vision_target_mapping: str = 'legacy'

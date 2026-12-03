@@ -1,0 +1,27 @@
+{
+  "classification": "pinned source inspection; no physical robot or live ROS node was queried",
+  "oarbots_commit": "a6a3aeda52764149a256e0415407ac492d463459",
+  "kinova_ros2_jazzy_commit": "3c4a77aed011f21a45bea577e26454282adf8e0f",
+  "driver_source": "https://github.com/rpiRobotics/kinova-ros2/blob/3c4a77aed011f21a45bea577e26454282adf8e0f/kinova_driver/src/kinova_arm.cpp",
+  "findings": {
+    "finger_proximal_positions": "three values converted from motor/API finger units",
+    "distal_finger_positions_in_joint_state": "three constants equal to zero",
+    "finger_velocities_in_joint_state": "six constants equal to zero",
+    "default_joint_state_publish_rate_hz": 10,
+    "rate_parameter": "publish_joint_angles_rate_hz",
+    "lab_pinned_launch_rate_override_found": false,
+    "nominal_api_finger_units_for_full_closure": 6800,
+    "nominal_driver_proximal_angle_at_6800_units_rad": 1.3962634015954636,
+    "simulator_proximal_close_target_rad": 1.45,
+    "simulator_distal_close_target_rad": 0.4
+  },
+  "implemented_correction": "Combined research actor masks distal finger positions and all finger velocities to the exported ROS JointState convention; simulated contact articulation is retained.",
+  "policy_contract_version": 4,
+  "still_unverified": [
+    "Actual installed robot driver version and publish-rate override",
+    "Fresh-measurement rate versus the reported 0.75 ms API round-trip latency",
+    "Physical gripper tendon/contact relation and motor-to-joint calibration",
+    "ROS-to-USD arm angle convention conversion, including centered joints 2 and 3",
+    "Matched actuator gains, inertia, friction and physical acceleration"
+  ]
+}
