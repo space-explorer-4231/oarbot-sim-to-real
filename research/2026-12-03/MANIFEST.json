@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T17:48:15.929788+00:00",
+  "captured_utc": "2026-12-03T17:51:47.229250+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -43,8 +43,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4212,
-      "sha256": "cc07daeedc4a32b6a1cd48291054644ab5bd6ecb6ee5a9a1303342a7369b8327"
+      "bytes": 5144,
+      "sha256": "fb0cb3e588239857ca22b333337b17c2fea20078a9aede624d46ace5db8fa224"
     },
     {
       "path": "research_findings.pdf",
@@ -77,6 +77,11 @@
       "sha256": "654d11cd69a9838ca82246d798430c9a595379e518e342470c68027014806369"
     },
     {
+      "path": "test_model_dataset.py",
+      "bytes": 1514,
+      "sha256": "ba61688379f13ed2975a2e87b5cfef04c2d937c86f724a44dbfad6fa08104887"
+    },
+    {
       "path": "test_research_core.py",
       "bytes": 5797,
       "sha256": "00f03d1f41c852158d324617c3d10d83bb5c4b57f7eb999af4106592eee4bbb2"
@@ -93,8 +98,8 @@
     },
     {
       "path": "iteration_1_candidate/CANDIDATE_NOTES.txt",
-      "bytes": 3645,
-      "sha256": "20f9542d5c09502d04b8dad3f26353ed7311c5a8ea405a237b54c5a96e593885"
+      "bytes": 4227,
+      "sha256": "79dd2748757a521093e2b72ba00ca1a86795893a78979de05c80052da6fa0533"
     },
     {
       "path": "iteration_1_candidate/CREDITS.md",
@@ -155,6 +160,11 @@
       "path": "results/camera_target_comparison.json",
       "bytes": 764,
       "sha256": "c359f0fd265dc510011af467209bfabf70a30522e2782990c70ddd4cde41c117"
+    },
+    {
+      "path": "results/candidate_native_64.json",
+      "bytes": 2813,
+      "sha256": "8140a982205eaf972fbdc9f1eb87a5a0f8d2cef6caf5d7f848d5c043be0b1245"
     },
     {
       "path": "results/candidate_native_smoke.json",
@@ -220,6 +230,11 @@
       "path": "iteration_1_candidate/scripts/kinematics_diagnostic.py",
       "bytes": 5621,
       "sha256": "d5fdc2579a65a45e951e2c7ae0cd7a4f66f3627128703938f879ac9fdb1c5189"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/model_dataset.py",
+      "bytes": 2848,
+      "sha256": "54152a6cd71b2886d3603584f31ab0b1e04096dac0f19062bde5cb825500a226"
     },
     {
       "path": "iteration_1_candidate/scripts/physics_diagnostic.py",
@@ -318,8 +333,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/rsl_rl/train.py",
-      "bytes": 14305,
-      "sha256": "e3bfef2416912a9581f37a21a0a50b21b9f3af9a5704ae14a7f38603e1f7b90e"
+      "bytes": 15841,
+      "sha256": "e2660ebf365d697e0cc9da73c71237986e574cbe10645869180b083ef1be5c4d"
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/pyproject.toml",
@@ -489,7 +504,7 @@
     {
       "path": "results/validation.json",
       "bytes": 493,
-      "sha256": "e1a4718bc7349d3e5df0acaec8ef30f8b97d25e19185381191914ede6a37c460"
+      "sha256": "67e90ec560f8cdeb9fcd2565bbff12f4a8d2b93a76cc774b32a3017f5f581e8b"
     }
   ]
 }

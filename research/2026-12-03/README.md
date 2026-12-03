@@ -1,8 +1,8 @@
 # OARBot training audit and experimental revisions
 
-December 3, 2026. The audit identifies changes to test before another long
-whole-body training run. The candidate code passed **14 offline checks**.
-**Native simulator validation and improved learned success are still pending.**
+December 3, 2026. **The mobile robot physically grasped, lifted and released a
+cube under scripted control. Learned task success is not yet established.**
+The isolated candidate includes new controls, perception and curriculum checks.
 
 Read the [research note](research_findings.pdf) or its editable
 [LaTeX source](research_findings.tex). [STATUS.json](STATUS.json) lists completed
@@ -10,13 +10,13 @@ and pending work. The production project and November checkpoints are preserved.
 
 ## Main findings
 
-- **Experience collection dominates:** the latest supplied update spent 17.37 s
-  collecting data and 0.535 s optimizing PPO. Scaling should target measured
+- **Experience collection dominates:** the final recovered update spent 17.95 s
+  collecting data and 0.517 s optimizing PPO. Scaling should target measured
   collection throughput.
 - **The wrist has a calculated close-range blind spot:** at the intended
   downward pre-grasp, the cube center projects below the RGB image and its
-  14.5 cm optical depth fails the 25 cm cutoff. Rendering and real calibration
-  must verify this geometry.
+  14.5 cm optical depth fails the 25 cm cutoff. Native images confirm the
+  close-range limitation. Physical calibration remains unmeasured.
 - **Difficulty advances despite zero success:** the original curriculum uses
   sample count. The candidate uses complete, successful episodes.
 - **Positive push reward does not prove a push:** the original term also rewards
@@ -24,9 +24,18 @@ and pending work. The production project and November checkpoints are preserved.
 - **The command adapter needs continuity checks:** the candidate adds bounded
   arm/finger reference trajectories and exposes controller memory to the actor.
 
-The [24 recovered snapshots](results/supplied_training_metrics.json) are
-incomplete historical excerpts. All report zero lift/push termination metrics;
-the final saved run has not been retrieved. They are not held-out evaluation.
+The [complete historical run](results/baseline_complete_run.json) contains
+**973 complete episodes, zero successes, 188 failures and 785 timeouts**.
+Its [193 PPO updates](results/baseline_full_scalars.png) show rising reward,
+not task completion. These are training outcomes, not held-out evaluation.
+
+The [scripted mobile grasp](results/scripted_physics_v2.json) drove 18.9 cm,
+lifted the cube 20.1 cm, and first met success at 11.75 simulated seconds.
+It uses diagnostic simulator truth and is not a learned policy. Actual joint
+acceleration still exceeds the command reference cap; drive calibration remains.
+On [one identical saved room RGB-D frame](results/camera_target_comparison.json),
+HSV/component detection reduced target error from 10.40 cm to 2.96 cm. This is
+one noise-free frame, not a general accuracy benchmark.
 
 ## Code
 
@@ -38,13 +47,17 @@ and need fresh compatible checkpoints.
 
 The default candidate retains the paper's PPO starting values. A separate
 gamma=0.997 configuration is an ablation, not a claimed improvement.
-The `FreshFrameHistory` utility is tested but not yet wired to the installed
-native camera counters. OARBot world-model/BPTT and learned safety training are
-pending; the note explains their objectives and a fair comparison protocol.
+The combined candidate uses actual sensor frame counters for four distinct
+camera frames, with noise sampled once per new frame. It holds the ready arm
+pose at zero action and rejects incompatible checkpoint action/sensor contracts.
+Optional transition recording prepares camera/internal data for world-model
+validation; reset observations are explicitly masked out as dynamics targets.
+OARBot world-model/BPTT and learned safety training are pending; the note explains
+their objectives and a fair comparison protocol.
 
 ## Reproduce the offline checks
 
-From the repository root, using Python with PyTorch, NumPy and Matplotlib:
+From the repository root, using Python with PyTorch, NumPy, OpenCV and Matplotlib:
 
 ```bash
 python -m unittest discover -s research/2026-12-03 -p "test_*.py" -v

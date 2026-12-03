@@ -1,0 +1,130 @@
+{
+  "num_envs": 64,
+  "action_shape": [
+    64,
+    12
+  ],
+  "observation_shape": [
+    64,
+    16104
+  ],
+  "actor_state_audit": true,
+  "modes": {
+    "0": {
+      "mode": "lift",
+      "finite": true,
+      "observed_modes": [
+        0
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.08405473083257675,
+      "room_blue_visible_fraction": 0.9375,
+      "room_green_visible_fraction": 0.0,
+      "wrist_blue_visible_fraction": 0.015625,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 10.785413615172729
+    },
+    "1": {
+      "mode": "push",
+      "finite": true,
+      "observed_modes": [
+        1
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.08406777679920197,
+      "room_blue_visible_fraction": 0.875,
+      "room_green_visible_fraction": 1.0,
+      "wrist_blue_visible_fraction": 0.015625,
+      "wrist_green_visible_fraction": 0.0,
+      "rollout_wall_seconds": 10.340290485182777
+    }
+  },
+  "camera_outputs": {
+    "room_rgb": {
+      "shape": [
+        64,
+        180,
+        320,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 193.85243225097656
+    },
+    "room_depth": {
+      "shape": [
+        64,
+        144,
+        160,
+        1
+      ],
+      "fov_deg": [
+        75.0,
+        69.25747680664062
+      ],
+      "valid_depth_fraction": 0.36749133467674255
+    },
+    "wrist_rgb": {
+      "shape": [
+        64,
+        90,
+        160,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 164.5581817626953
+    },
+    "wrist_depth": {
+      "shape": [
+        64,
+        128,
+        128,
+        1
+      ],
+      "fov_deg": [
+        120.00000762939453,
+        120.00000762939453
+      ],
+      "valid_depth_fraction": 0.9068727493286133
+    }
+  },
+  "reset_image_change": 4.749566078186035,
+  "transitions": 8192,
+  "wall_seconds": 88.16893785400316,
+  "rollout_wall_seconds": 21.125704100355506,
+  "peak_process_rss_gib": 10.094867706298828,
+  "ppo_updates": 0,
+  "control_check": {
+    "arm_joint_displacements_rad": [
+      0.04931850731372833,
+      0.04824042320251465,
+      0.049933671951293945,
+      0.049312740564346313,
+      0.04976630210876465,
+      0.04918217658996582
+    ],
+    "closed_finger_positions_rad": [
+      1.182100534439087,
+      1.1482595205307007,
+      1.4437322616577148,
+      0.3997686505317688,
+      0.40191754698753357,
+      0.4006240665912628
+    ],
+    "reopened_finger_positions_rad": [
+      0.010776758193969727,
+      0.010122733190655708,
+      0.00996447540819645,
+      4.080029248143546e-05,
+      0.0006904673646204174,
+      0.0006739131640642881
+    ],
+    "lateral_motion_m": 0.04157518967986107,
+    "yaw_motion_rad": 0.06237252429127693
+  }
+}

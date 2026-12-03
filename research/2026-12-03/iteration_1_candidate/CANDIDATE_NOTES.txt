@@ -1,6 +1,7 @@
 OARBot December 3 research candidate
 
-Status: LOCAL EXPERIMENTAL CODE. Not deployed to SVR2 or validated in physics.
+Status: EXPERIMENTAL CODE deployed to an isolated SVR2 research clone.
+Native scripted mobile grasp/lift/release succeeded; learned success is pending.
 The production project and its saved models have not been changed.
 
 New task IDs (all retain mobile base, arm, fingers and both RGB-D devices):
@@ -12,7 +13,7 @@ Each also has an -Eval-v0 counterpart with held-out reset settings.
 The original Oarbot-Iteration1-Mobile-v0 and -Eval-v0 remain registered.
 
 Controls variant:
-  - Absolute normalized joint-position setpoints span configured joint ranges.
+  - Zero action holds READY_POSE; cubic tails span the configured joint ranges.
   - The arm reference retains the baseline conservative velocity caps and adds
     a 1.6 rad/s^2 acceleration cap. Finger references use 1 rad/s and 1.6 rad/s^2.
   - These are COMMAND limits. Actual motion/contact/effort limits need measurement.
@@ -34,14 +35,16 @@ Progress variant:
   - A stationary cube earns zero from this pushing term.
   - Other dense reaching/base rewards remain; inactivity can still earn them.
 
-Combined Research variant enables all three changes.
+Combined Research also enables HSV component targets and four fresh camera frames.
+This replaces repeated control-tick visual history; internal history remains four
+control ticks. Noise is sampled once per sensor frame. Missing depth is explicit.
 The default research PPO retains gamma=.99 and the Table 3 starting values.
 A separate --agent long_horizon_cfg_entry_point selects gamma=.997.
 Keep this change separate when testing whether another revision helps.
 
 Example commands AFTER asset setup and simulator validation on the server:
 
-  cd /home/zalewm3/isaac_lab/research_2026_12_03
+  cd /home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate
   bash scripts/research_train.sh --num_envs 16 --max_iterations 3 --hours 0.1
 
 Controls-only example, fresh run:
@@ -61,9 +64,12 @@ Before a long run:
   6. Benchmark 16/32/64/100 environments and select measured throughput.
   7. Evaluate a saved policy on complete held-out episodes, separately by mode.
 
-FreshFrameHistory is an offline-tested utility. Native sensor frame IDs, image
-timestamps and per-frame noise integration still need to be wired and verified.
-It is not enabled in the candidate actor yet.
+Checkpoint contracts prevent loading policies with different action/sensor
+meanings, even if dimensions match. The earlier three-update smoke model used
+a different action mapping and must not be resumed into the current task.
+Set OARBOT_MODEL_DATA_ENVS=16 before training to record camera/internal transitions
+for a future world-model audit. Terminal auto-reset targets have dynamics_valid=0;
+never use them as continuous next-state labels. Model training/BPTT is pending.
 
 Upstream notice and credits remain in CREDITS.md and THIRD_PARTY_LICENSES.
 Original integration/revisions: Mateusz Zalewski, with OpenAI Codex assistance.

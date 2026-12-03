@@ -227,6 +227,24 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 
         # wrap around environment for rsl-rl
         env = RslRlVecEnvWrapper(env, clip_actions=agent_cfg.clip_actions)
+        recorder=None
+        selected=min(int(os.getenv('OARBOT_MODEL_DATA_ENVS','0')),env.unwrapped.num_envs)
+        if selected>0:
+            from model_dataset import TransitionRecorder
+            from iteration_1.tasks.manager_based.iteration_1.policy_contract import policy_contract
+            from iteration_1.tasks.manager_based.iteration_1.whole_body_actions import tensor
+            recorder=TransitionRecorder(os.path.join(log_dir,'world_model_data'),selected,
+                74 if getattr(env_cfg,'research_controls',False) else 62,contract=policy_contract(env_cfg))
+            original_step=env.step
+            previous_observation=[env.get_observations()['policy'].clone()]
+            def record_step(actions):
+                obs,reward,done,extras=original_step(actions)
+                frames=torch.stack([tensor(env.unwrapped.scene[name+'_depth'].frame)
+                                    for name in ('room','wrist')],-1)
+                recorder.append(previous_observation[0],actions,reward,obs['policy'],done,frames)
+                previous_observation[0]=obs['policy'].clone()
+                return obs,reward,done,extras
+            env.step=record_step
 
         # create runner from rsl-rl
         if agent_cfg.class_name == "OnPolicyRunner":
@@ -242,6 +260,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         def save_with_curriculum(path, infos=None):
             payload = dict(infos or {})
             payload['oarbot_policy_contract']=policy_contract(env_cfg)
+            payload['oarbot_control_step']=int(env.unwrapped.common_step_counter)
             if hasattr(env.unwrapped, '_success_curriculum'):
                 payload['oarbot_curriculum'] = env.unwrapped._success_curriculum.state_dict()
             original_save(path, payload)
@@ -262,7 +281,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 if not isinstance(saved_info, dict) or 'oarbot_curriculum' not in saved_info:
                     raise ValueError('Research resume requires a checkpoint with curriculum evidence. Start a fresh research run.')
                 env.unwrapped._success_curriculum.load_state_dict(saved_info['oarbot_curriculum'])
-            env.unwrapped.common_step_counter = (runner.current_learning_iteration+1)*agent_cfg.num_steps_per_env
+            env.unwrapped.common_step_counter = saved_info.get('oarbot_control_step',
+                (runner.current_learning_iteration+1)*agent_cfg.num_steps_per_env) if isinstance(saved_info,dict) else 0
             with torch.inference_mode():
                 env.reset()
 
@@ -281,6 +301,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             timer.daemon = True
             timer.start()
         try:
+            if recorder is not None:
+                previous_observation[0]=env.get_observations()['policy'].clone()
             runner.learn(num_learning_iterations=agent_cfg.max_iterations, init_at_random_ep_len=True)
             print(f"Training time: {round(time.time() - start_time, 2)} seconds")
         except KeyboardInterrupt:
@@ -291,6 +313,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         finally:
             if timer is not None:
                 timer.cancel()
+            if recorder is not None:recorder.flush()
             env.close()
 
 
