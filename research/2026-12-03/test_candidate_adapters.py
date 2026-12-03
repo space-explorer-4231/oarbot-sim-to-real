@@ -50,7 +50,7 @@ def make(research=True):
     asset.set_joint_velocity_target_index=lambda **kwargs:asset.commands.append(('velocity',kwargs))
     cfg=SimpleNamespace(research_controls=research,success_gated_curriculum=research,
         task_mode_override=-1,curriculum_min_episodes=50,curriculum_success_threshold=.6,
-        arm_reference_acceleration=1.6,encoder_noise_std=0.)
+        arm_reference_acceleration=1.6,arm_local_action_scale=.5,encoder_noise_std=0.)
     env=SimpleNamespace(num_envs=4,device='cpu',step_dt=1/60,cfg=cfg,scene={'robot':asset})
     acfg=SimpleNamespace(asset_name='robot',arm_speed_factor=.5,base_speed=.2,yaw_rate=.4,finger_closed=1.45,tip_closed=.4)
     term=actions.WholeBodyAction(acfg,env)

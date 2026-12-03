@@ -1,16 +1,16 @@
 {
-  "captured_utc": "2026-12-03T17:15:00.212319+00:00",
+  "captured_utc": "2026-12-03T17:39:08.361197+00:00",
   "command": "python -m unittest discover -s research/2026-12-03 -p test_*.py -v",
-  "checks_passed": 14,
+  "checks_passed": 17,
   "failures": 0,
-  "duration_seconds": 6.341,
+  "duration_seconds": null,
   "runtime": {
     "python": "3.12.14",
     "torch": "2.14.1+cpu",
     "numpy": "2.5.2",
     "matplotlib": "3.11.2"
   },
-  "native_simulation_validated": false,
+  "native_simulation_validated": "previous candidate only; see dated native reports",
   "pdf_compiled": true,
   "pdf_pages_visually_inspected": 7
 }

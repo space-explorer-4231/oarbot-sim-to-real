@@ -131,13 +131,11 @@ def main():
                 action = torch.zeros(env.action_space.shape, device=core.device)
                 action[:, 9:] = -1
                 if term.research:
-                    q = tensor(robot.data.joint_pos)[:,term.arm_ids]-core._joint_bias
-                    action[:,3:9] = (2*(q-term.lo)/(term.hi-term.lo)-1).clamp(-1,1)
+                    action[:,3:9] = term.position_action(tensor(robot.data.joint_pos)[:,term.arm_ids])
                 step_actions(action, 32)
                 initial = tensor(robot.data.joint_pos)[:, term.arm_ids].clone()
                 if term.research:
-                    q = initial+.05-core._joint_bias
-                    action[:,3:9] = (2*(q-term.lo)/(term.hi-term.lo)-1).clamp(-1,1)
+                    action[:,3:9] = term.position_action(initial+.05)
                 else:
                     action[:, 3:9] = .25
                 step_actions(action, 32)

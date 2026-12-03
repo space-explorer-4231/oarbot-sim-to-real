@@ -42,6 +42,8 @@ def main():
     cfg.encoder_noise_std=0.;cfg.depth_dropout=0.
     cfg.depth_noise_base=0.;cfg.depth_noise_distance=0.;cfg.rgb_noise_std=0.
     cfg.episode_length_s=120.
+    for name in ('room_rgb','room_depth','wrist_rgb','wrist_depth'):
+        getattr(cfg.scene,name).update_latest_camera_pose=True
     cfg.terminations.lift_success=None;cfg.terminations.push_success=None
     cfg.log_dir=str(out/'episode_log')
     with launch_simulation(cfg,args):
@@ -69,6 +71,8 @@ def main():
         max_measured_velocity=0.
         max_measured_acceleration=0.
         old_ref_v=None;old_qd=None
+        first_success_time=None
+        max_after_settle_acceleration=0.
         trace=[]
         with torch.inference_mode():env.reset()
         cube0=tensor(core.scene['cube'].data.root_pos_w)[0].clone()
@@ -82,7 +86,7 @@ def main():
             a=torch.zeros((1,12),device=core.device)
             goal=torch.as_tensor(goal,device=core.device,dtype=a.dtype).reshape(1,6)
             if term.research:
-                a[:,3:9]=2*(goal-core._joint_bias-term.lo)/(term.hi-term.lo)-1
+                a[:,3:9]=term.position_action(goal)
             else:
                 a[:,3:9]=(goal-term._arm)/(term.arm_speed*core.step_dt)
             a[:,9:]=2*closure-1
@@ -101,6 +105,7 @@ def main():
         def step(goal,closure=0.,count=1):
             nonlocal sample_count,old_ref_v,old_qd,max_reference_acc
             nonlocal max_measured_velocity,max_measured_acceleration
+            nonlocal first_success_time,max_after_settle_acceleration
             for _ in range(count):
                 with torch.inference_mode():
                     observation,reward,terminated,truncated,_=env.step(action_for(goal,closure))
@@ -112,9 +117,12 @@ def main():
                 qd=tensor(robot.data.joint_vel)[:,term.arm_ids].clone()
                 max_measured_velocity=max(max_measured_velocity,float(qd.abs().max()))
                 if old_qd is not None:
-                    max_measured_acceleration=max(max_measured_acceleration,
-                                                  float(((qd-old_qd)/core.step_dt).abs().max()))
+                    acceleration=float(((qd-old_qd)/core.step_dt).abs().max())
+                    max_measured_acceleration=max(max_measured_acceleration,acceleration)
+                    if sample_count>60:max_after_settle_acceleration=max(max_after_settle_acceleration,acceleration)
                 old_qd=qd
+                if first_success_time is None and float(core._lift_hold[0])>=.5:
+                    first_success_time=sample_count*core.step_dt
                 if term.research:
                     v=term._arm_reference.v.clone()
                     if old_ref_v is not None:
@@ -146,6 +154,8 @@ def main():
                 estimated=feature[0,-8:-5]*4
                 conf=float(feature[0,-5])
                 row['cameras'][device]={'true_cube_optical_m':actual.cpu().tolist(),
+                    'depth_K':tensor(camera.data.intrinsic_matrices)[0].cpu().tolist(),
+                    'rgb_K':tensor(core.scene[device+'_rgb'].data.intrinsic_matrices)[0].cpu().tolist(),
                     'estimated_blue_optical_m':estimated.cpu().tolist(),
                     'blue_confidence':conf,'green_confidence_when_green_target_hidden':float(feature[0,-1]),
                     'blue_position_error_m':float((actual-estimated).norm()) if conf>0 else None,
@@ -155,6 +165,7 @@ def main():
                     data=tensor(sensor.data.output[channel])[0]
                     if channel=='rgb':pixels=data[...,:3].cpu().numpy().astype('uint8')
                     else:
+                        np.savez_compressed(out/f'{name}_{device}_raw_depth.npz',depth=data[...,0].cpu().numpy())
                         pixels=((data[...,0].nan_to_num(far).clamp(near,far)-near)/(far-near)*255).byte().cpu().numpy()
                     Image.fromarray(pixels).save(out/f'{name}_{device}_{channel}.png')
             report['phases'].append(row);save()
@@ -214,7 +225,9 @@ def main():
             capture('closed')
             # Solve each new waypoint from the measured mobile-base frame.
             lift_q=solve(cube+np.array([0,0,.25]))
-            for _ in range(math.ceil(15/core.step_dt)):step(lift_q,closure=1.)
+            for i in range(math.ceil(15/core.step_dt)):
+                step(lift_q,closure=1.)
+                if i>120 and float(core._lift_hold[0])>=.75:break
             capture('lifted')
             raised=float(tensor(core.scene['cube'].data.root_pos_w)[0,2]-cube0[2])
             report['cube_rise_m']=raised
@@ -231,8 +244,10 @@ def main():
             report.update(control_steps=sample_count,simulated_seconds=sample_count*core.step_dt,
                 wall_seconds=time.monotonic()-start_wall,
                 max_command_reference_acceleration_rad_s2=max_reference_acc,
+                first_success_simulated_seconds=first_success_time,
                 max_measured_arm_velocity_rad_s=max_measured_velocity,
-                max_measured_arm_acceleration_rad_s2=max_measured_acceleration)
+                max_measured_arm_acceleration_rad_s2=max_measured_acceleration,
+                max_measured_arm_acceleration_after_first_second_rad_s2=max_after_settle_acceleration)
             (out/'trace.json').write_text(json.dumps(trace)+'\n')
             save()
             print('PHYSICS_DIAGNOSTIC_COMPLETE',json.dumps(report),flush=True)

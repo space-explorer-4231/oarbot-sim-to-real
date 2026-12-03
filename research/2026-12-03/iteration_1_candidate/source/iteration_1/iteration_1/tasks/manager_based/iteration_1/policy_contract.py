@@ -1,0 +1,26 @@
+"""Reject same-shaped checkpoints whose actions or observations mean something else."""
+
+
+def policy_contract(cfg):
+    return {'version':getattr(cfg,'policy_contract_version',0),
+        'arm_mapping':getattr(cfg,'arm_action_mapping','integrated_velocity_v0')
+            if getattr(cfg,'research_controls',False) else 'integrated_velocity_v0',
+        'arm_local_scale':getattr(cfg,'arm_local_action_scale',None)
+            if getattr(cfg,'research_controls',False) else None,
+        'arm_speed_factor':cfg.actions.whole_body.arm_speed_factor,
+        'base_speed':cfg.actions.whole_body.base_speed,
+        'yaw_rate':cfg.actions.whole_body.yaw_rate,
+        'targets':getattr(cfg,'vision_target_mapping','legacy'),
+        'fresh_camera_history':getattr(cfg,'fresh_camera_history',False),
+        'cameras':{name:[getattr(cfg.scene,name).width,getattr(cfg.scene,name).height,
+                         getattr(cfg.scene,name).update_period]
+                   for name in ('room_rgb','room_depth','wrist_rgb','wrist_depth')}}
+
+
+def validate_policy_contract(cfg, infos):
+    if not getattr(cfg,'policy_contract_version',0):return
+    saved=infos.get('oarbot_policy_contract') if isinstance(infos,dict) else None
+    expected=policy_contract(cfg)
+    if saved!=expected:
+        raise ValueError('Checkpoint action/sensor contract differs. Use its original task/config '
+                         'or start a fresh run. Saved='+repr(saved)+' expected='+repr(expected))

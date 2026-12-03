@@ -4,7 +4,7 @@ import torch
 from isaaclab.managers import ActionTerm
 from .robot_cfg import ARM_JOINTS
 from .mobile_robot_cfg import WHEEL_JOINTS, FINGER_JOINTS
-from .research_core import JointReference, SuccessCurriculum
+from .research_core import JointReference, SuccessCurriculum, centered_joint_target, centered_joint_action
 
 def tensor(value):
     return value.torch if hasattr(value, 'torch') else value
@@ -30,6 +30,7 @@ class WholeBodyAction(ActionTerm):
         env._task_mode = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
         self.research = getattr(env.cfg, 'research_controls', False)
         if self.research:
+            self._nominal=tensor(self._asset.data.default_joint_pos)[:,self.arm_ids].clone()
             self._arm_reference = JointReference(self._arm, self.lo, self.hi,
                 self.arm_speed, env.cfg.arm_reference_acceleration, env.step_dt)
             finger_q = tensor(self._asset.data.joint_pos)[:, self.finger_ids]
@@ -61,9 +62,10 @@ class WholeBodyAction(ActionTerm):
                 finger_q = tensor(self._asset.data.joint_pos)[:, self.finger_ids]
                 self._finger_reference.reset(ids, finger_q[ids])
             # Position setpoints, rather than an unobserved random-walk integrator.
-            # Retain the full configured joint workspace. A small fixed offset
-            # around READY_POSE could make distant table poses unreachable.
-            desired = self.lo+(a[:,3:9]+1)*.5*(self.hi-self.lo)+self._env._joint_bias
+            # Start exploration about the ready pose while retaining the full
+            # configured joint range through smooth cubic tails.
+            desired = centered_joint_target(a[:,3:9],self._nominal,self.lo,self.hi,
+                self._env.cfg.arm_local_action_scale)+self._env._joint_bias
             self._arm.copy_(self._arm_reference.position(desired))
         else:
             self._arm[self._init] = q[self._init]
@@ -87,6 +89,10 @@ class WholeBodyAction(ActionTerm):
             target=self._arm if self.research else (self._arm+self._env._joint_bias).clamp(self.lo, self.hi),
             joint_ids=self.arm_ids)
         self._asset.set_joint_position_target_index(target=self._finger, joint_ids=self.finger_ids)
+
+    def position_action(self, target):
+        return centered_joint_action(target-self._env._joint_bias,self._nominal,self.lo,self.hi,
+                                     self._env.cfg.arm_local_action_scale)
 
     def reset(self, env_ids=None):
         if env_ids is None: env_ids = slice(None)

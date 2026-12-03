@@ -10,6 +10,19 @@ core=importlib.util.module_from_spec(spec);spec.loader.exec_module(core)
 
 
 class ReferenceTests(unittest.TestCase):
+    def test_centered_action_holds_ready_reaches_full_range_and_inverts(self):
+        torch.manual_seed(12)
+        lo=torch.tensor([-6.,-2.3,-2.8,-6.,-6.,-6.],dtype=torch.float64)
+        hi=-lo
+        nominal=torch.tensor([.14,-.59,1.7,.25,-.97,1.97],dtype=torch.float64).expand(1000,-1)
+        torch.testing.assert_close(core.centered_joint_target(torch.zeros_like(nominal),nominal,lo,hi),nominal)
+        torch.testing.assert_close(core.centered_joint_target(torch.ones_like(nominal),nominal,lo,hi),hi.expand_as(nominal))
+        torch.testing.assert_close(core.centered_joint_target(-torch.ones_like(nominal),nominal,lo,hi),lo.expand_as(nominal))
+        a=torch.rand_like(nominal)*2-1
+        q=core.centered_joint_target(a,nominal,lo,hi)
+        recovered=core.centered_joint_action(q,nominal,lo,hi)
+        torch.testing.assert_close(recovered,a,atol=1e-9,rtol=1e-9)
+
     def test_large_reversals_and_joint_stops(self):
         torch.manual_seed(42)
         q=torch.zeros((64,6),dtype=torch.float64)

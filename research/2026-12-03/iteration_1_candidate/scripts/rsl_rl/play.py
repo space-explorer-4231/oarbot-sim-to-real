@@ -191,7 +191,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         # do not interfere with the runner's internal initialization.
         if args_cli.deterministic:
             configure_seed(env_cfg.seed, True)
-        runner.load(resume_path)
+        saved_info=runner.load(resume_path)
+        from iteration_1.tasks.manager_based.iteration_1.policy_contract import validate_policy_contract
+        validate_policy_contract(env_cfg,saved_info)
         from ui_helpers import hide_camera_icons
         hide_camera_icons()
         print('OARBOT_POLICY_LOADED: '+resume_path, flush=True)

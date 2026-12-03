@@ -7,6 +7,31 @@ from collections import deque
 import torch
 
 
+def centered_joint_target(action, nominal, lo, hi, linear_scale=.5):
+    """Zero holds the ready pose; smooth cubic tails retain the full joint range."""
+    a=action.clamp(-1,1)
+    positive=a.clamp_min(0);negative=a.clamp_max(0)
+    up=(hi-nominal).clamp_min(0);down=(nominal-lo).clamp_min(0)
+    local_up=torch.minimum(torch.full_like(up,linear_scale),up)
+    local_down=torch.minimum(torch.full_like(down,linear_scale),down)
+    return nominal+local_up*positive+(up-local_up)*positive**3+\
+        local_down*negative+(down-local_down)*negative**3
+
+
+def centered_joint_action(target, nominal, lo, hi, linear_scale=.5):
+    """Numerical inverse for diagnostic controllers; the learned actor emits actions."""
+    delta=target.clamp(lo,hi)-nominal
+    span=torch.where(delta>=0,hi-nominal,nominal-lo).clamp_min(0)
+    local=torch.minimum(torch.full_like(span,linear_scale),span)
+    d=delta.abs()
+    x=(d/span.clamp_min(1e-9)).clamp(0,1)
+    for _ in range(12):
+        f=local*x+(span-local)*x**3-d
+        derivative=(local+3*(span-local)*x**2).clamp_min(1e-9)
+        x=(x-f/derivative).clamp(0,1)
+    return delta.sign()*x
+
+
 class JointReference:
     """Acceleration/velocity/position bounded *command* trajectory.
 

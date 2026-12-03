@@ -37,6 +37,30 @@ def _rotation(q, device):
     ], device=device)
 
 def camera_features(env, device_name, near, far):
+    if not getattr(env.cfg,'fresh_camera_history',False):
+        return _camera_frame(env,device_name,near,far)
+    from .research_core import FreshFrameHistory
+    rgb_sensor=env.scene[device_name+'_rgb'];depth_sensor=env.scene[device_name+'_depth']
+    # Reading data updates outdated buffers; frame IDs alone do not trigger it.
+    _=rgb_sensor.data;_=depth_sensor.data
+    frame=torch.minimum(tensor(rgb_sensor.frame),tensor(depth_sensor.frame)).long()
+    if not hasattr(env,'_fresh_cameras'):env._fresh_cameras={}
+    if device_name not in env._fresh_cameras:
+        with torch.inference_mode(False):
+            env._fresh_cameras[device_name]={
+                'frame':torch.full_like(frame,-1),
+                'feature':torch.zeros((env.num_envs,1976),device=env.device),
+                'history':FreshFrameHistory(env.num_envs,4,1976,env.device)}
+    cache=env._fresh_cameras[device_name]
+    changed=frame!=cache['frame']
+    if bool(changed.any()):
+        feature=_camera_frame(env,device_name,near,far)
+        cache['feature'][changed]=feature[changed]
+        cache['frame'][changed]=frame[changed]
+    return cache['history'].update(cache['feature'],frame)
+
+
+def _camera_frame(env, device_name, near, far):
     rgb_sensor = env.scene[device_name+'_rgb']
     depth_sensor = env.scene[device_name+'_depth']
     rgb = tensor(rgb_sensor.data.output['rgb'])[..., :3].float()/255.0
@@ -73,6 +97,10 @@ def camera_features(env, device_name, near, far):
     cloud = torch.cat((xyz/4., registered, valid[..., None].float(), color_valid[..., None].float()), -1)
     cloud = F.interpolate(cloud.permute(0, 3, 1, 2), size=(12, 16), mode='nearest').flatten(1)
     rgb_grid = F.interpolate(rgb.permute(0, 3, 1, 2), size=(9, 16), mode='area').flatten(1)
+    if getattr(env.cfg,'vision_target_mapping','legacy')=='hsv_component_v1':
+        from .vision_targets import hsv_targets
+        targets=hsv_targets(rgb,in_rgb,ru,rv,color_valid,kr,r,translation)
+        return torch.cat((cloud,rgb_grid,targets),-1).nan_to_num(0,posinf=0,neginf=0)
     blue = color_valid & (registered[..., 2] > registered[..., 0]+0.04) & (registered[..., 2] > registered[..., 1]+0.02)
     green = color_valid & (registered[..., 1] > registered[..., 0]+0.04) & (registered[..., 1] > registered[..., 2]+0.02)
     features = [cloud, rgb_grid]

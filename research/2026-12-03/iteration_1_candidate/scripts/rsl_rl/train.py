@@ -237,13 +237,15 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             raise ValueError(f"Unsupported runner class: {agent_cfg.class_name}")
         # Keep success-gated curriculum evidence in the same checkpoint as the
         # policy. A newer sidecar alone would mismatch an older resumed policy.
-        if hasattr(env.unwrapped, '_success_curriculum'):
-            original_save = runner.save
-            def save_with_curriculum(path, infos=None):
-                payload = dict(infos or {})
+        from iteration_1.tasks.manager_based.iteration_1.policy_contract import policy_contract, validate_policy_contract
+        original_save = runner.save
+        def save_with_curriculum(path, infos=None):
+            payload = dict(infos or {})
+            payload['oarbot_policy_contract']=policy_contract(env_cfg)
+            if hasattr(env.unwrapped, '_success_curriculum'):
                 payload['oarbot_curriculum'] = env.unwrapped._success_curriculum.state_dict()
-                original_save(path, payload)
-            runner.save = save_with_curriculum
+            original_save(path, payload)
+        runner.save = save_with_curriculum
         # configure_seed must be called after runner construction so that PyTorch deterministic settings
         # do not interfere with the runner's internal initialization.
         if args_cli.deterministic:
@@ -255,6 +257,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             print(f"[INFO]: Loading model checkpoint from: {resume_path}")
             # load previously trained model
             saved_info = runner.load(resume_path)
+            validate_policy_contract(env_cfg,saved_info)
             if hasattr(env.unwrapped, '_success_curriculum'):
                 if not isinstance(saved_info, dict) or 'oarbot_curriculum' not in saved_info:
                     raise ValueError('Research resume requires a checkpoint with curriculum evidence. Start a fresh research run.')

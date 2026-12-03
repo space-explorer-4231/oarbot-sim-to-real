@@ -1,4 +1,4 @@
-"""Opt-in, unvalidated-in-physics research variant; preserves the baseline task.
+"""Opt-in research variants; preserves the historical baseline task.
 
 Changes are hypotheses to measure separately. This is not a successful policy.
 """
@@ -14,13 +14,26 @@ class ResearchRewardsCfg(RewardsCfg):
 
 @configclass
 class ResearchEnvCfg(Iteration1EnvCfg):
+    policy_contract_version: int = 2
     research_controls: bool = True
     success_gated_curriculum: bool = True
     curriculum_min_episodes: int = 50
     curriculum_success_threshold: float = .6
     arm_reference_acceleration: float = 1.6
+    arm_local_action_scale: float = .5
+    arm_action_mapping: str = 'ready_centered_cubic_v1'
+    vision_target_mapping: str = 'hsv_component_v1'
+    fresh_camera_history: bool = True
     encoder_bias_range: float = 0.
     rewards: ResearchRewardsCfg = ResearchRewardsCfg()
+
+    def __post_init__(self):
+        super().__post_init__()
+        group=self.observations.policy
+        group.history_length=None
+        group.internal.history_length=4
+        group.room_rgbd.history_length=0
+        group.wrist_rgbd.history_length=0
 
 
 @configclass
@@ -36,18 +49,36 @@ class ResearchEvalEnvCfg(ResearchEnvCfg):
 class ControlsOnlyEnvCfg(ResearchEnvCfg):
     success_gated_curriculum: bool = False
     rewards: RewardsCfg = RewardsCfg()
+    vision_target_mapping: str = 'legacy'
+    fresh_camera_history: bool = False
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.observations.policy.history_length=4
 
 
 @configclass
 class GatedOnlyEnvCfg(ResearchEnvCfg):
     research_controls: bool = False
     rewards: RewardsCfg = RewardsCfg()
+    vision_target_mapping: str = 'legacy'
+    fresh_camera_history: bool = False
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.observations.policy.history_length=4
 
 
 @configclass
 class ProgressOnlyEnvCfg(ResearchEnvCfg):
     research_controls: bool = False
     success_gated_curriculum: bool = False
+    vision_target_mapping: str = 'legacy'
+    fresh_camera_history: bool = False
+
+    def __post_init__(self):
+        super().__post_init__()
+        self.observations.policy.history_length=4
 
 
 @configclass

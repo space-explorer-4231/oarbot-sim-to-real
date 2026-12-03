@@ -55,6 +55,10 @@ def _record_episodes(env, env_ids):
 def reset_task(env, env_ids):
     if env_ids is None: env_ids = torch.arange(env.num_envs, device=env.device)
     _record_episodes(env, env_ids)
+    for cache in getattr(env,'_fresh_cameras',{}).values():
+        cache['frame'][env_ids]=-1
+        cache['history'].reset(env_ids)
+        cache['feature'][env_ids]=0
     count = len(env_ids)
     def rand(lo, hi, shape):
         return torch.empty(shape, device=env.device).uniform_(lo, hi)
