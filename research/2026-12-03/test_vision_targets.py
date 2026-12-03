@@ -31,5 +31,11 @@ class VisionTests(unittest.TestCase):
         args=list(self.example());args[4][:]=False
         torch.testing.assert_close(module.hsv_targets(*args),torch.zeros((1,8)))
 
+    def test_pale_green_marker_has_its_own_threshold(self):
+        args=list(self.example())
+        args[0][:,14:17,10:13]=torch.tensor([.60,.80,.65])
+        result=module.hsv_targets(*args)
+        self.assertGreater(float(result[0,7]),.9)
+
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,27 @@
+{
+  "classification": "one saved pre-grasp room RGB-D frame; no injected sensor noise",
+  "truth_cube_center_optical_m": [
+    0.6304712891578674,
+    0.40124964714050293,
+    3.147608995437622
+  ],
+  "legacy_optical_m": [
+    0.5562318563461304,
+    0.4734552502632141,
+    3.157438039779663
+  ],
+  "hsv_optical_m": [
+    0.6151577234268188,
+    0.3905763030052185,
+    3.124610424041748
+  ],
+  "legacy_position_error_m": 0.1040276512503624,
+  "hsv_position_error_m": 0.02962026186287403,
+  "hsv_blue_confidence": 1.0,
+  "hsv_false_green_confidence": 0.0,
+  "limitations": [
+    "One frame, one scene, no statistical generalization.",
+    "Visible surface centroid differs from hidden cube center.",
+    "Physical camera calibration has not been measured."
+  ]
+}

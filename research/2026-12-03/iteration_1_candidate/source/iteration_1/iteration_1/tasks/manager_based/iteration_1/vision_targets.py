@@ -18,7 +18,9 @@ def hsv_targets(rgb, xyz_rgb, registered_u, registered_v, valid, kr, rotation, t
     """
     pixels=(rgb.detach().clamp(0,1)*255).byte().cpu().numpy()
     results=[]
-    for lower,upper in (((100,128,38),(135,255,255)),((45,115,38),(90,255,255))):
+    # The rendered green goal is deliberately translucent/pale (S about 40-72).
+    # Blue remains saturated; independent thresholds avoid widening its mask.
+    for lower,upper in (((100,128,38),(135,255,255)),((45,40,38),(90,255,255))):
         masks=[];centers=[];areas=[]
         for image in pixels:
             hsv=cv2.cvtColor(image,cv2.COLOR_RGB2HSV)

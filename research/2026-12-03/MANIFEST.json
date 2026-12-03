@@ -1,10 +1,15 @@
 {
-  "captured_utc": "2026-12-03T17:42:51.215249+00:00",
+  "captured_utc": "2026-12-03T17:45:27.954563+00:00",
   "files": [
     {
       "path": ".gitattributes",
       "bytes": 165,
       "sha256": "22e0c74b2c6a8daa12530313fbd921c521bcb1b5b60faa077129c78d287211fc"
+    },
+    {
+      "path": "analyze_camera_capture.py",
+      "bytes": 4547,
+      "sha256": "dafeed5f2b3fc4a23fc38d6cfd6395395e830a4693aac6c0b65221a3f11073f6"
     },
     {
       "path": "analyze_episodes.py",
@@ -78,8 +83,8 @@
     },
     {
       "path": "test_vision_targets.py",
-      "bytes": 1640,
-      "sha256": "fa1aa06176f17061f8323281e6c753c629832fa38a541bd70c33730fd26f052c"
+      "bytes": 1885,
+      "sha256": "48e4e6563e71c55a18375370199e8d5431a6e92bc562e2a2b591050da91584b5"
     },
     {
       "path": "iteration_1_candidate/.gitignore",
@@ -147,6 +152,11 @@
       "sha256": "874f1f85743f41d5a509181121f1771188b8b04abfe29520c4229300e2fc0622"
     },
     {
+      "path": "results/camera_target_comparison.json",
+      "bytes": 764,
+      "sha256": "c359f0fd265dc510011af467209bfabf70a30522e2782990c70ddd4cde41c117"
+    },
+    {
       "path": "results/candidate_native_smoke.json",
       "bytes": 1936,
       "sha256": "c24379bd626f7ca259fdec6f87bf367244e193c4985d2f60b50a6f327d42d87c"
@@ -160,6 +170,11 @@
       "path": "results/design_audit.png",
       "bytes": 163222,
       "sha256": "974bd2fb0e3539d2bfd6ee44832549cc67b3894f5d6960bea88d7e8198b54aff"
+    },
+    {
+      "path": "results/scripted_physics_v2.json",
+      "bytes": 20679,
+      "sha256": "991c747f5d5722955de7ed76ac0ad475eb535192e6efd929cec7467836c1230f"
     },
     {
       "path": "results/supplied_training_metrics.csv",
@@ -398,8 +413,8 @@
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/iteration_1/tasks/manager_based/iteration_1/vision_targets.py",
-      "bytes": 2756,
-      "sha256": "e2e3cf0bebdfb4d3182c8d03d176e211f85dc45a4eaaa4acaeb208727e7c5a3c"
+      "bytes": 2913,
+      "sha256": "70afc88aa13eaeabbafb57a4f137d0c6b73297b755b909b390500e35ff32c9bf"
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/iteration_1/tasks/manager_based/iteration_1/whole_body_actions.py",
@@ -473,8 +488,8 @@
     },
     {
       "path": "results/validation.json",
-      "bytes": 492,
-      "sha256": "2fc4210b1f7ff5112d1bfc48a896ebc5f01d1b96d84645e3ba1267bebad4aa16"
+      "bytes": 493,
+      "sha256": "fc289ca7c45a3eedfa61de73a5d61958f6641d1a3bb85fb3be024b6159e1d9e8"
     }
   ]
 }
