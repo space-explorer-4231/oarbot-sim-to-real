@@ -1,0 +1,3 @@
+# Preserve fetched upstream/license formatting while checking project code.
+sources/oarbots/** -whitespace
+iteration_1_candidate/THIRD_PARTY_LICENSES/** -whitespace

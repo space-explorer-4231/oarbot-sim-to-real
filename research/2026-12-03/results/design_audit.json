@@ -1,0 +1,65 @@
+{
+  "classification": "analytical design audit, not a physics rollout",
+  "baseline_commit": "0a73282ff42994a89b3c507713e369d9c6754476",
+  "source_sha256": {
+    "iteration_1_env_cfg.py": "0d67f204c6510881dfcaac694df72521a380dd0f2fcf0f39e73e9229e0a11948",
+    "mobile_robot_cfg.py": "7b8e65b80d924b6260beafa89c6c67ea26cea57f60569ca305a5997a204a5bbb",
+    "robot_cfg.py": "bea9c71f4d8e5507b41828133718463e9643cc6c29c4d2780b8536d2e788a52e",
+    "scene_cfg.py": "b43bfbfc378a61d94757f54d59dc6fb16a68253e7df37d2d5cb5389968442511",
+    "sensor_observations.py": "c280660fb789c927812b5d79ed83d340c407dc89a3b093a25ac3633535d5c1c2",
+    "task_logic.py": "875f0847dc1ec0abfb42832f9d230088ada69ac7c84fd052586862fe11955610",
+    "tool_frame.py": "44bcdf74485d82f6a5c5b9cffb0ff8a8bd83c4ed61a31de14e5e33bc0f406b36",
+    "whole_body_actions.py": "a57174251ac2bd46a7e0416900ead7797792d7d7ccb787ff9b7e5c9e6f802b31",
+    "__init__.py": "0ce8332a85a19c857ebd6e5221636140cc50a5787166c70be5dd3eb7874c15ba"
+  },
+  "control_hz": 60,
+  "camera_hz": 15,
+  "num_envs": 100,
+  "samples_per_ppo_update": 6400,
+  "stage_1_update_equivalent": 39.0625,
+  "stage_2_update_equivalent": 156.25,
+  "penalty_ramp_update_equivalent": 70.3125,
+  "curriculum_uses_success": false,
+  "discount_1_second": 0.5471566423907612,
+  "discount_5_seconds": 0.04904089407128572,
+  "discount_10_seconds": 0.0024050092913110673,
+  "discount_20_seconds": 5.784069691292562e-06,
+  "discount_efold_seconds": 1.6583193745570346,
+  "discount_sum_effective_steps": 99.99999999999991,
+  "camera_history_span_seconds": 0.05,
+  "camera_frame_period_seconds": 0.06666666666666667,
+  "static_push_rate_at_reset_per_second": 0.3794069854205344,
+  "static_push_undiscounted_reward_20_seconds": 7.588139708410688,
+  "static_push_discounted_reward_20_seconds": 0.6323413181734818,
+  "target_acceleration_fraction_over_1_6": [
+    0.8643143215716078,
+    0.8636493182465912,
+    0.8629393146965735,
+    0.8985794928974645,
+    0.8967244836224181,
+    0.8988494942474713
+  ],
+  "target_acceleration_rms_rad_s2": [
+    9.322355039789976,
+    9.313049442390032,
+    9.271604405202106,
+    12.396777598003354,
+    12.356555824233617,
+    12.407851281411997
+  ],
+  "initial_random_target_displacement_rms_20s_rad_unclamped_approx": [
+    0.06345079458393987,
+    0.06345079458393987,
+    0.06345079458393987,
+    0.08466841697665861,
+    0.08466841697665861,
+    0.08466841697665861
+  ],
+  "notes": [
+    "Target acceleration is not measured physical acceleration.",
+    "Random-walk approximation excludes servo dynamics, action correlation, and joint bounds.",
+    "Positive idle pushing reward establishes a shaping offset; it does not prove that idling is globally optimal.",
+    "A short discount horizon does not prevent a critic from propagating reward; this is an ablation hypothesis.",
+    "Simulator pose access in training-only scores is distinct from actor observation leakage."
+  ]
+}

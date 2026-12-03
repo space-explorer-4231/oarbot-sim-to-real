@@ -2,7 +2,9 @@
 
 This project studies how to train the OARBot mobile manipulator for tabletop manipulation and evaluate transfer from simulation to physical hardware. OARBot combines a Clearpath Dingo base with a six-joint Kinova Jaco arm.
 
-**November 23, 2026:** camera-based whole-body PPO is running with 100 parallel OARBots. One shared policy commands the mobile base, six arm joints, and three fingers. The task mixes cube lifting and pushing, with randomized starts, friction, calibration offsets, sensor noise, and one obstacle per arena.
+**December 3, 2026 research audit:** [findings, plots, math and experimental code](research/2026-12-03/README.md). The audit identifies camera, reward, curriculum and command-continuity issues. Four candidate task variants passed 14 offline checks; native validation and improved task success remain pending.
+
+**November 23, 2026:** a camera-based whole-body PPO run was launched with 100 parallel OARBots. One shared policy commands the mobile base, six arm joints, and three fingers. The task mixes cube lifting and pushing, with randomized starts, friction, calibration offsets, sensor noise, and one obstacle per arena. The final run outcome has not yet been retrieved.
 
 **Start here:** [working code and beginner guide](isaac_lab/iteration_1/README.md) · [PPO/control/reward math](isaac_lab/iteration_1/MATH.md) · [all parameters](isaac_lab/iteration_1/PARAMETERS.md) · [credits](isaac_lab/iteration_1/CREDITS.md) · [verification and limits](isaac_lab/iteration_1/EVIDENCE.md).
 

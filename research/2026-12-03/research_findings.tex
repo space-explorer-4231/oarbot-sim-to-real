@@ -1,0 +1,406 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,graphicx,xcolor,hyperref,enumitem}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{OARBot Whole Body Learning\\Training Audit and Experimental Revisions}
+\author{Mateusz Zalewski\\\small Implementation and analysis assisted by OpenAI Codex}
+\date{December 3, 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\textbf{Current status.} This note reports an analysis of archived implementation
+code and supplied training excerpts, plus offline tests of experimental adapters.
+The experimental variant has not yet been validated in Isaac Sim. It establishes
+neither successful learned grasping nor a sim-to-real breakthrough.
+
+\section{Findings that change the next experiment}
+The existing system runs one shared PPO actor across parallel mobile OARBot
+arenas. It is substantially harder than the arm-reaching task in Kim et
+al.~\cite{kim}: the actor must also coordinate mobile navigation, fingers,
+obstacle interactions and visual perception. Reusing the paper's PPO settings
+does not reproduce its experimental conditions.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Finding & Evidence and implication\\
+\midrule
+No demonstrated learned success in available excerpts &
+24 supplied snapshots cover iteration indices 29--45 and 96--102. The reported
+lift and push termination metrics are zero in each. The last snapshot has
+659,200 transitions. This does not establish the final outcome of the run.\\
+Experience collection dominates &
+At index 102, collection took 17.370 s and PPO optimization 0.535 s of a
+17.91 s update. Collection is about 97\% of elapsed update time. Benchmark
+rendering, observation processing, resets and physics before scaling.\\
+The wrist has a close-range blind region &
+Static projection of the cube center at a downward pre-grasp gives wrist RGB
+pixel $(80,103.64)$ for a $160\times90$ image, and optical depth 0.14515 m.
+The center is outside RGB and below the configured 0.25 m depth cutoff.
+Rendered visibility still needs verification.\\
+Difficulty advances without mastery &
+The baseline changes stages at 250,000 and 1,000,000 transitions, independent
+of success. At 100 environments these thresholds are about 39 and 156 PPO
+updates. An unsuccessful learner can be moved to a harder distribution.\\
+Pushing reward can hide inactivity &
+A stationary cube at the initial 0.12 m goal separation receives a positive
+shaping rate of 0.3794 reward/s. Positive pushing reward alone is not evidence
+of a push. This offset does not prove idling is globally optimal.\\
+Command continuity is not explicitly constrained &
+The lab's MoveIt configurations specify 1.6 rad/s$^2$ acceleration limits.
+The baseline action adapter does not explicitly enforce reference acceleration.
+Physical joint acceleration was not measured in this audit.\\
+\bottomrule
+\end{tabularx}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{results/supplied_training_metrics.png}
+\caption{Historical measurements recovered from the user's terminal excerpts.
+Each point is a supplied snapshot. Gaps are unobserved. Termination metrics are
+training diagnostics, not a held-out success-rate evaluation.}
+\end{figure}
+
+\section{What the implementation actually trains}
+Each isolated arena contains a mobile base, Kinova six-joint arm, three-finger
+gripper, table, blue cube, obstacle and two RGB-D devices. Four optical products
+render separate RGB and depth frusta. Robot copies contribute experience to one
+actor and one critic; they do not each train a separate network.
+
+The action is
+\[
+ a_t=(a^{v_x},a^{v_y},a^{\omega_z},a^{q_1},\ldots,a^{q_6},
+ a^{f_1},a^{f_2},a^{f_3})\in[-1,1]^{12}.
+\]
+The baseline observes joint encoders and velocities, previous action, task mode,
+camera-derived sampled colored points, small RGB grids and color centroids.
+Its per-frame feature vector has 4,014 values; four control-step history entries
+give 16,056 inputs. The actor and critic each use an ELU MLP with hidden widths
+256, 128 and 64. Their linear-layer parameter counts are respectively 4,152,524
+and 4,151,809, excluding distribution parameters and normalization buffers.
+The architecture and RSL-RL implementation are project choices, not settings
+reported by Kim et al.
+
+True scene coordinates and contact forces are used by the training scorekeeper.
+They are excluded from actor inputs. A camera-derived target or a pose estimated
+from encoders/odometry is compatible with this restriction; directly reading the
+simulator's target or base pose into the actor is not. The current observation
+code does not implement an explicit visual base-pose estimator, wheel-odometry
+integrator or IMU channel. These cannot be assumed present merely because the
+real robot has corresponding sensors.
+
+The lift criterion requires a cube rise exceeding 8 cm, contact from at least two
+distinct fingers, a nearby tool, and a continuous 0.5 s hold. The push criterion
+requires goal error below 2.5 cm, the cube remaining on the tabletop and speed
+below 0.08 m/s for 0.5 s. Episodes have a 20 s simulated limit. Cloning arenas or
+showing movement establishes neither criterion.
+
+\section{PPO settings and objective}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Setting & Baseline value\\\midrule
+Discount $\gamma$ & 0.99\\
+GAE $\lambda$ & 0.95\\
+Initial learning rate & $10^{-3}$\\
+PPO clipping $\epsilon$ & 0.2\\
+Entropy coefficient & 0.01\\
+Epochs / minibatches & 8 / 4\\
+Maximum gradient norm & 1.0\\
+Steps per environment per update & 64\\
+Maximum PPO iterations & 1,000\\
+Initial Gaussian action standard deviation & 0.35\\
+Physics / policy / camera rate & 240 / 60 / 15 Hz\\
+Learning wall-time cap & 3 h after initialization\\\bottomrule
+\end{tabular}
+\end{center}
+The PPO values through the maximum-iteration setting follow Kim et al.'s Table 3. Adaptive learning-rate
+control with desired KL 0.01, action distribution, network architecture, rates,
+whole-body rewards and three-hour cap are adaptations. Learning stops at the
+earlier of its iteration budget and wall-time cap. Startup and shader compilation
+are additional time.
+
+For old rollout policy $\pi_{\theta_{\rm old}}$, the probability ratio is
+\[
+ \rho_t(\theta)=\frac{\pi_\theta(a_t\mid o_t)}
+ {\pi_{\theta_{\rm old}}(a_t\mid o_t)}.
+\]
+The clipped surrogate, temporal-difference residual and GAE are
+\begin{align}
+ L_{\rm clip}(\theta)&=\E_t\left[\min\left(\rho_t\hat A_t,
+ \clip(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\right)\right],\\
+ \delta_t&=r_t+\gamma(1-d_t)V(o_{t+1})-V(o_t),\\
+ \hat A_t&=\sum_{\ell\geq0}(\gamma\lambda)^\ell\delta_{t+\ell}.
+\end{align}
+The finite rollout sum stops at rollout/episode boundaries with appropriate
+bootstrapping. True termination and time-limit truncation need distinct handling.
+An optimizer minimizes a loss of the form
+\[
+ L=-L_{\rm clip}+c_V L_V-\beta\E[\mathcal H(\pi_\theta)],
+ \qquad c_V=1,\quad\beta=0.01,
+\]
+with clipped value loss enabled. PPO already uses backpropagation to train the
+actor and critic. It does not differentiate through simulator dynamics.
+
+With $N=100$ and $T=64$, each update collects $NT=6,400$ transitions and uses
+minibatches of 1,600 transitions, giving $8\times4=32$ optimizer minibatch steps.
+Iteration index 102 corresponds to 103 updates:
+\[
+ 103\times100\times64=659,200.
+\]
+Transition count is not an episode count or a count of learned skills.
+
+\section{Analytical checks}
+\subsection{Discounting and exploration have physical time scales}
+At policy interval $\Delta t=1/60$ s, a reward delayed $s$ seconds is multiplied
+by $\gamma^{s/\Delta t}$. With $\gamma=0.99$,
+\[
+ \gamma^{60}=0.5472,\quad \gamma^{300}=0.04904,\quad
+ \gamma^{600}=0.002405,\quad \gamma^{1200}=5.784\times10^{-6}.
+\]
+Its e-folding time is $-\Delta t/\log\gamma=1.658$ s. A critic can propagate
+delayed value, but the objective still strongly discounts late rewards. A
+$\gamma=0.997$ ablation extends this scale to about 5.55 s; it is an experimental
+choice, not a demonstrated improvement or a setting copied from the first paper.
+
+The original arm target integrates actions:
+\begin{align*}
+ q^*_{t+1}&=\clip\left(q^*_t+\Delta t\,s\odot a_t,q_{\min},q_{\max}\right),\\
+ s&=(0.314,0.314,0.314,0.419,0.419,0.419)\ \mathrm{rad/s}.
+\end{align*}
+For independent, zero-mean initial actions with standard deviation $\sigma=0.35$,
+the unclamped target random walk has approximate RMS displacement
+\[
+ \operatorname{RMS}(q^*_K-q^*_0)=\sigma s\Delta t\sqrt K.
+\]
+At $K=1200$ (20 s), this is only about 0.0635 rad for joints 1--3 and 0.0847 rad
+for joints 4--6. This is a hypothesis for weak initial exploration, not a model
+of the trained policy or servo dynamics. Correlated actions and learned nonzero
+means change the result. The baseline also hides its integrated arm reference
+from the actor, even though it supplies measured joints and the previous action.
+
+\subsection{Stationary pushing reward}
+For initial goal separation $d=0.12$ m, the original shaping rate is
+\[
+ r_{\rm push}=4\left[1-\tanh(d/0.08)\right]=0.379407.
+\]
+An unchanged on-table cube receives approximately 7.588 reward over a full 20 s
+episode before discounting and other reward terms. The candidate replaces this
+term with signed progress:
+\[
+ r^{\rm progress}_t=\frac4{0.12}(d_{t-1}-d_t),
+\]
+masked to the pushing task and on-table condition. The first sample after reset
+has no progress reward. The adapter divides by $\Delta t$ before the manager's
+reward-rate integration, so the actual transition reward is the expression
+above. A stationary cube earns zero from this term. This is a reward redesign;
+no policy-invariance theorem or absence of reward exploitation is claimed.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{results/design_audit.png}
+\caption{Calculated properties of the archived action/reward/curriculum design.
+These curves are not learned-policy performance.}
+\end{figure}
+
+\subsection{Camera geometry}
+Let $p_L$ be a point in wrist-link coordinates and $(R_{LC},t_{LC})$ the saved
+OpenGL camera mount. Its ROS optical coordinate is
+\[
+ p_C=\operatorname{diag}(1,-1,-1)R_{LC}^{\mathsf T}(p_L-t_{LC}),\quad
+ u=f_x x_C/z_C+c_x,\quad v=f_y y_C/z_C+c_y.
+\]
+The saved tool offset is $(0,0,-0.16)$ m. For the intended downward tool
+orientation and a cube 0.045 m below it, $p_L=(0,0,-0.205)$ m. The saved mount
+gives $p_C\simeq(0,0.10640,0.14515)$ m. The $160\times90$ training RGB pinhole
+uses $f_x=f_y=80$, $c_x=80$, $c_y=45$, giving
+\[
+ (u,v)\simeq(80,103.64),\qquad
+ \tan^{-1}(y_C/z_C)=36.24^\circ>29.36^\circ.
+\]
+The center lies below the RGB field and its depth is rejected. Cube corners,
+occlusion and actual camera distortion require rendered/physical checks.
+Microsoft specifies a nominal 0.25 m minimum for WFOV modes~\cite{kinect};
+simply reducing the simulation cutoff would not establish hardware fidelity.
+The two simulated optics are currently co-located, and measured physical
+RGB/depth baseline and extrinsics remain calibration requirements.
+
+A sensible next test is room/wrist confidence handover: use room-camera evidence
+and encoder feedback when wrist depth is invalid. Moving the virtual camera
+merely to improve reward would change the digital twin unless the physical mount
+and calibration change too. The current four-control-step visual history spans
+only 0.05 s, shorter than one 15 Hz frame period. A tested fresh-frame-history
+utility is provided, but its native sensor frame-counter integration is pending.
+
+\section{Experimental code and evidence limits}
+The separate \texttt{iteration\_1\_candidate} project preserves the archived
+baseline task and adds opt-in Controls, Gated, Progress and combined Research
+task registrations, including evaluation counterparts. It has not been installed
+over the live server project.
+
+\begin{itemize}
+\item \textbf{Controls:} normalized position commands span the configured arm
+joint ranges; a reference generator limits velocity, acceleration and position.
+Finger references use 1 rad/s and 1.6 rad/s$^2$ limits from the lab's MoveIt
+configuration~\cite{limits}. These are configured maxima; MoveIt also has
+default velocity/acceleration scaling factors of 0.1, which are separate from
+these limits. Commanded arm reference and velocity enter the
+actor as internal controller memory. This changes the observation dimension and
+requires a newly trained compatible checkpoint.
+\item \textbf{Calibration:} the controls variant treats actuator-reference
+calibration offsets separately from encoder bias. Independent encoder bias
+defaults to zero; fast encoder noise remains. The original correlated bias
+semantics are retained in the legacy action mode.
+\item \textbf{Gated curriculum:} both task modes must each have at least 50
+complete episodes and at least 60\% success in their most recent window of at
+most 100. Partial warm-start episodes, manual resets and episodes begun in older
+stages cannot promote the next stage. Thresholds are project choices.
+\item \textbf{Logging:} episodes retain their starting stage. Curriculum evidence
+is stored with research checkpoints so a resumed policy does not silently inherit
+the evidence of a newer checkpoint.
+\item \textbf{Offline validation:} 14 regression checks passed across reference
+reversals and stops, position tracking, per-environment resets, action routing,
+observation shape, legacy compatibility, curriculum and episode filtering.
+These tests use numerical and fake-asset interfaces, not simulated contact.
+\end{itemize}
+
+The command generator uses $q_{t+1}=q_t+\Delta t\,v_{t+1}$. For positive speed
+$v$ and acceleration limit $a$, let $k=\lceil v/(a\Delta t)\rceil$. Its discrete
+braking distance, including the next position update, is
+\[
+ D(v)=\Delta t\left[kv-a\Delta t\,k(k-1)/2\right].
+\]
+The generator bounds velocity using the inverse of this function and slews
+velocity by at most $a\Delta t$. This avoids relying on an abrupt final position
+clip to enforce a joint stop. It constrains command trajectories; USD drives,
+effort saturation, tracking error, contacts and actual physical acceleration need
+separate measurements. No joint torque limits were increased.
+
+\section{PPO and BPTT comparison that can support a paper}
+SuperMimic learns a differentiable model from simulator transitions and trains a
+policy through short imagined rollouts~\cite{supermimic}. Its reported task is
+humanoid motion tracking with dense reference rewards on flat ground, not
+camera-based mobile grasping. Its speedup is not a guaranteed OARBot result.
+Its friction range $[0.3,1.2]$ and calibration-offset range $[-0.01,0.01]$ rad
+inspired this project's randomization; the full randomization implementation is
+not an exact reproduction.
+
+For a model $\hat s_{t+1}=f_\omega(\hat s_t,a_t,\xi)$, a representative policy
+objective is
+\[
+ J(\theta)=\E\left[\sum_{t=0}^{H-1}\gamma^t\hat r_t+
+ \gamma^H V_\psi(\hat s_H)\right],\quad
+ a_t=\pi_\theta(\hat o_t,g_t).
+\]
+During the actor update, model parameters $\omega$ are held fixed while gradients
+pass through its dynamics:
+\[
+ \frac{d\hat s_{t+1}}{d\theta}=
+ \frac{\partial f_\omega}{\partial s}\frac{d\hat s_t}{d\theta}+
+ \frac{\partial f_\omega}{\partial a}\frac{da_t}{d\theta}.
+\]
+This is BPTT. The real simulator need not be differentiable. SuperMimic uses
+$H=32$ imagined steps and an 8-step world-model fitting window; those settings
+do not by themselves create a reliable world model for contacts or occlusion.
+No OARBot world-model/BPTT training result is available in this audit.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Order & Experiment and pass condition\\\midrule
+1 & Retrieve the full saved run, episode CSV, checkpoints, configuration and
+current asset hashes. Audit actual drives, joint frames and sensor timestamps.\\
+2 & Demonstrate a collision-aware scripted approach, physical grasp, lift and
+release in the current task. Test base travel and each joint. Scripted success
+establishes task feasibility, not learned success.\\
+3 & Render both camera views along the approach; compare camera estimates to
+training-only diagnostic truth. Measure visibility, depth validity and target
+error rather than using truth in the actor.\\
+4 & Benchmark 16, 32, 64 and 100 camera-equipped environments without streaming,
+then with streaming. Record transitions/s, reset cost and memory. Increase
+capacity only after stable measurements.\\
+5 & Compare original PPO, controls-only, gated-only, progress-only and combined
+variants under matching budgets. Keep the $\gamma=0.997$ change separate.\\
+6 & Collect transitions with episode IDs and executed actions for the model.
+Split by complete episode. Validate 1-, 8- and 32-step predictions against
+persistence and action-ignorant baselines before actor BPTT.\\
+7 & Compare PPO and world-model/BPTT on the same observations, actions, rewards,
+initial states and evaluation set. Count model fitting and collection in the
+same wall-time budget. Start with a clearly labelled pilot seed; repeat seeds
+42, 43 and 44 before making a general algorithm-comparison claim.\\
+\bottomrule\end{tabularx}
+
+For held-out evaluation, freeze learning and report separate lift/push success,
+collision frequency, completion time and final tool/object error. Stratify by
+start distance, friction, calibration offset and visibility. A success fraction
+$\hat p=k/n$ can be accompanied by the Wilson interval
+\[
+ \frac{\hat p+z^2/(2n)\ \pm\ z\sqrt{\hat p(1-\hat p)/n+z^2/(4n^2)}}
+ {1+z^2/n},\qquad z=1.96.
+\]
+Episode intervals assume independent trials; they do not replace uncertainty
+across independent training seeds. Training rewards and a single IK target's
+position error are not grasp success rates.
+
+The latent reachability safety filter of Nakamura et al.~\cite{safety} is a
+subsequent experiment once a capable policy and validated predictive model exist.
+Collision penalties are not that safety filter, and it would not provide an
+unconditional physical safety guarantee. No real robot was commanded in this work.
+
+\section{Compute implication}
+At the last supplied snapshot, even eliminating the entire 0.535 s PPO optimizer
+time would improve an update by only about $17.91/(17.91-0.535)=1.031\times$.
+This does not bound a model-based method that reduces expensive simulator data
+collection. It explains why simply replacing the optimizer is insufficient.
+
+At 1,000 environments, one float32 rollout tensor containing 64 observations of
+16,056 values per environment alone occupies
+\[
+ 64\times1000\times16056\times4=4,110,336,000\ \mathrm{bytes}
+ \simeq3.83\ \mathrm{GiB}.
+\]
+Physics, render products, additional rollout tensors and network activations add
+to this. The four optical products total 111,424 pixels per environment per
+camera refresh. Shared memory capacity does not establish training throughput;
+the maximum practical environment count must be benchmarked with sensors enabled.
+
+\section{Reproducibility and attribution}
+The archived project baseline is commit
+\texttt{0a73282ff42994a89b3c507713e369d9c6754476} in
+\href{https://github.com/space-explorer-4231/oarbot-sim-to-real}{oarbot-sim-to-real}.
+The source, log-excerpt and result hashes accompany the analysis scripts.
+The RPI configuration inspected here is pinned to
+\texttt{a6a3aeda52764149a256e0415407ac492d463459}.
+The legacy Assistive-Robotics redundancy resolver is ROS~1 code using
+\texttt{rospy} and a quadratic program~\cite{resolver}; it is neither a PPO
+policy nor a drop-in ROS~2 Jazzy/Isaac Lab driver. MoveIt limits and frame
+definitions are useful references, but do not supply calibrated simulated gains,
+mass distributions or contact properties.
+
+Original algorithms and findings remain credited to their authors. Task design,
+integration and experimental revisions are Mateusz Zalewski's project work with
+OpenAI Codex assistance. Isaac Lab/RSL-RL and robot assets retain their upstream
+notices. The source papers' results must not be presented as OARBot results.
+
+\begin{thebibliography}{9}
+\bibitem{kim} M. Kim, D.-G. Yuk, J. Lee, and J. W. Sohn.
+\emph{Sim-to-Real Transfer of Deep Reinforcement Learning for Robotic
+Pick-and-Place Tasks}. IJPEM 27, 3745--3763, 2026.
+\href{https://doi.org/10.1007/s12541-026-01595-5}{doi:10.1007/s12541-026-01595-5}.
+\bibitem{ppo} J. Schulman et al. \emph{Proximal Policy Optimization Algorithms}.
+\href{https://arxiv.org/abs/1707.06347}{arXiv:1707.06347}, 2017.
+\bibitem{supermimic} Q. Liao et al. \emph{SuperMimic: Scaling Humanoid Whole-Body
+Control with One Differentiable World Model}. CoRL 2026.
+\href{https://arxiv.org/abs/2610.28480}{arXiv:2610.28480v3}, November 19, 2026.
+\bibitem{safety} K. Nakamura, L. Peters, and A. Bajcsy.
+\emph{Generalizing Safety Beyond Collision-Avoidance via Latent-Space
+Reachability Analysis}. RSS 2025.
+\href{https://arxiv.org/abs/2502.00935}{arXiv:2502.00935}.
+\bibitem{kinect} Microsoft. \emph{Azure Kinect DK hardware specifications}.
+\href{https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification}{Official hardware specification}, accessed December 3, 2026.
+\bibitem{limits} RPI Robotics. \emph{OARBot Blue MoveIt joint limits}.
+\href{https://github.com/rpiRobotics/oarbots/blob/a6a3aeda52764149a256e0415407ac492d463459/src/oarbot_blue_moveit/config/joint_limits.yaml}{Pinned configuration}, accessed December 3, 2026.
+\bibitem{resolver} RPI Robotics. \emph{Assistive-Robotics redundancy resolver}.
+\href{https://github.com/rpiRobotics/Assistive-Robotics/blob/eefd0498486e6b0c6376941c4b115892d5b9c689/src/oarbot_control/src/oarbot_redundancy_resolver.py}{Pinned source}, accessed December 3, 2026.
+\end{thebibliography}
+\end{document}

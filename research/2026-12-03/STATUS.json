@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-03",
+  "deadline": "2026-12-03T23:59:59-05:00",
+  "baseline_preserved": true,
+  "live_server_authentication": "connected successfully with a longer authentication timeout; server GPU idle and 118 GiB RAM available at initial inspection",
+  "completed": [
+    "Reviewed all three supplied papers against the archived task",
+    "Inspected pinned RPI MoveIt joint limits and legacy ROS controller",
+    "Recovered 24 historical training metric snapshots",
+    "Computed wrist-camera pre-grasp projection and configured depth blind region",
+    "Audited reward, discount, curriculum, action integration and collection cost",
+    "Implemented isolated Controls, Gated, Progress and combined candidate variants",
+    "Passed 14 offline numerical/adapter/analysis regression checks",
+    "Prepared read-only full-run audit and episode-analysis tools"
+  ],
+  "pending": [
+    "Retrieve final November training checkpoint and complete episode records",
+    "Inspect current server resources, guidance and source changes",
+    "Validate candidate against installed native Isaac APIs and actual physics",
+    "Render and verify camera geometry findings",
+    "Run scripted controllability/contact tests in current task",
+    "Benchmark camera-equipped environment scaling",
+    "Train and evaluate candidate PPO policies",
+    "Collect model data and validate a differentiable world model",
+    "Run matched PPO versus world-model/BPTT comparison",
+    "Learned reachability safety filter and physical robot transfer"
+  ],
+  "claims_not_established": [
+    "Reliable learned whole-body grasping",
+    "Improved held-out task success from these revisions",
+    "1000-environment camera-equipped training performance",
+    "BPTT speedup or real-robot transfer"
+  ]
+}

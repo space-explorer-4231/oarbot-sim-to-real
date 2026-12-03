@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "repository": "https://github.com/space-explorer-4231/oarbot-sim-to-real",
+    "commit": "0a73282ff42994a89b3c507713e369d9c6754476",
+    "path": "isaac_lab/iteration_1"
+  },
+  "papers": [
+    {
+      "title": "Sim-to-Real Transfer of Deep Reinforcement Learning for Robotic Pick-and-Place Tasks",
+      "url": "https://doi.org/10.1007/s12541-026-01595-5",
+      "supplied_pdf_sha256": "6007c8453e457be4db39492ca041c785c55c88107c61e63a5f9fc7d2a7f4925e",
+      "used_for": "Arm-reaching scope, separate gripper, Table 3 PPO settings and reward equations"
+    },
+    {
+      "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+      "url": "https://arxiv.org/abs/2610.28480",
+      "version": "v3, 2026-11-19",
+      "supplied_pdf_sha256": "a9786a045ba2d0b102f68b7d8095666ce96e2daaf84aa81206fbf92afa82f0d0",
+      "used_for": "Randomization ranges, model fitting, imagined-rollout BPTT and task limitations"
+    },
+    {
+      "title": "Generalizing Safety Beyond Collision-Avoidance via Latent-Space Reachability Analysis",
+      "url": "https://arxiv.org/abs/2502.00935",
+      "supplied_pdf_sha256": "b6eff9578979cb4cd1def33b65236fd29f13284d370b44795944f73771c72d9d",
+      "used_for": "Future latent safety-filter direction, distinguished from collision penalties"
+    }
+  ],
+  "robot_references": [
+    {
+      "repository": "https://github.com/rpiRobotics/oarbots",
+      "commit": "a6a3aeda52764149a256e0415407ac492d463459",
+      "license": "Apache-2.0",
+      "used_for": "MoveIt maximum velocity/acceleration, default scaling, joint/tool and mounting descriptions"
+    },
+    {
+      "repository": "https://github.com/rpiRobotics/Assistive-Robotics",
+      "commit": "eefd0498486e6b0c6376941c4b115892d5b9c689",
+      "used_for": "Read-only inspection of legacy ROS 1 velocity-allocation controller; source not redistributed"
+    }
+  ],
+  "hardware_specification": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification",
+  "read_only_notion_context": "User's OARBot research notes consulted; private content not redistributed"
+}

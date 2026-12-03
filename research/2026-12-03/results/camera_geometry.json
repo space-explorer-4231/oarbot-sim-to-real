@@ -1,0 +1,89 @@
+{
+  "classification": "static analytical projection; not measured image visibility",
+  "calibration": "baseline assets/sensor_mounts.json",
+  "points_wrist_link_frame_m": {
+    "tool_origin": [
+      0,
+      0,
+      -0.16
+    ],
+    "cube_center_at_downward_pregrasp": [
+      0,
+      0,
+      -0.205
+    ]
+  },
+  "projection": {
+    "tool_origin": {
+      "rgb": {
+        "optical_xyz_m": [
+          -5.2814400869949654e-17,
+          0.10640000000567064,
+          0.10015000357024471
+        ],
+        "pixel_uv": [
+          79.99999999999996,
+          129.9925082077843
+        ],
+        "inside_image": false,
+        "passes_training_depth_minimum": false,
+        "vertical_angle_deg": 46.733184115459245,
+        "vertical_half_fov_deg": 29.357753542791276
+      },
+      "depth": {
+        "optical_xyz_m": [
+          -5.2814400869949654e-17,
+          0.10640000000567064,
+          0.10015000357024471
+        ],
+        "pixel_uv": [
+          63.99999999999998,
+          103.25635839867046
+        ],
+        "inside_image": true,
+        "passes_training_depth_minimum": false,
+        "vertical_angle_deg": 46.733184115459245,
+        "vertical_half_fov_deg": 59.99999974443544
+      }
+    },
+    "cube_center_at_downward_pregrasp": {
+      "rgb": {
+        "optical_xyz_m": [
+          1.933806115354598e-15,
+          0.10639988592504315,
+          0.1451500035701001
+        ],
+        "pixel_uv": [
+          80.00000000000107,
+          103.64271901235325
+        ],
+        "inside_image": false,
+        "passes_training_depth_minimum": false,
+        "vertical_angle_deg": 36.24268287959414,
+        "vertical_half_fov_deg": 29.357753542791276
+      },
+      "depth": {
+        "optical_xyz_m": [
+          1.933806115354598e-15,
+          0.10639988592504315,
+          0.1451500035701001
+        ],
+        "pixel_uv": [
+          64.0000000000005,
+          91.08591196524567
+        ],
+        "inside_image": true,
+        "passes_training_depth_minimum": false,
+        "vertical_angle_deg": 36.24268287959414,
+        "vertical_half_fov_deg": 59.99999974443544
+      }
+    }
+  },
+  "additional_tool_to_cube_distance_for_both_channels_m": 0.105,
+  "notes": [
+    "Projected point visibility does not guarantee unoccluded rendered visibility.",
+    "Cube corners may enter the image even when the center is outside.",
+    "Camera mounts are ideal authored estimates; verify against real calibration before changing the digital twin.",
+    "Room-camera fusion and encoder feedback remain available near the wrist depth blind zone."
+  ]
+}

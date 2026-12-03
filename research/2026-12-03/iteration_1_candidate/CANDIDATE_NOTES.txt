@@ -1,0 +1,69 @@
+OARBot December 3 research candidate
+
+Status: LOCAL EXPERIMENTAL CODE. Not deployed to SVR2 or validated in physics.
+The production project and its saved models have not been changed.
+
+New task IDs (all retain mobile base, arm, fingers and both RGB-D devices):
+  Oarbot-Iteration1-Controls-v0
+  Oarbot-Iteration1-Gated-v0
+  Oarbot-Iteration1-Progress-v0
+  Oarbot-Iteration1-Research-v0
+Each also has an -Eval-v0 counterpart with held-out reset settings.
+The original Oarbot-Iteration1-Mobile-v0 and -Eval-v0 remain registered.
+
+Controls variant:
+  - Absolute normalized joint-position setpoints span configured joint ranges.
+  - The arm reference retains the baseline conservative velocity caps and adds
+    a 1.6 rad/s^2 acceleration cap. Finger references use 1 rad/s and 1.6 rad/s^2.
+  - These are COMMAND limits. Actual motion/contact/effort limits need measurement.
+  - Controller reference position and velocity are available to the actor as
+    internal state; scene coordinates are not added.
+  - Actor input changes from 16056 to 16104 values. Start a fresh compatible run.
+  - Joint-reference calibration offsets and encoder bias are separated.
+  - No torque cap, robot mesh, camera mount or physical sensor range is changed.
+
+Gated variant:
+  - Each required mode needs at least 50 complete episodes and >=60% success in
+    its latest <=100-episode window before difficulty advances.
+  - Partial warm starts, manual resets and older-stage episodes cannot promote.
+  - The starting stage is logged with each episode.
+  - Curriculum evidence is embedded in saved research checkpoints.
+
+Progress variant:
+  - Replaces the pushing proximity reward with signed cube-to-goal progress.
+  - A stationary cube earns zero from this pushing term.
+  - Other dense reaching/base rewards remain; inactivity can still earn them.
+
+Combined Research variant enables all three changes.
+The default research PPO retains gamma=.99 and the Table 3 starting values.
+A separate --agent long_horizon_cfg_entry_point selects gamma=.997.
+Keep this change separate when testing whether another revision helps.
+
+Example commands AFTER asset setup and simulator validation on the server:
+
+  cd /home/zalewm3/isaac_lab/research_2026_12_03
+  bash scripts/research_train.sh --num_envs 16 --max_iterations 3 --hours 0.1
+
+Controls-only example, fresh run:
+  bash scripts/train.sh --task Oarbot-Iteration1-Controls-v0 --num_envs 16 \
+    --max_iterations 3 --hours 0.1 --seed 42 --run_name controls_smoke
+
+Add --watch only for a streaming check with port 49100 available. Offscreen runs
+still render both RGB-D devices for the actor. Closing WebRTC does not disable
+these cameras. No world-model/BPTT or learned safety training has been added.
+
+Before a long run:
+  1. Confirm current server availability and inspect existing GPU processes.
+  2. Hash and audit the current USD; validate joint zero conventions/tool frame.
+  3. Verify native reset/step/checkpoint/resume/playback with four robots.
+  4. Demonstrate scripted physical grasp/lift/release in the current task.
+  5. Inspect both RGB-D views at pre-grasp and grip; measure camera blind spots.
+  6. Benchmark 16/32/64/100 environments and select measured throughput.
+  7. Evaluate a saved policy on complete held-out episodes, separately by mode.
+
+FreshFrameHistory is an offline-tested utility. Native sensor frame IDs, image
+timestamps and per-frame noise integration still need to be wired and verified.
+It is not enabled in the candidate actor yet.
+
+Upstream notice and credits remain in CREDITS.md and THIRD_PARTY_LICENSES.
+Original integration/revisions: Mateusz Zalewski, with OpenAI Codex assistance.
