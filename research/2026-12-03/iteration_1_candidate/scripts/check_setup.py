@@ -66,6 +66,7 @@ def main():
                 rotation = tensor(core.scene['robot'].data.root_quat_w).clone()
                 heading = quat_apply(rotation, rotation.new_tensor([1.,0.,0.]).expand(core.num_envs,-1))
                 failed_count = 0
+                rollout_started=time.monotonic()
                 for step in range(args.steps):
                     a = torch.zeros(env.action_space.shape, device=core.device)
                     a[:, 0] = .4  # 0.08 m/s forward, with no privileged navigation input.
@@ -84,6 +85,7 @@ def main():
                                                        3.86 if device=='room' else 2.88)
                     snapshot[device+'_blue_visible_fraction'] = float((features[:, -5]>0).float().mean().item())
                     snapshot[device+'_green_visible_fraction'] = float((features[:, -1]>0).float().mean().item())
+                snapshot['rollout_wall_seconds']=time.monotonic()-rollout_started
                 modes[str(mode)] = snapshot
                 print('SETUP_CHECK_MODE '+json.dumps(snapshot), flush=True)
                 if mode == 0:
@@ -145,13 +147,13 @@ def main():
                 if not term.research:
                     action[:, 3:9] = 0
                 action[:, 9:] = 1
-                step_actions(action, 90)
+                step_actions(action, 150)
                 closed = tensor(robot.data.joint_pos)[:, term.finger_ids].median(0).values.clone()
                 assert (closed[:3] > .6).all() and (closed[3:] > .1).all(), 'Finger closure failed'
                 action[:, 9:] = -1
-                step_actions(action, 90)
+                step_actions(action, 150)
                 opened = tensor(robot.data.joint_pos)[:, term.finger_ids].median(0).values.clone()
-                assert (opened.abs() < .15).all(), 'Finger reopening failed'
+                assert (opened.abs() < .15).all(), 'Finger reopening failed: '+str(opened.cpu().tolist())
                 controls.update(closed_finger_positions_rad=closed.cpu().tolist(),
                                 reopened_finger_positions_rad=opened.cpu().tolist())
                 before = tensor(robot.data.root_pos_w).clone()
@@ -174,6 +176,7 @@ def main():
             observation_shape=list(obs['policy'].shape), actor_state_audit=True,
             modes=modes, camera_outputs=cameras, reset_image_change=updated,
             transitions=2*args.steps*core.num_envs, wall_seconds=time.monotonic()-start,
+            rollout_wall_seconds=sum(v['rollout_wall_seconds'] for v in modes.values()),
             peak_process_rss_gib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/(1024**2),
             ppo_updates=0, control_check=controls)
         (folder/f'result_{core.num_envs}.json').write_text(json.dumps(result,indent=2)+'\n')

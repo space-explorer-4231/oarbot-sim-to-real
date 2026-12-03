@@ -14,10 +14,11 @@
 \begin{document}
 \maketitle
 \vspace{-1em}
-\textbf{Current status.} This note reports an analysis of archived implementation
-code and supplied training excerpts, plus offline tests of experimental adapters.
-The experimental variant has not yet been validated in Isaac Sim. It establishes
-neither successful learned grasping nor a sim-to-real breakthrough.
+\textbf{Current status.} The complete historical run was retrieved and contains
+zero successes in 973 complete episodes. Native checks confirm sensor/control
+execution and a scripted mobile grasp: the cube was lifted 20.1 cm and the
+success criterion first held at 11.75 simulated seconds. This establishes
+scripted task feasibility, not successful learned control or sim-to-real transfer.
 
 \section{Findings that change the next experiment}
 The existing system runs one shared PPO actor across parallel mobile OARBot
@@ -30,19 +31,19 @@ does not reproduce its experimental conditions.
 \toprule
 Finding & Evidence and implication\\
 \midrule
-No demonstrated learned success in available excerpts &
-24 supplied snapshots cover iteration indices 29--45 and 96--102. The reported
-lift and push termination metrics are zero in each. The last snapshot has
-659,200 transitions. This does not establish the final outcome of the run.\\
+No demonstrated learned success in the complete run &
+193 logged PPO updates correspond to 1,235,200 transitions. Excluding 100 partial
+warm-start episodes leaves 973 complete episodes: 0 successes, 188 failures,
+785 timeouts. The last logged mean return is 11.27.\\
 Experience collection dominates &
-At index 102, collection took 17.370 s and PPO optimization 0.535 s of a
-17.91 s update. Collection is about 97\% of elapsed update time. Benchmark
+At index 192, collection took 17.947 s and PPO optimization 0.517 s.
+Collection is about 97\% of their sum. Benchmark
 rendering, observation processing, resets and physics before scaling.\\
 The wrist has a close-range blind region &
 Static projection of the cube center at a downward pre-grasp gives wrist RGB
 pixel $(80,103.64)$ for a $160\times90$ image, and optical depth 0.14515 m.
 The center is outside RGB and below the configured 0.25 m depth cutoff.
-Rendered visibility still needs verification.\\
+Native pre-grasp images also show the cube cut off near the RGB edge.\\
 Difficulty advances without mastery &
 The baseline changes stages at 250,000 and 1,000,000 transitions, independent
 of success. At 100 environments these thresholds are about 39 and 156 PPO
@@ -54,15 +55,16 @@ of a push. This offset does not prove idling is globally optimal.\\
 Command continuity is not explicitly constrained &
 The lab's MoveIt configurations specify 1.6 rad/s$^2$ acceleration limits.
 The baseline action adapter does not explicitly enforce reference acceleration.
-Physical joint acceleration was not measured in this audit.\\
+Native reference acceleration is bounded at 1.6 rad/s$^2$, but actual measured
+acceleration after the first second reaches 4.70 rad/s$^2$. Drive calibration is
+still required; a command limit is not a physical guarantee.\\
 \bottomrule
 \end{tabularx}
 
 \begin{figure}[ht]
-\centering\includegraphics[width=\linewidth]{results/supplied_training_metrics.png}
-\caption{Historical measurements recovered from the user's terminal excerpts.
-Each point is a supplied snapshot. Gaps are unobserved. Termination metrics are
-training diagnostics, not a held-out success-rate evaluation.}
+\centering\includegraphics[width=\linewidth]{results/baseline_full_scalars.png}
+\caption{All 193 recovered historical updates. Rising shaping return does not
+establish task completion. These are training measurements, not held-out tests.}
 \end{figure}
 
 \section{What the implementation actually trains}
@@ -147,10 +149,12 @@ actor and critic. It does not differentiate through simulator dynamics.
 
 With $N=100$ and $T=64$, each update collects $NT=6,400$ transitions and uses
 minibatches of 1,600 transitions, giving $8\times4=32$ optimizer minibatch steps.
-Iteration index 102 corresponds to 103 updates:
+The final recovered iteration index 192 corresponds to 193 updates:
 \[
- 103\times100\times64=659,200.
+ 193\times100\times64=1,235,200.
 \]
+The most recent saved checkpoint is \texttt{model\_190.pt}; no final index-192
+checkpoint was found. The reason training stopped is not established.
 Transition count is not an episode count or a count of learned skills.
 
 \section{Analytical checks}
@@ -232,7 +236,41 @@ and encoder feedback when wrist depth is invalid. Moving the virtual camera
 merely to improve reward would change the digital twin unless the physical mount
 and calibration change too. The current four-control-step visual history spans
 only 0.05 s, shorter than one 15 Hz frame period. A tested fresh-frame-history
-utility is provided, but its native sensor frame-counter integration is pending.
+history is replaced in the combined candidate by four distinct sensor frames,
+spanning approximately 0.2 s. Noise is sampled once per acquired frame and
+history is cleared separately for each reset arena. Internal controller history
+still uses four control ticks. Native frame counters drive this distinction.
+
+The candidate uses HSV saturation/hue thresholds and the largest connected
+component, following the first paper's perception approach. An RGB subpixel
+centroid supplies the viewing ray; median valid registered depth supplies
+optical $z$. Missing depth yields zero confidence. This estimates a visible
+surface, not an invisible object center. On the same saved noise-free room
+frame, legacy target error against cube-center truth is 10.40 cm and the revised
+target error is 2.96 cm. The hidden green target has confidence zero. This is a
+single-frame comparison; robustness across lighting, positions and physical
+calibration remains unestablished. The pale green marker needs a less saturated
+threshold than the blue cube.
+
+\section{Native scripted feasibility evidence}
+The diagnostic drove the free mobile base 18.92 cm, approached using numerical
+IK from the authored joint frames, closed the three fingers, lifted the cube
+20.09 cm, then released it. No attachment constraint or cube teleport was used
+during grasping. The complete sequence took 15.77 simulated seconds; success
+first held at 11.75 s. The diagnostic episode limit was extended to 120 s, but
+this successful sequence fit inside the normal 20 s limit. One seed and one
+trajectory do not establish general controllability, obstacle avoidance or
+policy performance. The diagnostic uses privileged state; it is not the actor.
+
+Authored FK and the live tool position agreed within $2.8\times10^{-7}$ m in
+this scene, checking the coordinate convention. The measured maximum joint
+speed was 0.396 rad/s. Maximum acceleration was 28.13 rad/s$^2$ including the
+initial settling transient and 4.70 rad/s$^2$ after the first second. These
+control-rate finite differences are not drive-certified hardware limits.
+The installed camera Xform pose metadata lagged the moving articulation;
+wrist diagnostic truth was therefore reconstructed independently from the live
+tool/wrist transform and the fixed mount. Original metadata-based wrist error
+comparisons were invalid and are not treated as perception evidence.
 
 \section{Experimental code and evidence limits}
 The separate \texttt{iteration\_1\_candidate} project preserves the archived
@@ -241,8 +279,9 @@ task registrations, including evaluation counterparts. It has not been installed
 over the live server project.
 
 \begin{itemize}
-\item \textbf{Controls:} normalized position commands span the configured arm
-joint ranges; a reference generator limits velocity, acceleration and position.
+\item \textbf{Controls:} zero action holds the ready pose, with local scale
+0.5 rad per unit action and smooth cubic tails covering the full configured
+joint ranges; a reference generator limits commanded velocity, acceleration and position.
 Finger references use 1 rad/s and 1.6 rad/s$^2$ limits from the lab's MoveIt
 configuration~\cite{limits}. These are configured maxima; MoveIt also has
 default velocity/acceleration scaling factors of 0.1, which are separate from
@@ -260,11 +299,29 @@ stages cannot promote the next stage. Thresholds are project choices.
 \item \textbf{Logging:} episodes retain their starting stage. Curriculum evidence
 is stored with research checkpoints so a resumed policy does not silently inherit
 the evidence of a newer checkpoint.
-\item \textbf{Offline validation:} 14 regression checks passed across reference
+\item \textbf{Offline validation:} 18 regression checks passed across reference
 reversals and stops, position tracking, per-environment resets, action routing,
 observation shape, legacy compatibility, curriculum and episode filtering.
-These tests use numerical and fake-asset interfaces, not simulated contact.
+These tests use numerical and fake-asset interfaces; the separate native
+scripted diagnostic supplies the contact evidence. A native three-update PPO
+smoke test saved checkpoints, but used an earlier action mapping. It is not a
+learning result and its checkpoints are incompatible with the revised mapping.
+Checkpoint contracts now reject changed action/sensor meanings even when tensor
+dimensions happen to match.
 \end{itemize}
+
+For nominal angle $q_0$, limits $l,h$, local scale $s=0.5$, and
+$s_+=\min(s,h-q_0)$, $s_-=\min(s,q_0-l)$, the position mapping is
+\[
+q_{\rm desired}(a)=q_0+
+\begin{cases}
+s_+a+(h-q_0-s_+)a^3,& a\geq0,\\
+s_-a+(q_0-l-s_-)a^3,& a<0.
+\end{cases}
+\]
+Thus $a=0$ means the ready pose and $a=\pm1$ reaches each practical limit.
+Calibration perturbations are then applied to actuator references separately
+from sensor bias. This mapping is a project design choice, not copied from a paper.
 
 The command generator uses $q_{t+1}=q_t+\Delta t\,v_{t+1}$. For positive speed
 $v$ and acceleration limit $a$, let $k=\lceil v/(a\Delta t)\rceil$. Its discrete

@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T17:45:27.954563+00:00",
+  "captured_utc": "2026-12-03T17:48:15.929788+00:00",
   "command": "python -m unittest discover -s research/2026-12-03 -p test_*.py -v",
   "checks_passed": 18,
   "failures": 0,
@@ -12,5 +12,5 @@
   },
   "native_simulation_validated": "previous candidate only; see dated native reports",
   "pdf_compiled": true,
-  "pdf_pages_visually_inspected": 7
+  "pdf_pages_visually_inspected": 8
 }
