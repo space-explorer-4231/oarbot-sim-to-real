@@ -130,14 +130,22 @@ def main():
                         assert not core.termination_manager.get_term('failed').any(), 'Control check triggered failure'
                 action = torch.zeros(env.action_space.shape, device=core.device)
                 action[:, 9:] = -1
+                if term.research:
+                    q = tensor(robot.data.joint_pos)[:,term.arm_ids]-core._joint_bias
+                    action[:,3:9] = (2*(q-term.lo)/(term.hi-term.lo)-1).clamp(-1,1)
                 step_actions(action, 32)
                 initial = tensor(robot.data.joint_pos)[:, term.arm_ids].clone()
-                action[:, 3:9] = .25
+                if term.research:
+                    q = initial+.05-core._joint_bias
+                    action[:,3:9] = (2*(q-term.lo)/(term.hi-term.lo)-1).clamp(-1,1)
+                else:
+                    action[:, 3:9] = .25
                 step_actions(action, 32)
                 displacement = (tensor(robot.data.joint_pos)[:, term.arm_ids]-initial).median(0).values
                 assert (displacement > .01).all(), 'One or more arm joints did not respond'
                 controls['arm_joint_displacements_rad'] = displacement.cpu().tolist()
-                action[:, 3:9] = 0
+                if not term.research:
+                    action[:, 3:9] = 0
                 action[:, 9:] = 1
                 step_actions(action, 90)
                 closed = tensor(robot.data.joint_pos)[:, term.finger_ids].median(0).values.clone()

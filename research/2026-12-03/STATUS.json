@@ -11,10 +11,12 @@
     "Audited reward, discount, curriculum, action integration and collection cost",
     "Implemented isolated Controls, Gated, Progress and combined candidate variants",
     "Passed 14 offline numerical/adapter/analysis regression checks",
-    "Prepared read-only full-run audit and episode-analysis tools"
+    "Prepared read-only full-run audit and episode-analysis tools",
+    "Retrieved full baseline logs: 973 complete episodes and zero successes",
+    "Passed native four-environment sensor/control smoke check",
+    "Completed native three-update PPO smoke training and saved checkpoints"
   ],
   "pending": [
-    "Retrieve final November training checkpoint and complete episode records",
     "Inspect current server resources, guidance and source changes",
     "Validate candidate against installed native Isaac APIs and actual physics",
     "Render and verify camera geometry findings",

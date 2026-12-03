@@ -1,0 +1,165 @@
+{
+  "input": "outputs\\research-2026-12-03\\private\\baseline_episodes.csv",
+  "sha256": "d922cda0ea0b82419a9b0c3acd6a391c104bb63dede74d82589fbe813a683d57",
+  "num_envs": 100,
+  "rows": 1073,
+  "excluded": {
+    "partial_warm_start": 100
+  },
+  "all_complete": {
+    "episodes": 973,
+    "outcomes": {
+      "failure": 188,
+      "timeout": 785
+    },
+    "successes": 0,
+    "success_rate": 0.0,
+    "wilson_95_descriptive": [
+      0,
+      0.003932530489985327
+    ],
+    "median_min_tool_error_m": 0.2943705916404724,
+    "median_episode_seconds": 20.0,
+    "collision_frame_fraction": 0.02589511220765722
+  },
+  "by_mode": {
+    "lift": {
+      "episodes": 741,
+      "outcomes": {
+        "failure": 152,
+        "timeout": 589
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.00515741809911642
+      ],
+      "median_min_tool_error_m": 0.2943705916404724,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.026221391640487146
+    },
+    "push": {
+      "episodes": 232,
+      "outcomes": {
+        "timeout": 196,
+        "failure": 36
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.016288310121142503
+      ],
+      "median_min_tool_error_m": 0.2960027754306793,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.024869002631127807
+    }
+  },
+  "by_mode_and_start_stage": {
+    "lift/stage0": {
+      "episodes": 203,
+      "outcomes": {
+        "failure": 58,
+        "timeout": 145
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        1.734723475976807e-18,
+        0.018571996361832828
+      ],
+      "median_min_tool_error_m": 0.23645663261413574,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.04399508249077967
+    },
+    "lift/stage1": {
+      "episodes": 481,
+      "outcomes": {
+        "failure": 92,
+        "timeout": 389
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        8.673617379884035e-19,
+        0.007923123633110731
+      ],
+      "median_min_tool_error_m": 0.35948503017425537,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.02116741149667017
+    },
+    "lift/stage2": {
+      "episodes": 57,
+      "outcomes": {
+        "failure": 2,
+        "timeout": 55
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.06313883485297894
+      ],
+      "median_min_tool_error_m": 0.17156702280044556,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.007051225076289515
+    },
+    "push/stage0": {
+      "episodes": 19,
+      "outcomes": {
+        "timeout": 15,
+        "failure": 4
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.16817922405261626
+      ],
+      "median_min_tool_error_m": 0.2789463698863983,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.0670654911838791
+    },
+    "push/stage1": {
+      "episodes": 168,
+      "outcomes": {
+        "failure": 31,
+        "timeout": 137
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.022354668349868052
+      ],
+      "median_min_tool_error_m": 0.3480340540409088,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.023416500730465886
+    },
+    "push/stage2": {
+      "episodes": 45,
+      "outcomes": {
+        "timeout": 44,
+        "failure": 1
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.07865159873288836
+      ],
+      "median_min_tool_error_m": 0.17077846825122833,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.012613718814533683
+    }
+  },
+  "max_recorded_control_step": 12363,
+  "stage_labels_inferred_from_legacy_clock": true,
+  "cautions": [
+    "Training episodes are not held-out evaluation.",
+    "Wilson intervals describe episode counts under an independence assumption; they do not replace multiple training seeds.",
+    "A low reaching error is not a completed grasp, lift or push.",
+    "Absent episode data cannot establish a success rate."
+  ]
+}

@@ -3,11 +3,13 @@ set -euo pipefail
 project="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 mode="${1:?Expected train, view, or play}"; shift
 watch=0
+watch_override=""
 hours=3
 args=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --watch) watch=1; shift ;;
+    --watch) watch_override=1; shift ;;
+    --no-watch) watch_override=0; shift ;;
     --hours) hours="${2:?Provide training hours}"; shift 2 ;;
     *) args+=("$1"); shift ;;
   esac
@@ -17,8 +19,10 @@ case "$mode" in
   view) entry="$project/scripts/view.py"; task=Oarbot-Iteration1-Mobile-v0; count=1; watch=1 ;;
   play) entry="$project/scripts/rsl_rl/play.py"; task=Oarbot-Iteration1-Mobile-Eval-v0; count=8; watch=1 ;;
   check) entry="$project/scripts/check_setup.py"; task=Oarbot-Iteration1-Mobile-v0; count=4 ;;
+  physics) entry="$project/scripts/physics_diagnostic.py"; task=Oarbot-Iteration1-Research-v0; count=1 ;;
   *) echo "Unknown mode: $mode"; exit 2 ;;
 esac
+if [[ -n "$watch_override" ]]; then watch="$watch_override"; fi
 cd "$project"
 python3 scripts/processes.py --guard
 if [[ "$watch" == 1 ]] && ss -H -ltn 'sport = :49100' | grep -q .; then

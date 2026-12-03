@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-03T16:59:12.546396+00:00",
+  "captured_utc": "2026-12-03T17:15:00.212319+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -53,8 +53,8 @@
     },
     {
       "path": "STATUS.json",
-      "bytes": 1776,
-      "sha256": "1e3c3151f983d0a981c9beadab3b424ad5716ad8e6da56027bbfa86702591208"
+      "bytes": 1917,
+      "sha256": "d47dc662bccda35bdbc337ce5b594e9325e2289c95e2de900783e19eb9b2d001"
     },
     {
       "path": "test_candidate_adapters.py",
@@ -112,9 +112,24 @@
       "sha256": "8860963dfa4e3dec09ba59ee0fbe5f3a6a0743f056d7f048ac0d2d41824df0c2"
     },
     {
+      "path": "results/baseline_complete_run.json",
+      "bytes": 4326,
+      "sha256": "884f9abba8a46951b85b9849216c4a3d62c9a80d03fa4373ad945b4ab462fa91"
+    },
+    {
+      "path": "results/baseline_complete_run.png",
+      "bytes": 105140,
+      "sha256": "0a105dea9b4acd5a505913654191980678e8587475806efd72bb76ee43bb7222"
+    },
+    {
       "path": "results/camera_geometry.json",
       "bytes": 2576,
       "sha256": "874f1f85743f41d5a509181121f1771188b8b04abfe29520c4229300e2fc0622"
+    },
+    {
+      "path": "results/candidate_native_smoke.json",
+      "bytes": 1936,
+      "sha256": "c24379bd626f7ca259fdec6f87bf367244e193c4985d2f60b50a6f327d42d87c"
     },
     {
       "path": "results/design_audit.json",
@@ -163,8 +178,18 @@
     },
     {
       "path": "iteration_1_candidate/scripts/check_setup.py",
-      "bytes": 10608,
-      "sha256": "0ea33f88c8d2355cef961c9c0b269a62ebc014abda949eb96cbd301abda7628a"
+      "bytes": 11051,
+      "sha256": "0cefc03a0288bbda6524e911f213e520e044cea7f1494f6c63e0dac5a3b4004d"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/kinematics_diagnostic.py",
+      "bytes": 5621,
+      "sha256": "d5fdc2579a65a45e951e2c7ae0cd7a4f66f3627128703938f879ac9fdb1c5189"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/physics_diagnostic.py",
+      "bytes": 12839,
+      "sha256": "7581472e097cb051351c9a6880e786454981dcba9d9d328301396caaef03e07a"
     },
     {
       "path": "iteration_1_candidate/scripts/play.sh",
@@ -193,8 +218,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/run.sh",
-      "bytes": 2668,
-      "sha256": "68d5cd26687301d02fc0b015b16042398567159f2c6a5d1fd96866365a60baf8"
+      "bytes": 2908,
+      "sha256": "8e26f89175abb879f56c7a34b7f964815b9d932c9e2f5c28afc6dc262cda554c"
     },
     {
       "path": "iteration_1_candidate/scripts/setup_assets.py",
@@ -419,7 +444,7 @@
     {
       "path": "results/validation.json",
       "bytes": 447,
-      "sha256": "ac150b2836b340ddc95329d45568a49e3af8cc44951a33a43d7ce854ba41abc4"
+      "sha256": "7a0b6d486a23322043be821832d88c86c5b18a3e3326b8c9dfb11b3b62255bf0"
     }
   ]
 }

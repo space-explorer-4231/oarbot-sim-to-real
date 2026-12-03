@@ -1,0 +1,100 @@
+{
+  "num_envs": 4,
+  "action_shape": [
+    4,
+    12
+  ],
+  "observation_shape": [
+    4,
+    16104
+  ],
+  "actor_state_audit": true,
+  "modes": {
+    "0": {
+      "mode": "lift",
+      "finite": true,
+      "observed_modes": [
+        0
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.08408059179782867,
+      "room_blue_visible_fraction": 1.0,
+      "room_green_visible_fraction": 0.75,
+      "wrist_blue_visible_fraction": 1.0,
+      "wrist_green_visible_fraction": 0.0
+    },
+    "1": {
+      "mode": "push",
+      "finite": true,
+      "observed_modes": [
+        1
+      ],
+      "failed_count": 0,
+      "median_forward_motion_m": 0.08408961445093155,
+      "room_blue_visible_fraction": 1.0,
+      "room_green_visible_fraction": 1.0,
+      "wrist_blue_visible_fraction": 1.0,
+      "wrist_green_visible_fraction": 0.75
+    }
+  },
+  "camera_outputs": {
+    "room_rgb": {
+      "shape": [
+        4,
+        180,
+        320,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 183.93435668945312
+    },
+    "room_depth": {
+      "shape": [
+        4,
+        144,
+        160,
+        1
+      ],
+      "fov_deg": [
+        75.0,
+        69.25747680664062
+      ],
+      "valid_depth_fraction": 0.36824002861976624
+    },
+    "wrist_rgb": {
+      "shape": [
+        4,
+        90,
+        160,
+        3
+      ],
+      "fov_deg": [
+        90.0,
+        58.715511322021484
+      ],
+      "mean_rgb": 180.06875610351562
+    },
+    "wrist_depth": {
+      "shape": [
+        4,
+        128,
+        128,
+        1
+      ],
+      "fov_deg": [
+        120.00000762939453,
+        120.00000762939453
+      ],
+      "valid_depth_fraction": 0.4991607666015625
+    }
+  },
+  "reset_image_change": 5.558287143707275,
+  "transitions": 512,
+  "wall_seconds": 18.24344427092001,
+  "peak_process_rss_gib": 7.6481170654296875,
+  "ppo_updates": 0,
+  "control_check": {}
+}
