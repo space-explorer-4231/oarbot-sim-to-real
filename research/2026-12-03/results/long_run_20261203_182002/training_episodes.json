@@ -1,0 +1,78 @@
+{
+  "sha256": "e51698f5def74e6cb33f36d8aecf77114a04ed255621cb93b11cf5187b947c5c",
+  "num_envs": 256,
+  "rows": 371,
+  "excluded": {
+    "partial_warm_start": 256
+  },
+  "all_complete": {
+    "episodes": 115,
+    "outcomes": {
+      "failure": 94,
+      "timeout": 21
+    },
+    "successes": 0,
+    "success_rate": 0.0,
+    "wilson_95_descriptive": [
+      0,
+      0.03232423144931307
+    ],
+    "median_min_tool_error_m": 0.35298940539360046,
+    "median_episode_seconds": 14.083333333333334,
+    "collision_frame_fraction": 0.0463798630250411
+  },
+  "by_mode": {
+    "lift": {
+      "episodes": 115,
+      "outcomes": {
+        "failure": 94,
+        "timeout": 21
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.03232423144931307
+      ],
+      "median_min_tool_error_m": 0.35298940539360046,
+      "median_episode_seconds": 14.083333333333334,
+      "collision_frame_fraction": 0.0463798630250411
+    },
+    "push": {
+      "episodes": 0,
+      "outcomes": {},
+      "successes": 0,
+      "success_rate": null,
+      "wilson_95_descriptive": null,
+      "median_min_tool_error_m": null,
+      "median_episode_seconds": null,
+      "collision_frame_fraction": 0.0
+    }
+  },
+  "by_mode_and_start_stage": {
+    "lift/stage0": {
+      "episodes": 115,
+      "outcomes": {
+        "failure": 94,
+        "timeout": 21
+      },
+      "successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.03232423144931307
+      ],
+      "median_min_tool_error_m": 0.35298940539360046,
+      "median_episode_seconds": 14.083333333333334,
+      "collision_frame_fraction": 0.0463798630250411
+    }
+  },
+  "max_recorded_control_step": 1434,
+  "stage_labels_inferred_from_legacy_clock": false,
+  "cautions": [
+    "Training episodes are not held-out evaluation.",
+    "Wilson intervals describe episode counts under an independence assumption; they do not replace multiple training seeds.",
+    "A low reaching error is not a completed grasp, lift or push.",
+    "Absent episode data cannot establish a success rate."
+  ]
+}
