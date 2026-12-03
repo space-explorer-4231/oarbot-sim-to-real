@@ -25,7 +25,9 @@ import sys
 import time
 import signal
 import threading
+import faulthandler
 from datetime import datetime
+faulthandler.register(signal.SIGUSR1,all_threads=True)
 
 import gymnasium as gym
 import torch
