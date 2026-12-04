@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-04T01:10:17.196339+00:00",
+  "captured_utc": "2026-12-04T01:15:19.889086+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -63,13 +63,13 @@
     },
     {
       "path": "render_compute_report.py",
-      "bytes": 5817,
-      "sha256": "1267bd96d938653f94b8c446406f5088f07f37717e0950a03c5a09ae4d23ec2b"
+      "bytes": 6098,
+      "sha256": "644e9a0f64ea2fdc46561b530611eda6d7820437d114057bb619c52baed600e0"
     },
     {
       "path": "render_followup_results.py",
-      "bytes": 6392,
-      "sha256": "14bcf2569cc58ba88ef5d48aaa95ba517c70b3eb8914695b7f849b8f11863fc4"
+      "bytes": 6517,
+      "sha256": "037d9b6c2a8f60ef644f167a1483876bcc94b4950b280c127378580368776226"
     },
     {
       "path": "render_session_results.py",
@@ -658,8 +658,8 @@
     },
     {
       "path": "results/long_run_20261203_190526/compute_usage.png",
-      "bytes": 267001,
-      "sha256": "de0bd35b4928de6b793785ce69b4852d05e004e5fd9d570d71b48d305e4ce7e1"
+      "bytes": 187810,
+      "sha256": "79335530ec49e14ea703a61a258e57ba5dec1e0e92012958d550c4bfd51198cb"
     },
     {
       "path": "results/long_run_20261203_190526/README.md",
@@ -675,6 +675,16 @@
       "path": "results/long_run_20261203_190526/training_progress_snapshot.json",
       "bytes": 2487,
       "sha256": "e1adf104412dbf42700c8cb0b396f85f5d1e8a609fd31bc8d89fdda2bff57f96"
+    },
+    {
+      "path": "results/long_run_20261203_201222_demonstration_followup/README.md",
+      "bytes": 2934,
+      "sha256": "db4b0fa6755c5370f7ac49616486a0db2da67bf00c22d18977731e2fa902bbea"
+    },
+    {
+      "path": "results/long_run_20261203_201222_demonstration_followup/status.json",
+      "bytes": 609,
+      "sha256": "33eda36b334f1581ed2ab68d4525374d072da8df6af9b56b9af62aa808f6ede3"
     },
     {
       "path": "sources/oarbots/LICENSE.md",
@@ -714,7 +724,7 @@
     {
       "path": "results/validation.json",
       "bytes": 494,
-      "sha256": "148e97f227d04e1ae77faea58c919c69215e5dbde32979e1e5a7d55ae2f6b0be"
+      "sha256": "166d78488b5423181ef477637f1a4683f1eb6689543c8a4a2853bfdda3754f08"
     }
   ]
 }

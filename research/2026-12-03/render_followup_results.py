@@ -10,7 +10,7 @@ def render(folder):
         p=folder/name
         return json.loads(p.read_text()) if p.exists() else None
     lines=['# Demonstration warm start and PPO refinement','',
-        'Pipeline execution completed.' if status.get('completed') else ('Run in progress.' if status.get('running') else 'Pipeline stopped before completion.'),
+        'Pipeline execution completed.' if status.get('completed') else ('Queued; waiting for the preceding pilot and its evaluations to finish.' if status.get('running')=='waiting_previous' else ('Run in progress.' if status.get('running') else 'Pipeline stopped before completion.')),
         '',f"Source commit: `{status['source_commit']}`.",
         '', 'This intervention adds successful simulator demonstrations to the paper-inspired PPO setup. It is not a pure-PPO versus BPTT comparison.',
         'The demonstration teacher queries simulator poses and numerical IK. The learned student receives only the existing two-camera, joint-sensor and controller-memory observation.',

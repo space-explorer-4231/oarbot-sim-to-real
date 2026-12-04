@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-04T01:12:22.597234+00:00",
+  "supervisor_pid": 3740734,
+  "configuration": {
+    "previous": "20261203_190526",
+    "demo_envs": 8,
+    "demo_batches": 8,
+    "ppo_envs": 128,
+    "ppo_hours": 0.5,
+    "fit_steps": 3000,
+    "deadline": "2026-12-04T05:00:00+00:00"
+  },
+  "source_commit": "cd387237de3493f0c9044def48afa87f8388723e",
+  "scope": "Simulation demonstration teacher -> camera/internal student -> PPO refinement; not pure PPO or a BPTT result",
+  "running": "waiting_previous",
+  "completed": false,
+  "stages": [],
+  "updated_utc": "2026-12-04T01:12:22.599228+00:00"
+}
