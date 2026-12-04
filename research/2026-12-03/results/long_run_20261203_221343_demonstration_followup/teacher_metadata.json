@@ -1,0 +1,630 @@
+{
+  "classification": "privileged simulator teacher demonstrations for imitation; not learned task success",
+  "started_utc": "2026-12-04T03:13:44.471694+00:00",
+  "seed": 742,
+  "num_envs": 8,
+  "batches": 8,
+  "episode_seconds": 20,
+  "policy_contract": {
+    "version": 5,
+    "joint_observations": "ros2_exported_fingers_v1",
+    "arm_mapping": "ready_centered_cubic_v1",
+    "arm_local_scale": 0.5,
+    "arm_speed_factor": 0.5,
+    "base_speed": 0.2,
+    "yaw_rate": 0.4,
+    "targets": "hsv_component_v1",
+    "fresh_camera_history": true,
+    "lesson_instruction": "reach_or_full_lift_v1",
+    "actuator_calibration": "hidden_after_reference_v1",
+    "cameras": {
+      "room_rgb": [
+        640,
+        360,
+        0.06666666666666667
+      ],
+      "room_depth": [
+        320,
+        288,
+        0.06666666666666667
+      ],
+      "wrist_rgb": [
+        160,
+        90,
+        0.06666666666666667
+      ],
+      "wrist_depth": [
+        128,
+        128,
+        0.06666666666666667
+      ]
+    }
+  },
+  "student_inputs": "existing actor observation only: both RGB-D devices, available joint states, controller memory",
+  "teacher_inputs": "simulator cube/base/riser transforms, numerical IK and joint tracking",
+  "randomization": "existing near-start distribution, friction/calibration/sensor noise retained",
+  "selection": "successful contact lifts within20s only; every attempted demonstration is reported",
+  "source_sha256": "96283d0cf1bd7eb76202c2339861bbcde31ff91eb4827c52fba544b54f7571b9",
+  "attempts": [
+    {
+      "episode_id": 0,
+      "batch": 0,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 1,
+      "batch": 0,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 2,
+      "batch": 0,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.583333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 3,
+      "batch": 0,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 4,
+      "batch": 0,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.583333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 5,
+      "batch": 0,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 6,
+      "batch": 0,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 7,
+      "batch": 0,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.6,
+      "ik_failed": false,
+      "recorded_seconds": 13.583333333333334
+    },
+    {
+      "episode_id": 8,
+      "batch": 1,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 11.55,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 9,
+      "batch": 1,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 11.55,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 10,
+      "batch": 1,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 11.533333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 11,
+      "batch": 1,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 11.55,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 12,
+      "batch": 1,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 11.533333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 13,
+      "batch": 1,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 11.55,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 14,
+      "batch": 1,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 11.55,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 15,
+      "batch": 1,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 11.533333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 12.533333333333333
+    },
+    {
+      "episode_id": 16,
+      "batch": 2,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 11.916666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 17,
+      "batch": 2,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 11.916666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 18,
+      "batch": 2,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 11.9,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 19,
+      "batch": 2,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 11.9,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 20,
+      "batch": 2,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 11.9,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 21,
+      "batch": 2,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 11.9,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 22,
+      "batch": 2,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 11.916666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 23,
+      "batch": 2,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 11.9,
+      "ik_failed": false,
+      "recorded_seconds": 12.9
+    },
+    {
+      "episode_id": 24,
+      "batch": 3,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 25,
+      "batch": 3,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 26,
+      "batch": 3,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 27,
+      "batch": 3,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 28,
+      "batch": 3,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 29,
+      "batch": 3,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 30,
+      "batch": 3,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 31,
+      "batch": 3,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 32,
+      "batch": 4,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 33,
+      "batch": 4,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 34,
+      "batch": 4,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 35,
+      "batch": 4,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 36,
+      "batch": 4,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 37,
+      "batch": 4,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 38,
+      "batch": 4,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 39,
+      "batch": 4,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 40,
+      "batch": 5,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.233333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 41,
+      "batch": 5,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.233333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 42,
+      "batch": 5,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.25,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 43,
+      "batch": 5,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.25,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 44,
+      "batch": 5,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.25,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 45,
+      "batch": 5,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.233333333333333,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 46,
+      "batch": 5,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.25,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 47,
+      "batch": 5,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.25,
+      "ik_failed": false,
+      "recorded_seconds": 13.233333333333333
+    },
+    {
+      "episode_id": 48,
+      "batch": 6,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 49,
+      "batch": 6,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 50,
+      "batch": 6,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 51,
+      "batch": 6,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 52,
+      "batch": 6,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 53,
+      "batch": 6,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 54,
+      "batch": 6,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.1,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 55,
+      "batch": 6,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.083333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.083333333333334
+    },
+    {
+      "episode_id": 56,
+      "batch": 7,
+      "environment": 0,
+      "success": true,
+      "first_success_seconds": 12.416666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 57,
+      "batch": 7,
+      "environment": 1,
+      "success": true,
+      "first_success_seconds": 12.433333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 58,
+      "batch": 7,
+      "environment": 2,
+      "success": true,
+      "first_success_seconds": 12.416666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 59,
+      "batch": 7,
+      "environment": 3,
+      "success": true,
+      "first_success_seconds": 12.416666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 60,
+      "batch": 7,
+      "environment": 4,
+      "success": true,
+      "first_success_seconds": 12.433333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 61,
+      "batch": 7,
+      "environment": 5,
+      "success": true,
+      "first_success_seconds": 12.416666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 62,
+      "batch": 7,
+      "environment": 6,
+      "success": true,
+      "first_success_seconds": 12.416666666666666,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    },
+    {
+      "episode_id": 63,
+      "batch": 7,
+      "environment": 7,
+      "success": true,
+      "first_success_seconds": 12.433333333333334,
+      "ik_failed": false,
+      "recorded_seconds": 13.416666666666666
+    }
+  ],
+  "successful_demonstrations": 64,
+  "attempted_demonstrations": 64,
+  "wall_seconds": 973.8066367870197,
+  "finished_utc": "2026-12-04T03:29:58.278567+00:00"
+}

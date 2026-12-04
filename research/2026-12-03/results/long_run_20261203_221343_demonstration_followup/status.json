@@ -1,0 +1,289 @@
+{
+  "started_utc": "2026-12-04T03:13:43.288997+00:00",
+  "supervisor_pid": 3843918,
+  "configuration": {
+    "previous": "20261203_190526",
+    "demo_envs": 8,
+    "demo_batches": 8,
+    "ppo_envs": 128,
+    "ppo_hours": 0.5,
+    "fit_steps": 3000,
+    "deadline": "2026-12-04T05:00:00+00:00"
+  },
+  "source_commit": "e259b2b9d95b6b9a31c37c616f8739d7d2dfc7f7",
+  "scope": "Simulation demonstration teacher -> camera/internal student -> PPO refinement; not pure PPO or a BPTT result",
+  "running": null,
+  "completed": true,
+  "stages": [
+    {
+      "stage": "demonstrations",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "demo",
+        "--num_envs",
+        "8",
+        "--batches",
+        "8",
+        "--seed",
+        "742",
+        "--output",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/demonstrations"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 978.2954776301049,
+      "minimum_available_gib": 105.42079544067383
+    },
+    {
+      "stage": "behavior_cloning",
+      "command": [
+        "/opt/isaaclab/_isaac_sim/python.sh",
+        "scripts/fit_imitation.py",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/demonstrations",
+        "--template",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526/model_136_interrupted.pt",
+        "--output",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/student",
+        "--steps",
+        "3000"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 18.00928609399125,
+      "minimum_available_gib": 108.89014053344727
+    },
+    {
+      "stage": "bc_in_distribution",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "play",
+        "--task",
+        "Oarbot-Iteration1-WholeBody-Curriculum-v0",
+        "--num_envs",
+        "16",
+        "--checkpoint",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/student/model_bc.pt",
+        "--steps",
+        "2400",
+        "--seed",
+        "1042",
+        "--no-watch",
+        "env.task_mode_override=0",
+        "env.curriculum_stage_override=1",
+        "env.initial_state_stage_override=0"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 438.2072755130939,
+      "minimum_available_gib": 104.2808952331543
+    },
+    {
+      "stage": "bc_held_out",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "play",
+        "--task",
+        "Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0",
+        "--num_envs",
+        "16",
+        "--checkpoint",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/student/model_bc.pt",
+        "--steps",
+        "2400",
+        "--seed",
+        "1042",
+        "--no-watch",
+        "env.task_mode_override=0",
+        "env.curriculum_stage_override=1",
+        "env.initial_state_stage_override=0"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 478.1803443611134,
+      "minimum_available_gib": 104.5029411315918
+    },
+    {
+      "stage": "ppo_refinement",
+      "command": [
+        "bash",
+        "scripts/research_train.sh",
+        "--task",
+        "Oarbot-Iteration1-WholeBody-Curriculum-v0",
+        "--num_envs",
+        "128",
+        "--hours",
+        "0.5",
+        "--max_iterations",
+        "1000",
+        "--run_name",
+        "demo_refine_20261203_221343_demonstration_followup",
+        "--bc_checkpoint",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_221343_demonstration_followup/student/model_bc.pt",
+        "--seed",
+        "42",
+        "env.task_mode_override=0",
+        "env.curriculum_stage_override=1",
+        "env.initial_state_stage_override=0",
+        "agent.algorithm.gamma=0.997",
+        "agent.algorithm.learning_rate=0.0001",
+        "agent.algorithm.entropy_coef=0.001",
+        "agent.algorithm.schedule=fixed"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 1881.0768278350588,
+      "minimum_available_gib": 86.00754165649414
+    },
+    {
+      "stage": "ppo_refined_in_distribution",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "play",
+        "--task",
+        "Oarbot-Iteration1-WholeBody-Curriculum-v0",
+        "--num_envs",
+        "16",
+        "--checkpoint",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_22-45-42_demo_refine_20261203_221343_demonstration_followup/model_38_interrupted.pt",
+        "--steps",
+        "2400",
+        "--seed",
+        "1042",
+        "--no-watch",
+        "env.task_mode_override=0",
+        "env.curriculum_stage_override=1",
+        "env.initial_state_stage_override=0"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 432.1093963489402,
+      "minimum_available_gib": 104.58179473876953
+    },
+    {
+      "stage": "ppo_refined_held_out",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "play",
+        "--task",
+        "Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0",
+        "--num_envs",
+        "16",
+        "--checkpoint",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_22-45-42_demo_refine_20261203_221343_demonstration_followup/model_38_interrupted.pt",
+        "--steps",
+        "2400",
+        "--seed",
+        "1042",
+        "--no-watch",
+        "env.task_mode_override=0",
+        "env.curriculum_stage_override=1",
+        "env.initial_state_stage_override=0"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 474.15991707495414,
+      "minimum_available_gib": 104.72729873657227
+    }
+  ],
+  "updated_utc": "2026-12-04T04:32:03.442154+00:00",
+  "previous_checkpoint": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526/model_136_interrupted.pt",
+  "teacher_attempts": 64,
+  "teacher_successes": 64,
+  "evaluation": {
+    "bc_in_distribution": {
+      "episodes": 33,
+      "outcomes": {
+        "timeout": 31,
+        "failure": 2
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.10426999754245206
+      ],
+      "median_min_tool_error_m": 0.12207851558923721,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.0010011064861162337,
+      "median_down_axis_angle_at_closest_rad": 0.12211883813142776,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.0,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    },
+    "bc_held_out": {
+      "episodes": 32,
+      "outcomes": {
+        "failure": 2,
+        "timeout": 30
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.1071791982550706
+      ],
+      "median_min_tool_error_m": 0.05152452178299427,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.003162972139487071,
+      "median_down_axis_angle_at_closest_rad": 0.18743497133255005,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.5,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    },
+    "ppo_refined_in_distribution": {
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 31,
+        "failure": 1
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.1071791982550706
+      ],
+      "median_min_tool_error_m": 0.11911427602171898,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.0021822439855226743,
+      "median_down_axis_angle_at_closest_rad": 0.06484523415565491,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.0,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    },
+    "ppo_refined_held_out": {
+      "episodes": 32,
+      "outcomes": {
+        "failure": 4,
+        "timeout": 28
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.1071791982550706
+      ],
+      "median_min_tool_error_m": 0.06868922337889671,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.009314445707315721,
+      "median_down_axis_angle_at_closest_rad": 0.22993100434541702,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.0,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    }
+  },
+  "checkpoint": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_22-45-42_demo_refine_20261203_221343_demonstration_followup/model_38_interrupted.pt",
+  "training_run": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_22-45-42_demo_refine_20261203_221343_demonstration_followup"
+}
