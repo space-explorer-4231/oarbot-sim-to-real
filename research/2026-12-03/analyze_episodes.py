@@ -21,13 +21,18 @@ def summarize(rows):
     outcomes=Counter(r['outcome'] for r in rows)
     finite_errors=[float(r['min_tool_error_m']) for r in rows if math.isfinite(float(r['min_tool_error_m']))]
     n=len(rows);k=outcomes['success']
-    return {'episodes':n,'outcomes':dict(outcomes),'successes':k,
+    result={'episodes':n,'outcomes':dict(outcomes),'successes':k,
         'reach_subtask_successes':outcomes['reach_subtask_success'],
         'success_rate':k/n if n else None,'wilson_95_descriptive':wilson(k,n),
         'median_min_tool_error_m':statistics.median(finite_errors) if finite_errors else None,
         'median_episode_seconds':statistics.median(float(r['seconds_recorded']) for r in rows) if n else None,
         'collision_frame_fraction':sum(float(r['collision_frames']) for r in rows)/
             max(1,sum(float(r['steps_recorded']) for r in rows))}
+    for key in ('down_axis_angle_at_closest_rad','peak_cube_rise_m','peak_contact_fingers',
+                'max_reach_hold_seconds','max_lift_hold_seconds'):
+        values=[float(r[key]) for r in rows if r.get(key) and math.isfinite(float(r[key]))]
+        if values:result['median_'+key]=statistics.median(values)
+    return result
 
 
 def analyze(path, num_envs, legacy_stage_labels=False):

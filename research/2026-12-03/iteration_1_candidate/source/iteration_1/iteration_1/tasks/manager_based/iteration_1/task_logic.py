@@ -32,6 +32,8 @@ def _record_episodes(env, env_ids):
         env.episode_length_buf[active], env._collision_frames[active], env._min_distance[active],
         env._episode_start_stage[active],
         env._score_values.get('reach_subtask',torch.zeros_like(env._score_values['success']))[active],
+        *[getattr(env,name,torch.full_like(env._episode_steps,float('nan')))[active] for name in
+          ('_angle_at_closest','_peak_cube_rise','_peak_contact_fingers','_peak_reach_hold','_peak_lift_hold')],
     ), -1).detach().cpu().tolist()
     folder = Path(env.cfg.log_dir) if env.cfg.log_dir else PROJECT/'logs/diagnostics'
     folder.mkdir(parents=True, exist_ok=True)
@@ -41,13 +43,15 @@ def _record_episodes(env, env_ids):
         writer = csv.writer(stream)
         if header:
             writer.writerow(['control_step','mode','outcome','steps_recorded','counter_steps',
-                             'seconds_recorded','collision_frames','min_tool_error_m','warm_start','curriculum_stage'])
-        for mode, success, bad, steps, counter, contacts, minimum, start_stage, reached in data:
+                             'seconds_recorded','collision_frames','min_tool_error_m','warm_start','curriculum_stage',
+                             'down_axis_angle_at_closest_rad','peak_cube_rise_m','peak_contact_fingers',
+                             'max_reach_hold_seconds','max_lift_hold_seconds'])
+        for mode, success, bad, steps, counter, contacts, minimum, start_stage, reached, *diagnostics in data:
             outcome = 'success' if success else ('failure' if bad else (
                 'reach_subtask_success' if reached else ('timeout' if counter >= env.max_episode_length-1 else 'manual_reset')))
             writer.writerow([int(env.common_step_counter), 'push' if mode else 'lift', outcome,
                 int(steps), int(counter), steps*env.step_dt, int(contacts), minimum,
-                int(abs(counter-steps)>1), int(start_stage)])
+                int(abs(counter-steps)>1), int(start_stage),*diagnostics])
             if getattr(env.cfg, 'success_gated_curriculum', False) and not env.cfg.eval_mode \
                     and env.cfg.curriculum_stage_override < 0:
                 env._success_curriculum.observe(int(mode), bool(success or reached), int(start_stage),
@@ -128,6 +132,8 @@ def reset_task(env, env_ids):
     for name in ('_lift_hold','_push_hold','_reach_hold','_episode_steps','_collision_frames'):
         getattr(env, name)[env_ids] = 0
     env._min_distance[env_ids] = float('inf')
+    for name in ('_angle_at_closest','_peak_cube_rise','_peak_contact_fingers','_peak_reach_hold','_peak_lift_hold'):
+        if hasattr(env,name):getattr(env,name)[env_ids]=float('inf') if name=='_angle_at_closest' else 0.
     env._score_tick = -1
 
 def scores(env):
@@ -152,7 +158,8 @@ def scores(env):
             if forces is not None:
                 touching |= tensor(forces).reshape(env.num_envs, -1, 3).norm(dim=-1).amax(-1) > 0.02
         finger_contacts.append(touching)
-    grasped = torch.stack(finger_contacts, -1).sum(-1) >= 2
+    contact_count = torch.stack(finger_contacts, -1).sum(-1)
+    grasped = contact_count >= 2
     near = distance < 0.12
     held = (~push) & near & grasped & (lift > env.cfg.lift_success_height)
     delta = (cube[:, :2]-env._push_goal[:, :2]).norm(dim=-1)
@@ -178,6 +185,14 @@ def scores(env):
     pushed = (env._push_hold >= env.cfg.success_hold_seconds) & ~bad
     env._episode_steps.add_(1)
     env._collision_frames.add_((contact_force > 15).float())
+    if not hasattr(env,'_angle_at_closest'):
+        env._angle_at_closest=torch.full_like(distance,float('inf'))
+        for name in ('_peak_cube_rise','_peak_contact_fingers','_peak_reach_hold','_peak_lift_hold'):
+            setattr(env,name,torch.zeros_like(distance))
+    env._angle_at_closest.copy_(torch.where(distance<env._min_distance,angle,env._angle_at_closest))
+    diagnostics={'_peak_cube_rise':(cube[:,2]-env.scene.env_origins[:,2]-.671).clamp_min(0),
+                 '_peak_contact_fingers':contact_count,'_peak_reach_hold':env._reach_hold,'_peak_lift_hold':env._lift_hold}
+    for name,value in diagnostics.items():getattr(env,name).copy_(torch.maximum(getattr(env,name),value))
     env._min_distance.copy_(torch.minimum(env._min_distance, distance))
     env._score_values = dict(
         approach=1-torch.tanh((planar-0.70).abs()/0.45), position=-0.2*distance,

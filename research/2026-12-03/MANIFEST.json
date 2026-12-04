@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-04T01:42:53.591844+00:00",
+  "captured_utc": "2026-12-04T02:20:13.485237+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -13,8 +13,8 @@
     },
     {
       "path": "analyze_episodes.py",
-      "bytes": 5281,
-      "sha256": "224a8ee89d7171c1e6aa2d90af1cdf2b0a88ce8cf7bdba4c9292ea3cba85714f"
+      "bytes": 5616,
+      "sha256": "7cbedee6c5d955d0f47633db354e0898d13935dda48004a35e24ead879bb2310"
     },
     {
       "path": "analyze_full_scalars.py",
@@ -68,8 +68,8 @@
     },
     {
       "path": "render_followup_results.py",
-      "bytes": 6517,
-      "sha256": "037d9b6c2a8f60ef644f167a1483876bcc94b4950b280c127378580368776226"
+      "bytes": 7596,
+      "sha256": "f1da056cf6eb7d2e9386318cc5c191a9a8561b47f2317ef988a6e351cd530039"
     },
     {
       "path": "render_session_results.py",
@@ -108,8 +108,8 @@
     },
     {
       "path": "test_episode_analysis.py",
-      "bytes": 2551,
-      "sha256": "ac229badc6b5e1a215804aba7a840e3ccf76830887bc41c693834728c4736fff"
+      "bytes": 3390,
+      "sha256": "2a6b4966d548fe9f6384e63adbea8c37488b95a0fc72464c23836a179dc6a53b"
     },
     {
       "path": "test_imitation_policy.py",
@@ -563,8 +563,8 @@
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/iteration_1/tasks/manager_based/iteration_1/task_logic.py",
-      "bytes": 12569,
-      "sha256": "66400d51f1445581901941f615fdce5b060eb52796ddf3ea0bf6e3e1e2c8ca67"
+      "bytes": 13945,
+      "sha256": "b0b110e11452d1967ca17aeb73bdd6cbb8db15c33feb8b5a45fc4d941b5b6790"
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/iteration_1/tasks/manager_based/iteration_1/tool_frame.py",
@@ -724,7 +724,7 @@
     {
       "path": "results/validation.json",
       "bytes": 494,
-      "sha256": "6a6e7632211a24e178f1b72732b89cfe190bf8247a240a858149aead1df37276"
+      "sha256": "8d4d2062cad35140d64f9c7b64a030e16803b23f50678c5a1b9c9d622b294ace"
     }
   ]
 }

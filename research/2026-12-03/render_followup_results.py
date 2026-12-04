@@ -1,6 +1,7 @@
 """Report a measured imitation/PPO intervention without relabelling its teacher."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 
@@ -47,6 +48,18 @@ def render(folder):
             row=report['all_complete'];error=row['median_min_tool_error_m']
             lines.append(f"| {label} | {row['successes']}/{row['episodes']} | {row['collision_frame_fraction']:.4f} | {error:.4f} |" if error is not None else f"| {label} | No completed episodes | — | — |")
         else:lines.append(f'| {label} | Not measured | — | — |')
+    diagnostic_rows=[]
+    for key,label in [('bc_in_distribution','BC / training range'),('bc_held_out','BC / held out'),
+                      ('ppo_refined_in_distribution','BC+PPO / training range'),('ppo_refined_held_out','BC+PPO / held out')]:
+        report=read(key+'.json')
+        if not report:continue
+        values=report['all_complete']
+        if 'median_peak_cube_rise_m' not in values:continue
+        diagnostic_rows.append(f"| {label} | {math.degrees(values['median_down_axis_angle_at_closest_rad']):.1f} | {100*values['median_peak_cube_rise_m']:.1f} | {values['median_peak_contact_fingers']:.1f} | {values['median_max_lift_hold_seconds']:.3f} |")
+    if diagnostic_rows:
+        lines.extend(['','| Diagnostic (episode medians) | Down-axis angle at closest approach (deg) | Peak cube rise (cm) | Peak finger contacts | Maximum lift hold (s) |',
+            '| --- | ---: | ---: | ---: | ---: |']+diagnostic_rows+
+            ['','Peaks may occur at different times. Only the success outcome establishes the combined grasp/lift/hold criterion.'])
     lines.extend(['','All checks use frozen weights, seed1042 and near-start base distributions; held-out checks shift cube positions only.',
         'A full lift requires an 8-cm rise, contact from at least two fingers, nearby tool and 0.5-s hold. No cube attachment or teacher control is used in student evaluation.',
         'One training seed and correlated episodes do not establish general reliability, broad-start navigation or real-robot transfer.',

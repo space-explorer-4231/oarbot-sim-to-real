@@ -9,6 +9,18 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_optional_contact_orientation_diagnostics_are_finite_and_not_success(self):
+        rows=[{'outcome':'timeout','min_tool_error_m':'.02','seconds_recorded':'20',
+               'collision_frames':'0','steps_recorded':'1200','down_axis_angle_at_closest_rad':'.8',
+               'peak_cube_rise_m':'.01','peak_contact_fingers':'2'},
+              {'outcome':'timeout','min_tool_error_m':'.01','seconds_recorded':'20',
+               'collision_frames':'0','steps_recorded':'1200','down_axis_angle_at_closest_rad':'nan',
+               'peak_cube_rise_m':'.03','peak_contact_fingers':'1'}]
+        result=module.summarize(rows)
+        self.assertEqual(result['successes'],0)
+        self.assertAlmostEqual(result['median_down_axis_angle_at_closest_rad'],.8)
+        self.assertAlmostEqual(result['median_peak_cube_rise_m'],.02)
+
     def test_reach_lesson_is_kept_but_never_counted_as_full_lift(self):
         headers=['control_step','mode','outcome','steps_recorded','counter_steps','seconds_recorded',
                  'collision_frames','min_tool_error_m','warm_start','curriculum_stage']
