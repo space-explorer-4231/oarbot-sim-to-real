@@ -25,6 +25,14 @@ case "$mode" in
 esac
 if [[ -n "$watch_override" ]]; then watch="$watch_override"; fi
 cd "$project"
+# The rendering experience needs the existing server display context even for
+# offscreen cameras. SSH does not inherit DISPLAY; do not change X access rules.
+if [[ -z "${DISPLAY:-}" && -S /tmp/.X11-unix/X0 ]]; then
+  export DISPLAY=:0
+  if [[ -z "${XAUTHORITY:-}" && -f "$HOME/.Xauthority" ]]; then
+    export XAUTHORITY="$HOME/.Xauthority"
+  fi
+fi
 python3 scripts/processes.py --guard
 if [[ "$watch" == 1 ]] && ss -H -ltn 'sport = :49100' | grep -q .; then
   echo "Streaming port 49100 is occupied. Close the current Isaac Sim/Lab streaming session first."

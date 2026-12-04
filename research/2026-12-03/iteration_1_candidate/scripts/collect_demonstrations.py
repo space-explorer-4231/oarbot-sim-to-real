@@ -30,11 +30,7 @@ import iteration_1.tasks
 
 def main():
     if args.output is None:parser.error('--output is required to preserve demonstration data')
-    from pxr import Usd
-    from isaaclab.utils.math import quat_apply_inverse
-    from iteration_1.tasks.manager_based.iteration_1.whole_body_actions import tensor
     from iteration_1.tasks.manager_based.iteration_1.policy_contract import policy_contract
-    from kinematics_diagnostic import IKPreview
     root=Path(__file__).resolve().parents[1];out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     if (out/'metadata.json').exists():raise ValueError('Demonstration output exists; preserve prior data')
     cfg,_=resolve_task_config(args.task,'');cfg.scene.num_envs=args.num_envs;cfg.seed=args.seed
@@ -54,6 +50,10 @@ def main():
     def save():(out/'metadata.json').write_text(json.dumps(metadata,indent=2)+'\n')
     save();started=time.monotonic()
     with launch_simulation(cfg,args):
+        from pxr import Usd
+        from isaaclab.utils.math import quat_apply_inverse
+        from iteration_1.tasks.manager_based.iteration_1.whole_body_actions import tensor
+        from kinematics_diagnostic import IKPreview
         env=gym.make(args.task,cfg=cfg);core=env.unwrapped;robot=core.scene['robot']
         term=core.action_manager.get_term('whole_body');n=core.num_envs
         riser_id=robot.body_names.index('robot_arm_riser_link')
