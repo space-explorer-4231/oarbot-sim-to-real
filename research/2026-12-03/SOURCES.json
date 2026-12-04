@@ -9,7 +9,7 @@
       "title": "Sim-to-Real Transfer of Deep Reinforcement Learning for Robotic Pick-and-Place Tasks",
       "url": "https://doi.org/10.1007/s12541-026-01595-5",
       "supplied_pdf_sha256": "6007c8453e457be4db39492ca041c785c55c88107c61e63a5f9fc7d2a7f4925e",
-      "used_for": "Arm-reaching scope, separate gripper, Table 3 PPO settings and reward equations"
+      "used_for": "Arm-reaching scope, separate gripper, Table 2 25-value observations and six actions, Table 3 PPO settings and reward equations"
     },
     {
       "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",

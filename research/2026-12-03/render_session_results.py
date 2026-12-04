@@ -38,6 +38,8 @@ def render(folder):
         lines.append(f"| {stage['stage']} | {stage['wall_seconds']:.1f} | {result} |")
         if stage.get('wall_seconds_basis'):lines.extend(['',stage['wall_seconds_basis'],''])
     if status.get('error'):lines.extend(['','Pipeline error: `'+status['error'].replace('`','')+'`.'])
+    if (folder/'compute_summary.json').exists():
+        lines.extend(['','[Measured GPU/shared memory, CPU, utilization, power and temperature](COMPUTE.md).'])
     if training:
         lines.extend(['',f"Training reaching-lesson completions: **{training.get('reach_subtask_successes',0)}**; these are separate from lifts."])
     if evaluation.get('reach_skill'):

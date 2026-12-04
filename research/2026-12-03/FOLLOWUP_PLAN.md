@@ -8,6 +8,8 @@ The next intervention addresses sparse successful experience. A numerical-IK sim
 
 The student receives the unchanged actor observation vector: both RGB-D devices, available internal joint readings, controller memory and the task instruction. The teacher's simulator positions, IK solutions and contact flags are never student inputs. The teacher uses privileged simulator information to generate action labels; that is supervised imitation learning, which must be disclosed. It is not pure PPO and is not a learned result until the frozen neural student succeeds without its teacher.
 
+Kim et al. Table 2 describes 25 observations (six joint angles, six velocities, target position/orientation and six previous commands) and six arm actions. The current task has 16,112 camera-derived/internal features and 12 whole-body actions. Its input size, mobility, grasping and sensing requirements differ substantially. This is a scope mismatch, not evidence that large inputs alone caused the unsuccessful training; that causal claim would require a separate input ablation.
+
 The configured sequence is:
 
 1. Preserve the paper-inspired pilot and complete its evaluation.

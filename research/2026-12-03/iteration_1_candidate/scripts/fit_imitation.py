@@ -10,6 +10,13 @@ import torch
 from imitation_policy import StudentPolicy,imitation_loss
 
 
+def demonstration_split(episode_ids,seed):
+    episodes=np.unique(episode_ids)
+    shuffled=np.random.default_rng(seed).permutation(episodes)
+    held_out=shuffled[:max(1,int(np.ceil(len(episodes)*.2)))]
+    return np.isin(episode_ids,held_out),held_out
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('dataset',type=Path)
     parser.add_argument('--template',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
@@ -24,7 +31,7 @@ def main():
         with np.load(path) as data:
             for key in ('observation','action','episode_id'):values.setdefault(key,[]).append(data[key])
     values={k:np.concatenate(v) for k,v in values.items()}
-    validation=values['episode_id']%5==0;train=~validation
+    validation,held_out_episodes=demonstration_split(values['episode_id'],args.seed);train=~validation
     if len(np.unique(values['episode_id'][train]))<3 or not validation.any():
         raise ValueError('Need at least three training demonstrations and a separate validation episode')
     template=torch.load(args.template,map_location='cpu',weights_only=False)
@@ -63,6 +70,8 @@ def main():
         'teacher_uses_privileged_simulator_state':True,'student_uses_privileged_simulator_state':False,
         'training_demonstrations':len(np.unique(values['episode_id'][train])),
         'validation_demonstrations':len(np.unique(values['episode_id'][validation])),
+        'held_out_demonstration_ids':held_out_episodes.tolist(),
+        'split':'seeded whole-successful-demonstration split; at least one held-out demonstration',
         'training_samples':int(train.sum()),'validation_samples':int(validation.sum()),
         'optimizer_steps':args.steps,'learning_rate':3e-4,'batch_size':args.batch_size,
         'normalization':'training episodes only; standard-deviation floor0.05, RSL epsilon0.01',

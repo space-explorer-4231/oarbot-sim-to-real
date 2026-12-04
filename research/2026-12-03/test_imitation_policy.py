@@ -2,6 +2,10 @@ import importlib.util
 from pathlib import Path
 import unittest
 import torch
+import numpy as np
+import sys
+sys.path.insert(0,str(Path(__file__).parent/'iteration_1_candidate/scripts'))
+from fit_imitation import demonstration_split
 
 path=Path(__file__).parent/'iteration_1_candidate/scripts/imitation_policy.py'
 spec=importlib.util.spec_from_file_location('imitation_test',path)
@@ -9,6 +13,14 @@ student=importlib.util.module_from_spec(spec);spec.loader.exec_module(student)
 
 
 class ImitationTests(unittest.TestCase):
+    def test_successful_subset_without_modulo_zero_still_has_separate_validation(self):
+        ids=np.repeat([1,2,3,4,6,7],10)
+        mask,held_out=demonstration_split(ids,42)
+        self.assertEqual(len(np.unique(ids[mask])),2)
+        self.assertEqual(len(np.unique(ids[~mask])),4)
+        self.assertTrue(set(ids[mask]).isdisjoint(set(ids[~mask])))
+        np.testing.assert_array_equal(mask,demonstration_split(ids,42)[0])
+
     def test_rsl_export_and_reimport_preserve_actor_function(self):
         torch.manual_seed(42)
         model=student.StudentPolicy(20)
