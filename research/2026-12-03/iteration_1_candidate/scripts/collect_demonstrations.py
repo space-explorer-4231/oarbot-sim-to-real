@@ -22,13 +22,14 @@ parser.add_argument('--task',default='Oarbot-Iteration1-WholeBody-Curriculum-v0'
 parser.add_argument('--num_envs',type=int,default=8)
 parser.add_argument('--batches',type=int,default=4)
 parser.add_argument('--seed',type=int,default=742)
-parser.add_argument('--output',type=Path,required=True)
+parser.add_argument('--output',type=Path,default=None)
 add_launcher_args(parser)
 args,remaining=setup_preset_cli(parser);sys.argv=[sys.argv[0]]+remaining
 import iteration_1.tasks
 
 
 def main():
+    if args.output is None:parser.error('--output is required to preserve demonstration data')
     from pxr import Usd
     from isaaclab.utils.math import quat_apply_inverse
     from iteration_1.tasks.manager_based.iteration_1.whole_body_actions import tensor
