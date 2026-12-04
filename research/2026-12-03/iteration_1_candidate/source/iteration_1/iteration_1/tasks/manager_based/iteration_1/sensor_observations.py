@@ -36,6 +36,10 @@ def internal_sensors(env):
         # Explicit lesson instruction supplied by the trainer, not a geometric
         # state or a grasp/contact flag. Deployment requests the full-lift lesson.
         fields += [F.one_hot((env._episode_start_stage>0).long(),num_classes=2).float()]
+    if getattr(env.cfg,'controller_clock_feature',False):
+        # A controller can count commands since reset on the real robot too.
+        # This is elapsed time, never an expert phase or simulator object state.
+        fields += [(env.episode_length_buf.float()/env.max_episode_length).clamp(0,1)[:,None]]
     return torch.cat(fields, -1)
 
 def _rotation(q, device):

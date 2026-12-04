@@ -93,6 +93,21 @@ class SkillCurriculumEvalEnvCfg(SkillCurriculumEnvCfg):
 
 
 @configclass
+class ClockedSkillEnvCfg(SkillCurriculumEnvCfg):
+    """Separate diagnostic policy with a deployable elapsed-command clock."""
+    policy_contract_version: int = 6
+    controller_clock_feature: bool = True
+    internal_feature_dim: int = 77
+
+
+@configclass
+class ClockedSkillEvalEnvCfg(ClockedSkillEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        self.eval_mode=True;self.seed=1042;self.scene.num_envs=8
+
+
+@configclass
 class ControlsOnlyEnvCfg(ResearchEnvCfg):
     ros_finger_fields: bool = False
     success_gated_curriculum: bool = False

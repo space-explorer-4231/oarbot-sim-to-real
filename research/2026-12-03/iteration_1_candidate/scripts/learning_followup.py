@@ -20,13 +20,18 @@ def main():
     parser.add_argument('--demo-envs',type=int,default=8);parser.add_argument('--demo-batches',type=int,default=8)
     parser.add_argument('--ppo-envs',type=int,default=128);parser.add_argument('--ppo-hours',type=float,default=.5)
     parser.add_argument('--fit-steps',type=int,default=3000)
+    parser.add_argument('--reuse-demonstrations',type=Path)
+    parser.add_argument('--controller-clock',action='store_true')
+    parser.add_argument('--eval-envs',type=int,default=16)
+    parser.add_argument('--eval-steps',type=int,default=2400)
+    parser.add_argument('--bc-only',action='store_true',help='Finish after both frozen cloned-policy tests')
     parser.add_argument('--deadline',default='2026-12-04T05:00:00+00:00')
     args=parser.parse_args();deadline=datetime.fromisoformat(args.deadline)
     if Path(args.previous).name!=args.previous:raise ValueError('Expected preceding session directory name')
     stamp=datetime.now().strftime('%Y%m%d_%H%M%S')+'_demonstration_followup'
     out=ROOT/'verification/research_sessions'/stamp;out.mkdir(parents=True)
     status={'started_utc':datetime.now(timezone.utc).isoformat(),'supervisor_pid':os.getpid(),
-        'configuration':vars(args),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        'configuration':{k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()},'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'scope':'Simulation demonstration teacher -> camera/internal student -> PPO refinement; not pure PPO or a BPTT result',
         'running':'waiting_previous','completed':False,'stages':[]}
     def save():
@@ -65,7 +70,8 @@ def main():
     try:
         previous_file=ROOT/'verification/research_sessions'/args.previous/'status.json'
         while True:
-            if remaining()<1800:raise RuntimeError('Not enough time remains for a measured follow-up')
+            if remaining()<(900 if args.controller_clock else 1800):
+                raise RuntimeError('Not enough time remains for a measured follow-up')
             previous=json.loads(previous_file.read_text())
             if previous.get('cancelled'):raise RuntimeError('Previous session was cancelled; follow-up not launched')
             if not previous.get('running'):break
@@ -73,37 +79,41 @@ def main():
         if active_tasks():raise RuntimeError('Previous native phase is still exiting; follow-up not launched')
         occupied=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid','--format=csv,noheader'],text=True).strip()
         if occupied:raise RuntimeError('GPU occupied by another process; follow-up not launched')
-        checkpoint=previous.get('checkpoint')
+        checkpoint=previous.get('checkpoint') or previous.get('previous_checkpoint')
         if not checkpoint or not Path(checkpoint).is_file():raise RuntimeError('No preserved PPO checkpoint for actor contract template')
         status['previous_checkpoint']=checkpoint
         status['running']='starting';save()
         with (out/'compute_monitor.log').open('w') as stream:
             subprocess.Popen(['python3','-u','scripts/compute_monitor.py','--session',stamp],cwd=ROOT,
                 stdin=subprocess.DEVNULL,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
-        dataset=out/'demonstrations'
-        phase('demonstrations',['bash','scripts/run.sh','demo','--num_envs',str(args.demo_envs),
-            '--batches',str(args.demo_batches),'--seed','742','--output',str(dataset)],2400)
+        dataset=args.reuse_demonstrations.resolve() if args.reuse_demonstrations else out/'demonstrations'
+        if not args.reuse_demonstrations:
+            phase('demonstrations',['bash','scripts/run.sh','demo','--num_envs',str(args.demo_envs),
+                '--batches',str(args.demo_batches),'--seed','742','--output',str(dataset)],2400)
+        else:
+            status['reused_demonstrations']=str(dataset);save()
         teacher=json.loads((dataset/'metadata.json').read_text());status['teacher_attempts']=teacher['attempted_demonstrations']
         status['teacher_successes']=teacher['successful_demonstrations'];save()
         if teacher['successful_demonstrations']<6:raise RuntimeError('Too few successful teacher demonstrations; no student competence claimed')
         student=out/'student'
         phase('behavior_cloning',['/opt/isaaclab/_isaac_sim/python.sh','scripts/fit_imitation.py',str(dataset),
-            '--template',str(checkpoint),'--output',str(student),'--steps',str(args.fit_steps)],1200)
+            '--template',str(checkpoint),'--output',str(student),'--steps',str(args.fit_steps)]
+            +(['--controller-clock'] if args.controller_clock else []),1200)
         spec=importlib.util.spec_from_file_location('followup_episode_analysis',ROOT.parent/'analyze_episodes.py')
         analysis=importlib.util.module_from_spec(spec);spec.loader.exec_module(analysis)
-        task='Oarbot-Iteration1-WholeBody-Curriculum-v0'
-        eval_task='Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0'
+        task='Oarbot-Iteration1-WholeBody-Clock-v0' if args.controller_clock else 'Oarbot-Iteration1-WholeBody-Curriculum-v0'
+        eval_task='Oarbot-Iteration1-WholeBody-Clock-Eval-v0' if args.controller_clock else 'Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0'
         status['evaluation']={}
         def evaluate(label,model,held_out=False):
             run=Path(model).parent;folder=run/'evaluation'
             before=set(folder.glob('*')) if folder.exists() else set()
             phase(label,['bash','scripts/run.sh','play','--task',eval_task if held_out else task,
-                '--num_envs','16','--checkpoint',str(model),'--steps','2400','--seed','1042','--no-watch',
+                '--num_envs',str(args.eval_envs),'--checkpoint',str(model),'--steps',str(args.eval_steps),'--seed','1042','--no-watch',
                 'env.task_mode_override=0','env.curriculum_stage_override=1',
                 'env.initial_state_stage_override=0'],900)
             created=set(folder.glob('*'))-before
             if len(created)!=1:raise RuntimeError('Ambiguous frozen-policy evaluation folder')
-            result,_=analysis.analyze(created.pop()/'episodes.csv',16)
+            result,_=analysis.analyze(created.pop()/'episodes.csv',args.eval_envs)
             result['classification']='frozen camera/internal student evaluation; no teacher at inference'
             result['held_out_cube_positions']=held_out;result['initial_base_distribution']='near-start training range'
             result['cautions']=[x for x in result['cautions'] if not x.startswith('Training episodes')]
@@ -111,7 +121,13 @@ def main():
             status['evaluation'][label]=result['all_complete'];save()
         evaluate('bc_in_distribution',student/'model_bc.pt')
         evaluate('bc_held_out',student/'model_bc.pt',True)
-        budget=min(args.ppo_hours,max(0,(remaining()-900)/3600))
+        if args.bc_only:
+            status['checkpoint']=str(student/'model_bc.pt')
+            status['completed']=True;status['running']=None;save()
+            print('FOLLOWUP_COMPLETE_BC_ONLY',str(out),flush=True)
+            return
+        evaluation_reserve=600 if args.controller_clock else 900
+        budget=min(args.ppo_hours,max(0,(remaining()-evaluation_reserve)/3600))
         if budget<.1:raise RuntimeError('Demonstration student evaluated; insufficient time for PPO refinement plus final evaluation')
         run_name='demo_refine_'+stamp
         phase('ppo_refinement',['bash','scripts/research_train.sh','--task',task,'--num_envs',str(args.ppo_envs),

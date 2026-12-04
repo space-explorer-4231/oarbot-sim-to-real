@@ -2,7 +2,7 @@
 
 
 def policy_contract(cfg):
-    return {'version':getattr(cfg,'policy_contract_version',0),
+    contract={'version':getattr(cfg,'policy_contract_version',0),
         'joint_observations':'ros2_exported_fingers_v1' if getattr(cfg,'research_controls',False) and getattr(cfg,'ros_finger_fields',False) else 'simulated_joint_states_v0',
         'arm_mapping':getattr(cfg,'arm_action_mapping','integrated_velocity_v0')
             if getattr(cfg,'research_controls',False) else 'integrated_velocity_v0',
@@ -18,6 +18,9 @@ def policy_contract(cfg):
         'cameras':{name:[getattr(cfg.scene,name).width,getattr(cfg.scene,name).height,
                          getattr(cfg.scene,name).update_period]
                    for name in ('room_rgb','room_depth','wrist_rgb','wrist_depth')}}
+    if getattr(cfg,'controller_clock_feature',False):
+        contract['controller_clock']='elapsed_since_reset_20s_v1'
+    return contract
 
 
 def validate_policy_contract(cfg, infos):

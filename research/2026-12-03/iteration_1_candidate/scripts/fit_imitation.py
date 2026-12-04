@@ -7,7 +7,7 @@ from pathlib import Path
 import time
 import numpy as np
 import torch
-from imitation_policy import StudentPolicy,imitation_loss
+from imitation_policy import StudentPolicy,imitation_loss,add_controller_clock
 
 
 def demonstration_split(episode_ids,seed):
@@ -22,6 +22,8 @@ def main():
     parser.add_argument('--template',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--steps',type=int,default=3000);parser.add_argument('--batch-size',type=int,default=256)
     parser.add_argument('--seed',type=int,default=42);parser.add_argument('--device',default='cuda')
+    parser.add_argument('--controller-clock',action='store_true',
+        help='Separate v6 diagnostic: append elapsed-command time to internal history')
     args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4);torch.manual_seed(args.seed);rng=np.random.default_rng(args.seed)
     files=sorted(args.dataset.glob('demonstrations_*.npz'))
@@ -38,6 +40,18 @@ def main():
     metadata=json.loads((args.dataset/'metadata.json').read_text())
     if metadata['policy_contract']!=template['infos']['oarbot_policy_contract']:
         raise ValueError('Demonstration/template sensor contract mismatch')
+    output_contract=dict(metadata['policy_contract'])
+    if args.controller_clock:
+        if output_contract['version']!=5:raise ValueError('Clock adaptation expects preserved v5 demonstrations')
+        values['observation']=add_controller_clock(values['observation'],values['episode_id'])
+        output_contract.update(version=6,controller_clock='elapsed_since_reset_20s_v1')
+        # Playback constructs a critic although the actor alone selects actions.
+        # PPO refinement initializes a fresh critic instead of using these weights.
+        state=template['critic_state_dict'];dim=values['observation'].shape[-1]
+        state['mlp.0.weight']=torch.zeros((state['mlp.0.weight'].shape[0],dim))
+        for key in ('_mean','_std','_var'):
+            state['obs_normalizer.'+key]=torch.full((1,dim),0. if key=='_mean' else 1.)
+        state['obs_normalizer.count']=torch.zeros_like(state['obs_normalizer.count'])
     device=torch.device(args.device)
     model=StudentPolicy(values['observation'].shape[-1]).to(device)
     train_x=values['observation'][train].astype(np.float32)
@@ -63,11 +77,13 @@ def main():
     template['actor_state_dict']=model.rsl_actor(template['actor_state_dict'],int(train.sum()))
     template['infos'].update(training_method='behavior_cloning_from_privileged_sim_teacher',
         demonstration_teacher_privileged=True,student_actor_scene_truth=False,
+        oarbot_policy_contract=output_contract,
         imitation_dataset_sha256=hashlib.sha256((args.dataset/'metadata.json').read_bytes()).hexdigest())
     checkpoint=args.output/'model_bc.pt';torch.save(template,checkpoint)
     report={'classification':'behavior-cloning warm start; validation action error is not task success',
         'captured_utc':datetime.now(timezone.utc).isoformat(),'seed':args.seed,
         'teacher_uses_privileged_simulator_state':True,'student_uses_privileged_simulator_state':False,
+        'controller_clock':args.controller_clock,'output_policy_contract':output_contract,
         'training_demonstrations':len(np.unique(values['episode_id'][train])),
         'validation_demonstrations':len(np.unique(values['episode_id'][validation])),
         'held_out_demonstration_ids':held_out_episodes.tolist(),

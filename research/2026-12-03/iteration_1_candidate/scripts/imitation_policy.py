@@ -6,6 +6,26 @@ Normalization matches RSL-RL 5 EmpiricalNormalization's (x-mean)/(std+0.01).
 """
 import torch
 from torch import nn
+import numpy as np
+
+
+def add_controller_clock(observations,episode_ids,internal_dim=76,horizon_steps=1200):
+    """Insert command-count time into each internal history frame, preserving pixels.
+
+    Episode IDs describe row grouping only. The clock counts each episode's
+    own rows and never consumes the teacher's phase labels or scene truth.
+    """
+    expected=4*internal_dim+2*4*1976
+    if observations.shape[-1]!=expected:raise ValueError('Unexpected source observation layout')
+    if horizon_steps<=0:raise ValueError('Expected positive command horizon')
+    elapsed=np.empty(len(episode_ids),dtype=np.float32)
+    for episode in np.unique(episode_ids):
+        ids=np.flatnonzero(episode_ids==episode)
+        elapsed[ids]=np.arange(len(ids),dtype=np.float32)
+    clock=np.maximum(elapsed[:,None]+np.arange(-3,1,dtype=np.float32),0)/horizon_steps
+    history=observations[:,:4*internal_dim].reshape(-1,4,internal_dim)
+    enlarged=np.concatenate((history,clock.clip(0,1)[...,None]),axis=-1).reshape(len(observations),-1)
+    return np.concatenate((enlarged,observations[:,4*internal_dim:]),axis=-1)
 
 
 class StudentPolicy(nn.Module):

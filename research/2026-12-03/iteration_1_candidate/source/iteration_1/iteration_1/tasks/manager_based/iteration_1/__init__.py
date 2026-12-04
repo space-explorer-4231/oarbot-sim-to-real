@@ -10,6 +10,8 @@ gym.register(id="Oarbot-Iteration1-Mobile-Eval-v0", entry_point="isaaclab.envs:M
             "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:PPORunnerCfg"})
 
 for task_id, config in (("Oarbot-Iteration1-Research-v0", "ResearchEnvCfg"),
+                         ("Oarbot-Iteration1-WholeBody-Clock-v0", "ClockedSkillEnvCfg"),
+                         ("Oarbot-Iteration1-WholeBody-Clock-Eval-v0", "ClockedSkillEvalEnvCfg"),
                          ("Oarbot-Iteration1-WholeBody-Curriculum-v0", "SkillCurriculumEnvCfg"),
                          ("Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0", "SkillCurriculumEvalEnvCfg"),
                          ("Oarbot-Iteration1-Research-HiRes-v0", "HighResResearchEnvCfg"),
