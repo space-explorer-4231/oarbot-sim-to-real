@@ -1,0 +1,82 @@
+{
+  "input": "logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526/episodes.csv",
+  "sha256": "e0081ecc505aa659553d3c328655e18936408046a4876db44bb9460d854c1fbe",
+  "num_envs": 256,
+  "rows": 248,
+  "excluded": {
+    "partial_warm_start": 236
+  },
+  "all_complete": {
+    "episodes": 12,
+    "outcomes": {
+      "failure": 12
+    },
+    "successes": 0,
+    "reach_subtask_successes": 0,
+    "success_rate": 0.0,
+    "wilson_95_descriptive": [
+      2.7755575615628914e-17,
+      0.24249400665524085
+    ],
+    "median_min_tool_error_m": 0.3289342075586319,
+    "median_episode_seconds": 6.175,
+    "collision_frame_fraction": 0.005393180236604036
+  },
+  "by_mode": {
+    "lift": {
+      "episodes": 12,
+      "outcomes": {
+        "failure": 12
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "median_min_tool_error_m": 0.3289342075586319,
+      "median_episode_seconds": 6.175,
+      "collision_frame_fraction": 0.005393180236604036
+    },
+    "push": {
+      "episodes": 0,
+      "outcomes": {},
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": null,
+      "wilson_95_descriptive": null,
+      "median_min_tool_error_m": null,
+      "median_episode_seconds": null,
+      "collision_frame_fraction": 0.0
+    }
+  },
+  "by_mode_and_start_stage": {
+    "lift/stage0": {
+      "episodes": 12,
+      "outcomes": {
+        "failure": 12
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        2.7755575615628914e-17,
+        0.24249400665524085
+      ],
+      "median_min_tool_error_m": 0.3289342075586319,
+      "median_episode_seconds": 6.175,
+      "collision_frame_fraction": 0.005393180236604036
+    }
+  },
+  "max_recorded_control_step": 1077,
+  "stage_labels_inferred_from_legacy_clock": false,
+  "cautions": [
+    "Training episodes are not held-out evaluation.",
+    "Wilson intervals describe episode counts under an independence assumption; they do not replace multiple training seeds.",
+    "A low reaching error is not a completed grasp, lift or push.",
+    "Absent episode data cannot establish a success rate."
+  ],
+  "classification": "Incomplete live training snapshot; not frozen evaluation or final results",
+  "snapshot_utc": "2026-12-04T00:29:48.233211+00:00"
+}

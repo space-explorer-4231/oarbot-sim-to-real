@@ -4,6 +4,12 @@ December 3, 2026. **The mobile robot physically grasped, lifted and released a
 cube under scripted control. Learned task success is not yet established.**
 The isolated candidate includes new controls, perception and curriculum checks.
 
+**Active run:** the new 256-arena, seed-42 whole-body PPO pilot started at
+19:05 Eastern on December 3. It stops after three learning hours or 1,000
+updates, then saves and runs frozen-policy checks. Final outcomes are pending.
+It trains reaching, then grasp/lift through a success-gated curriculum; all
+base, arm and finger actions remain available. See the [active run record](results/long_run_20261203_190526/README.md).
+
 Read the [research note](research_findings.pdf) or its editable
 [LaTeX source](research_findings.tex). [STATUS.json](STATUS.json) lists completed
 and pending work. The production project and November checkpoints are preserved.
@@ -23,6 +29,14 @@ and pending work. The production project and November checkpoints are preserved.
   a stationary cube. The candidate measures signed movement toward the goal.
 - **The command adapter needs continuity checks:** the candidate adds bounded
   arm/finger reference trajectories and exposes controller memory to the actor.
+- **A thousand camera-equipped arenas executed:** scripted sampling reached
+  910 transitions/s, with about 634 s total startup/check time and 28.2 GiB
+  minimum system memory available. This is execution evidence, not trained success
+  or PPO throughput. See the [scaling measurements](results/scaling_v2.json).
+- **ROS sensor availability matters:** the pinned driver publishes zero distal
+  finger positions and finger velocities. The new actor masks those simulator-only
+  measurements. Default joint-state publication in the source is 10 Hz; the actual
+  installed rate remains unverified. See the [interface audit](results/ros_interface_audit.json).
 
 The [complete historical run](results/baseline_complete_run.json) contains
 **973 complete episodes, zero successes, 188 failures and 785 timeouts**.
@@ -54,6 +68,39 @@ Optional transition recording prepares camera/internal data for world-model
 validation; reset observations are explicitly masked out as dynamics targets.
 OARBot world-model/BPTT and learned safety training are pending; the note explains
 their objectives and a fair comparison protocol.
+
+The active WholeBody-Curriculum task uses higher-resolution room RGB/depth,
+four fresh frames per device and a 16,112-value actor input. Lesson 0 reaches
+the pre-grasp pose; lesson 1 grasps/lifts; lesson 2 broadens starts and obstacle
+difficulty. Reaching completions are logged separately from successful lifts.
+Friction `[0.3,1.2]`, calibration offsets `[-0.01,0.01]` rad and sensor noise
+are randomized. A compact observation-model prediction experiment follows PPO;
+it does not train a BPTT actor or establish a learned safety filter.
+
+## Read progress or stop this isolated project
+
+In an SSH terminal on SVR2:
+
+```bash
+cd /home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate
+python3 scripts/status.py
+```
+
+The three-hour cap applies after simulator initialization. The console's ETA
+refers to all 1,000 updates and does not account for that earlier cap.
+Training runs without the WebRTC viewer so its GPU budget goes to the task
+cameras and physics. Both RGB-D devices remain enabled.
+
+To cancel this project's entire session and save the current trainer checkpoint:
+
+```bash
+python3 scripts/stop.py
+```
+
+This cancels the project supervisor before stopping its native child, preventing
+an unwanted evaluation phase from starting afterward. It does not stop another
+user's job. An interrupted save can take time at a native rendering boundary.
+Do not start another training/viewing instance alongside the current run.
 
 ## Reproduce the offline checks
 

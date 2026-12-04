@@ -35,7 +35,7 @@ def main():
     stamp=datetime.now().strftime('%Y%m%d_%H%M%S')
     out=ROOT/'verification/research_sessions'/stamp;out.mkdir(parents=True,exist_ok=True)
     research=ROOT.parent
-    status={'started_utc':datetime.now(timezone.utc).isoformat(),'configuration':vars(args),
+    status={'started_utc':datetime.now(timezone.utc).isoformat(),'supervisor_pid':os.getpid(),'configuration':vars(args),
             'scope':'single-seed whole-body lifting with a separately logged reaching lesson; pushing and actor BPTT are not run',
             'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'stages':[],'completed':False}

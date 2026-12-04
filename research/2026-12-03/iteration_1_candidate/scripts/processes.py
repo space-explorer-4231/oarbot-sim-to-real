@@ -4,14 +4,17 @@ import os
 import sys
 import json
 import signal
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {ROOT/'scripts'/name for name in (
     'view.py', 'check_setup.py', 'physics_diagnostic.py', 'evaluate.py', 'rsl_rl/train.py', 'rsl_rl/play.py')}
+ALLOWED.add(ROOT.parent/'fit_world_model.py')
+SUPERVISOR = ROOT/'scripts/research_session.py'
 
-def active_tasks():
+def _matching_tasks(allowed, proc_root=Path('/proc')):
     found = []
-    for entry in Path('/proc').iterdir():
+    for entry in proc_root.iterdir():
         if not entry.name.isdigit() or int(entry.name) == os.getpid(): continue
         try:
             if entry.stat().st_uid != os.getuid(): continue
@@ -24,11 +27,16 @@ def active_tasks():
                 path = Path(value)
                 if not path.is_absolute(): path = (entry/'cwd').resolve()/path
                 path = path.resolve()
-                if path in ALLOWED:
+                if path in allowed:
                     found.append((int(entry.name), str(path)))
                     break
         except (FileNotFoundError, PermissionError, ProcessLookupError):
             pass
+    return found
+
+
+def active_tasks():
+    found = _matching_tasks(ALLOWED)
     # The CLI parent waits for its Python child; interrupt only the child so it
     # can finish saving without a second signal forwarded by the parent.
     matched = {pid for pid, _ in found}
@@ -44,6 +52,47 @@ def active_tasks():
         except (FileNotFoundError, PermissionError, ProcessLookupError):
             pass
     return [(pid, path) for pid, path in found if pid not in parents]
+
+
+def cancel_research_sessions():
+    """Cancel orchestration first, so a clean trainer stop cannot launch evaluation.
+
+    Never used by the supervisor's own resource monitor: that monitor should
+    stop only its current child. Match this UID and exact project script path.
+    """
+    supervisors = _matching_tasks({SUPERVISOR})
+    records = []
+    for status_file in (ROOT/'verification/research_sessions').glob('*/status.json'):
+        try:
+            status = json.loads(status_file.read_text())
+            if not status.get('running'): continue
+            pid = status.get('supervisor_pid')
+            if pid is None:
+                # Compatibility with sessions launched before supervisor_pid
+                # was recorded: phase children are direct supervisor children.
+                heartbeat = json.loads((status_file.parent/'heartbeat.json').read_text())
+                native = Path('/proc')/str(heartbeat['native_pid'])/'status'
+                pid = int(next(x.split()[1] for x in native.read_text().splitlines() if x.startswith('PPid:')))
+            if pid in {p for p, _ in supervisors}: records.append((status_file, status))
+        except (OSError, ValueError, KeyError, StopIteration):
+            continue
+    cancelled = []
+    for pid, _ in supervisors:
+        try: os.kill(pid, signal.SIGTERM)
+        except ProcessLookupError: continue
+        cancelled.append(pid)
+    deadline = time.monotonic()+5
+    while _matching_tasks({SUPERVISOR}) and time.monotonic()<deadline:
+        time.sleep(.1)
+    if _matching_tasks({SUPERVISOR}):
+        raise RuntimeError('Research supervisor is still exiting; native stop has not been sent')
+    for status_file, status in records:
+        from datetime import datetime, timezone
+        status.update(running=None, completed=False, cancelled=True,
+                      error='Cancelled by project stop command; subsequent phases were not launched',
+                      updated_utc=datetime.now(timezone.utc).isoformat())
+        temp=status_file.with_suffix('.tmp');temp.write_text(json.dumps(status,indent=2)+'\n');temp.replace(status_file)
+    return cancelled
 
 
 def request_stop(allowed_pids=None):

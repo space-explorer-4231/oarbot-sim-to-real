@@ -15,23 +15,38 @@
     "Passed PPO save, resume and 64-step held-out policy replay execution checks",
     "Integrated reset-safe camera/internal transition recording",
     "Implemented an offline world-model prediction prototype and episode-split validation",
-    "Published source, plots, mathematical report and attribution on the research branch"
+    "Published source, plots, mathematical report and attribution on the research branch",
+    "Completed camera-enabled scripted scaling checks at16,100,1000 arenas;1000 measured910 transitions/s",
+    "Compared low/high room camera resolution; cube observations improved in unpaired100-arena checks",
+    "Audited pinned ROS2 driver sensor fields and masked unavailable distal/finger-velocity actor inputs",
+    "Implemented reach-then-lift curriculum with separate reaching completion labels and checkpoint contractv5",
+    "Passed33 offline checks and native cooperative checkpoint/time-cap tests",
+    "Fixed project stop ordering to cancel orchestration before requesting native checkpoint-saving shutdown"
   ],
   "pending": [
-    "Longer candidate PPO run and complete held-out episode evaluation",
-    "World-model validation on adequate independent trajectories",
-    "Matched PPO versus world-model/BPTT policy comparison",
+    "Complete current PPO pilot and frozen full-episode evaluation",
+    "Validate world-model predictions on independent trajectories, then establish reward/termination credibility",
+    "Matched PPO versus world-model/BPTT actor comparison over multiple seeds",
+    "Validate physical sensor rate, camera calibration, joint conventions, drives and gripper coupling",
     "Learned safety filtering and physical robot transfer"
   ],
   "claims_not_established": [
-    "Reliable learned whole-body grasping",
-    "Improved held-out task success from these revisions",
-    "1000-environment camera-equipped training performance",
-    "BPTT speedup or real-robot transfer"
+    "Reliable learned whole-body grasping or held-out improvement",
+    "1000-environment PPO learning throughput at the current high room-camera resolution",
+    "BPTT actor training, algorithm speedup, learned safety or physical robot transfer"
   ],
-  "as_of": "2026-12-03T15:17:00-05:00",
+  "as_of": "2026-12-04T00:29:31.046413+00:00",
   "in_progress": [
-    "Sequential camera-equipped scaling benchmark at 16, 100 and 1000 arenas",
-    "Final calibration-input isolation fix and checkpoint compatibility revision"
-  ]
+    "Session 20261203_190526: 256-arena whole-body curriculum PPO, seed42, three learning hours or1000 updates",
+    "Frozen lift and reach-only evaluations, then observation-model prediction validation queued sequentially",
+    "One-time sanitized result collection and research-branch publication prepared"
+  ],
+  "active_session": {
+    "id": "20261203_190526",
+    "source_commit": "e52a7ab8c54109a75a5defa1ef0b609ddf219ded",
+    "policy_contract_version": 5,
+    "started_utc": "2026-12-04T00:05:26.529279+00:00",
+    "result_path": "results/long_run_20261203_190526",
+    "final_results_available": false
+  }
 }

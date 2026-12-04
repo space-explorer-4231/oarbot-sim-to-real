@@ -9,6 +9,22 @@ module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_reach_lesson_is_kept_but_never_counted_as_full_lift(self):
+        headers=['control_step','mode','outcome','steps_recorded','counter_steps','seconds_recorded',
+                 'collision_frames','min_tool_error_m','warm_start','curriculum_stage']
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/'episodes.csv'
+            with path.open('w',newline='') as stream:
+                w=csv.writer(stream);w.writerow(headers)
+                w.writerow([100,'lift','reach_subtask_success',100,100,100/60,0,.01,0,0])
+                w.writerow([200,'lift','success',100,100,100/60,0,.01,0,1])
+            result,rows=module.analyze(path,1)
+            self.assertEqual(result['all_complete']['episodes'],2)
+            self.assertEqual(result['all_complete']['successes'],1)
+            self.assertEqual(result['all_complete']['reach_subtask_successes'],1)
+            self.assertEqual(result['by_mode_and_start_stage']['lift/stage0']['successes'],0)
+            self.assertNotIn('unknown_outcome',result['excluded'])
+
     def test_partial_resets_excluded_and_zero_success_has_upper_uncertainty(self):
         headers=['control_step','mode','outcome','steps_recorded','counter_steps','seconds_recorded',
                  'collision_frames','min_tool_error_m','warm_start','curriculum_stage']

@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-04T00:05:26.529279+00:00",
+  "configuration": {
+    "num_envs": 256,
+    "hours": 3.0,
+    "iterations": 1000,
+    "seed": 42,
+    "eval_envs": 64,
+    "eval_steps": 2400,
+    "model_steps": 1000,
+    "task": "Oarbot-Iteration1-WholeBody-Curriculum-v0",
+    "eval_task": "Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0",
+    "memory_reserve_gib": 20.0
+  },
+  "scope": "single-seed whole-body lifting with a separately logged reaching lesson; pushing and actor BPTT are not run",
+  "source_commit": "e52a7ab8c54109a75a5defa1ef0b609ddf219ded",
+  "stages": [],
+  "completed": false,
+  "running": "ppo",
+  "updated_utc": "2026-12-04T00:05:26.530563+00:00"
+}

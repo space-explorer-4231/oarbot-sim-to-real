@@ -21,9 +21,12 @@ One training seed and correlated parallel episodes do not establish general reli
 
 ## Execution measurements
 
-| Stage | Wall time (s) | Result |
+| Stage | Recorded span (s) | Result |
 | --- | ---: | --- |
-| ppo | 2177.4 | exit None; intentional observation-contract correction; preserved regular checkpoint |
+| ppo | 1911.8 | exit None; intentional observation-contract correction; preserved regular checkpoint |
+
+Observed span from session start to the last PPO log write (23:51:54 UTC). The native process exit time was not recorded; the later manual status timestamp is not training duration.
+
 
 Pipeline error: `Intentionally stopped before evaluation: distal finger positions and finger velocities were not exported by the referenced ROS2 driver. A new sensor-contract-v4 run replaces this pilot.`.
 

@@ -37,7 +37,7 @@ def analyze(path, num_envs, legacy_stage_labels=False):
         r=dict(original)
         if bool(int(float(r['warm_start']))):excluded['partial_warm_start']+=1;continue
         if r['outcome']=='manual_reset':excluded['manual_reset']+=1;continue
-        if r['outcome'] not in ('success','failure','timeout'):
+        if r['outcome'] not in ('success','failure','timeout','reach_subtask_success'):
             excluded['unknown_outcome']+=1;continue
         if float(r['steps_recorded'])<=0:excluded['no_recorded_steps']+=1;continue
         if legacy_stage_labels:

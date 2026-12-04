@@ -36,6 +36,12 @@
       "repository": "https://github.com/rpiRobotics/Assistive-Robotics",
       "commit": "eefd0498486e6b0c6376941c4b115892d5b9c689",
       "used_for": "Read-only inspection of legacy ROS 1 velocity-allocation controller; source not redistributed"
+    },
+    {
+      "repository": "https://github.com/rpiRobotics/kinova-ros2",
+      "commit": "3c4a77aed011f21a45bea577e26454282adf8e0f",
+      "branch": "jazzy",
+      "used_for": "Published finger fields, default joint-state update rate and API motor-unit conversion; no physical node queried"
     }
   ],
   "hardware_specification": "https://learn.microsoft.com/en-us/previous-versions/azure/kinect-dk/hardware-specification",

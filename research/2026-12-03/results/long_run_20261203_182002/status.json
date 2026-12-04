@@ -17,7 +17,8 @@
       "stage": "ppo",
       "exit_code": null,
       "stop_reason": "intentional observation-contract correction; preserved regular checkpoint",
-      "wall_seconds": 2177.372047
+      "wall_seconds": 1911.830419,
+      "wall_seconds_basis": "Observed span from session start to the last PPO log write (23:51:54 UTC). The native process exit time was not recorded; the later manual status timestamp is not training duration."
     }
   ],
   "completed": false,
@@ -25,5 +26,6 @@
   "updated_utc": "2026-12-03T23:56:19.661549+00:00",
   "training_run": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_18-20-09_lift_pilot_hires256_s42_20261203_182002",
   "checkpoint": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_18-20-09_lift_pilot_hires256_s42_20261203_182002/model_20.pt",
-  "error": "Intentionally stopped before evaluation: distal finger positions and finger velocities were not exported by the referenced ROS2 driver. A new sensor-contract-v4 run replaces this pilot."
+  "error": "Intentionally stopped before evaluation: distal finger positions and finger velocities were not exported by the referenced ROS2 driver. A new sensor-contract-v4 run replaces this pilot.",
+  "last_ppo_log_write_utc": "2026-12-03T23:51:54.119921+00:00"
 }

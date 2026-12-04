@@ -1,10 +1,8 @@
-"""Gracefully stop only this project's tasks; train.py saves on SIGINT."""
-import os
-import signal
+"""Cancel this project's supervisor, then request checkpoint-saving native stop."""
 import time
-from pathlib import Path
-from processes import active_tasks,request_stop
+from processes import active_tasks, cancel_research_sessions, request_stop
 
+for pid in cancel_research_sessions(): print(f'Cancelled research supervisor: {pid}')
 tasks = active_tasks()
 if not tasks: print('No Iteration 1 simulation or trainer is running.')
 for pid,method in request_stop():print(f'Requested stop: {pid} via {method}')

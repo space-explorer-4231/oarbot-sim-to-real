@@ -1,9 +1,9 @@
 {
-  "captured_utc": "2026-12-04T00:03:21.186272+00:00",
+  "captured_utc": "2026-12-04T00:32:09.484299+00:00",
   "command": "python -m unittest discover -s research/2026-12-03 -p test_*.py -v",
-  "checks_passed": 28,
+  "checks_passed": 33,
   "failures": 0,
-  "duration_seconds": 4.287,
+  "duration_seconds": 1.678,
   "runtime": {
     "python": "3.12.14",
     "torch": "2.14.1+cpu",
@@ -12,5 +12,5 @@
   },
   "native_simulation_validated": "previous candidate only; see dated native reports",
   "pdf_compiled": true,
-  "pdf_pages_visually_inspected": 8
+  "pdf_pages_visually_inspected": 10
 }

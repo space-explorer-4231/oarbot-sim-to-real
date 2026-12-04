@@ -28,24 +28,33 @@ def render(folder):
         '| Frozen policy, new starts inside training position ranges | '+outcome(evaluation.get('in_distribution'))+' |',
         '| Frozen policy, held-out cube positions and broader starts | '+outcome(evaluation.get('held_out'))+' |',
         '', 'Training reward alone is not successful grasping. Evaluation freezes policy weights and uses seed 1042.',
+        'Training episodes can mix reaching and lifting lessons. The training ratio uses all complete episodes; it is not a frozen full-lift evaluation rate.',
         'The two evaluation distributions differ in both cube positions and initial base starts; their difference does not isolate one factor.',
         'One training seed and correlated parallel episodes do not establish general reliability or a causal improvement over the historical run.',
-        '', '## Execution measurements','', '| Stage | Wall time (s) | Result |','| --- | ---: | --- |']
+        '', '## Execution measurements','', '| Stage | Recorded span (s) | Result |','| --- | ---: | --- |']
     for stage in status['stages']:
         result='exit '+str(stage['exit_code'])
         if stage.get('stop_reason'):result+='; '+stage['stop_reason']
         lines.append(f"| {stage['stage']} | {stage['wall_seconds']:.1f} | {result} |")
+        if stage.get('wall_seconds_basis'):lines.extend(['',stage['wall_seconds_basis'],''])
     if status.get('error'):lines.extend(['','Pipeline error: `'+status['error'].replace('`','')+'`.'])
+    if training:
+        lines.extend(['',f"Training reaching-lesson completions: **{training.get('reach_subtask_successes',0)}**; these are separate from lifts."])
+    if evaluation.get('reach_skill'):
+        reach=evaluation['reach_skill']
+        lines.extend(['',f"Frozen reaching-lesson completions: **{reach.get('reach_subtask_successes',0)}/{reach['episodes']}**.",
+            'These reach the pre-grasp pose only and are not counted as successful grasps or lifts.'])
+    progress=folder/'training_progress_snapshot.json'
+    if status.get('running') and progress.exists():
+        snapshot=json.loads(progress.read_text());counts=snapshot['all_complete']
+        lines.extend(['',f"Live snapshot at `{snapshot['snapshot_utc']}`: {counts['episodes']} eligible completed episodes, {counts['successes']} lifts and {counts.get('reach_subtask_successes',0)} reaching-lesson completions.",
+            'This is an incomplete progress sample, not the final training or evaluation result.'])
     lines.extend(['','## PPO settings and math','',
         'The starting settings follow Kim et al. Table 3: gamma 0.99, GAE lambda 0.95, learning rate 0.001, clipping 0.2, entropy 0.01, eight epochs, four minibatches, gradient norm 1 and 64 steps per environment.',
         'The adaptive KL schedule, 256/128/64 MLP, whole-body actions, vision features, curriculum and rewards are project adaptations.',
         '',f"Each full update collects `{config['num_envs']} × 64 = {config['num_envs']*64:,}` transitions.",
         'The [research note](../../research_findings.pdf) and [LaTeX source](../../research_findings.tex) contain the objectives, controller equations and attribution.',
         '', '## World-model prediction',''])
-    if evaluation.get('reach_skill'):
-        reach=evaluation['reach_skill']
-        lines.extend([f"Separate reaching-lesson completions: **{reach.get('reach_subtask_successes',0)}/{reach['episodes']}**.",
-            'These reach the pre-grasp pose only and are not counted as successful grasps or lifts.',''])
     prediction_file=folder/'prediction_report.json'
     if prediction_file.exists():
         prediction=json.loads(prediction_file.read_text())

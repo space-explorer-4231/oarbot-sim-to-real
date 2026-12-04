@@ -4,6 +4,32 @@ Status: EXPERIMENTAL CODE deployed to an isolated SVR2 research clone.
 Native scripted mobile grasp/lift/release succeeded; learned success is pending.
 The production project and its saved models have not been changed.
 
+ACTIVE DECEMBER 3 PILOT:
+  Oarbot-Iteration1-WholeBody-Curriculum-v0 (and -Eval-v0), policy contract5.
+  Seed42,256 arenas, three learning hours or1000 PPO updates.
+  All12 base/arm/finger actions stay active. Lesson0 is pregrasp reaching,
+  lesson1 is full contact grasp/lift near the table, lesson2 broadens starts.
+  Reach-only completions are separate from real lifts; promotion requires50
+  eligible completed episodes and60% lesson success, not elapsed samples.
+  Higher room resolution: RGB640x360, depth320x288; wrist unchanged.
+  ROS-exported finger fields only: distal q and all finger qdot masked to zero.
+  Two explicit lesson instruction values add to the internal observation:
+  actor input16112 (previous Research input16104; baseline16056).
+  The policy must use a matching checkpoint contract; no old weights are resumed.
+  Camera/model transition recording remains on; no viewer stream is needed.
+
+Check progress: python3 scripts/status.py
+Cancel the entire project session and save: python3 scripts/stop.py
+The stop command cancels orchestration before stopping the native child.
+Do not call stop.py if you want this pilot to keep training.
+
+scripts/research_session.py runs PPO, three frozen evaluations (full lift from
+near starts, full lift from broader held-out starts, and reaching separately),
+then compact world-model PREDICTION fitting. This does not train a BPTT actor.
+The compact model and action-ignorant baseline are project prototypes, not the
+SuperMimic architecture. Episode-end labels include timeouts, not just physics.
+See the dated root research README/STATUS and per-run reports for actual results.
+
 New task IDs (all retain mobile base, arm, fingers and both RGB-D devices):
   Oarbot-Iteration1-Controls-v0
   Oarbot-Iteration1-Gated-v0

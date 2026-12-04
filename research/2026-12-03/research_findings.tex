@@ -19,6 +19,8 @@ zero successes in 973 complete episodes. Native checks confirm sensor/control
 execution and a scripted mobile grasp: the cube was lifted 20.1 cm and the
 success criterion first held at 11.75 simulated seconds. This establishes
 scripted task feasibility, not successful learned control or sim-to-real transfer.
+A fresh 256-arena, three-hour PPO pilot started at 19:05 Eastern. Its frozen
+evaluation is pending as of this revision; no final success rate is claimed.
 
 \section{Findings that change the next experiment}
 The existing system runs one shared PPO actor across parallel mobile OARBot
@@ -235,8 +237,8 @@ A sensible next test is room/wrist confidence handover: use room-camera evidence
 and encoder feedback when wrist depth is invalid. Moving the virtual camera
 merely to improve reward would change the digital twin unless the physical mount
 and calibration change too. The current four-control-step visual history spans
-only 0.05 s, shorter than one 15 Hz frame period. A tested fresh-frame-history
-history is replaced in the combined candidate by four distinct sensor frames,
+only 0.05 s, shorter than one 15 Hz frame period. The combined candidate
+replaces repeated visual history with four distinct sensor frames,
 spanning approximately 0.2 s. Noise is sampled once per acquired frame and
 history is cleared separately for each reset arena. Internal controller history
 still uses four control ticks. Native frame counters drive this distinction.
@@ -305,7 +307,7 @@ stages cannot promote the next stage. Thresholds are project choices.
 \item \textbf{Logging:} episodes retain their starting stage. Curriculum evidence
 is stored with research checkpoints so a resumed policy does not silently inherit
 the evidence of a newer checkpoint.
-\item \textbf{Offline validation:} 23 regression checks passed across reference
+\item \textbf{Offline validation:} 33 regression checks passed across reference
 reversals and stops, position tracking, per-environment resets, action routing,
 observation shape, legacy compatibility, curriculum and episode filtering.
 These tests use numerical and fake-asset interfaces; the separate native
@@ -321,7 +323,7 @@ arm joints responded, fingers reopened, and mecanum lateral/turning motion was
 measured. Two 64-step sampling segments collected 8,192 transitions in 21.13 s
 (about 388 transitions/s), excluding resets, initialization, extra joint tests
 and PPO optimization. Peak process RSS was 10.09 GiB, not total unified GPU
-allocation. These short scripted timings do not establish 1,000-arena throughput.
+allocation. These short timings were followed by the larger sampling benchmark below.
 
 For nominal angle $q_0$, limits $l,h$, local scale $s=0.5$, and
 $s_+=\min(s,h-q_0)$, $s_-=\min(s,q_0-l)$, the position mapping is
@@ -397,9 +399,9 @@ establishes task feasibility, not learned success.\\
 3 & Render both camera views along the approach; compare camera estimates to
 training-only diagnostic truth. Measure visibility, depth validity and target
 error rather than using truth in the actor.\\
-4 & Benchmark 16, 32, 64 and 100 camera-equipped environments without streaming,
-then with streaming. Record transitions/s, reset cost and memory. Increase
-capacity only after stable measurements.\\
+4 & Benchmark camera-equipped environment counts without streaming, then test
+streaming separately. Record transitions/s, reset cost and memory. The completed
+16/100/1,000-arena sampling benchmark below is not a PPO throughput comparison.\\
 5 & Compare original PPO, controls-only, gated-only, progress-only and combined
 variants under matching budgets. Keep the $\gamma=0.997$ change separate.\\
 6 & Collect transitions with episode IDs and executed actions for the model.
@@ -445,6 +447,116 @@ to this. The four optical products total 111,424 pixels per environment per
 camera refresh. Shared memory capacity does not establish training throughput;
 the maximum practical environment count must be benchmarked with sensors enabled.
 
+\section{Later native measurements and sensor-contract correction}
+\subsection{A thousand camera-equipped arenas execute, with substantial cost}
+The combined low-resolution task completed 64 scripted control steps per arena
+at each scale. All four RGB/depth products were enabled; no PPO optimizer or
+WebRTC stream was running. Total wall time also includes startup and diagnostics.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Arenas & Transitions/s & Sampling (s) & Total (s) & Min. available RAM (GiB)\\\midrule
+16 & 110.8 & 9.24 & 29.02 & 106.08\\
+100 & 544.7 & 11.75 & 71.05 & 99.89\\
+1,000 & 910.0 & 70.33 & 633.90 & 28.20\\\bottomrule
+\end{tabular}
+\end{center}
+This verifies 1,000-arena execution, not a successful 1,000-robot learned policy.
+Initialization is expensive and memory headroom decreases sharply. Peak process
+RSS at 1,000 arenas was 50.96 GiB; it is not total unified GPU allocation.
+At higher room-camera resolution, an actual 256-arena PPO pilot measured about
+200 transitions/s, with roughly 78 s collection versus 1 s optimization per
+update. Its resets, resolution and recording differ from the scripted benchmark;
+the two numbers are not a controlled scaling comparison.
+
+\subsection{More camera pixels improved cube availability in this check}
+The room RGB image was increased from $320\times180$ to $640\times360$, and
+room depth from $160\times144$ to $320\times288$, keeping mount, frusta and
+actor feature dimensions unchanged. In 100-arena checks using the same configured
+seed, valid blue targets increased from approximately 75\% to 100\%. Median
+cube-center errors were about 3.0 cm versus 1.9 cm. These runs did not preserve
+identical per-arena random states, so they are not paired accuracy trials.
+Visible-surface estimates also differ systematically from cube-center truth.
+False green detections with the goal hidden occurred in up to 36\% of arenas;
+reliable push-goal perception remains unresolved. The current long pilot trains
+lifting only. Neither lighting invariance nor physical calibration is established.
+
+The installed reset implementation requests extra rendering for every control
+step containing a reset. In the first 512 controls of the stopped pilot, 146
+steps reset at least one arena. Two requests per such step add 292 updates to
+128 scheduled updates: $(128+292)/128=3.28125$. These are requested updates,
+not measured GPU frames or a causal timing ablation. The observation/render
+contract must remain correct before attempting to remove reset rendering.
+
+\subsection{Internal simulator values can also violate a deployable sensor contract}
+The pinned RPI Kinova ROS~2 driver~\cite{kinovadriver} converts three proximal
+finger motor positions, but publishes three distal positions and all six
+finger velocities as constants equal to zero. The simulator exposes those
+distal states physically. Feeding them to the actor would supply information
+unavailable from this referenced \texttt{JointState} interface.
+
+The combined research observation now masks those fields after sensor noise,
+while retaining the six physical finger joints for contact simulation. The
+earlier contract-v3 pilot was stopped and its completed checkpoint preserved.
+Its 115 complete episodes contained zero successes; it was not evaluated as a
+final policy. New checkpoints record observation/action contracts and reject
+incompatible loads.
+
+Default joint-state publication in this driver is 10 Hz. No rate override was
+found in the pinned lab files. Actual installed hardware
+settings were not queried. A reported 0.75 ms API round trip does not determine
+fresh ROS measurement frequency. Angle conventions, physical gripper coupling,
+servo gains, actual update rate and real camera calibration remain unverified.
+
+\section{Active staged whole-body PPO pilot}
+The new task is \texttt{Oarbot-Iteration1-WholeBody-Curriculum-v0}, contract v5,
+seed 42, 256 arenas, with a cap of three learning hours or 1,000 updates.
+Initialization is outside the learning cap. Each full update collects
+$256\times64=16,384$ transitions, divided into four minibatches of 4,096 and
+reused across eight epochs. The large iteration estimate printed by RSL-RL
+describes 1,000 updates; the independent wall-time cap normally ends this run
+earlier and saves an interrupted checkpoint at a Python step boundary.
+
+All twelve actions remain active at every stage. This is one shared whole-body
+actor, not separate networks for the base, arm and fingers:
+\begin{enumerate}
+\item Reach the pre-grasp tool position 4.5 cm above the cube, within 3 cm and
+0.25 rad of the downward orientation for 0.3 s. Log this as
+\texttt{reach\_subtask\_success}, never as a successful grasp/lift.
+\item Learn the contact grasp and 8 cm lift criterion from the near-table starts.
+\item Train the full lift objective from broader starts with the obstacle closer.
+\end{enumerate}
+At least 50 eligible completed episodes and a 60\% success fraction in the most
+recent window of at most 100 are required to advance the active task mode.
+Partial warm starts, manual resets and episodes started at an earlier stage do
+not promote the curriculum. The lesson instruction (reach versus full lift) is
+an explicit two-value task command. No object pose or contact flag enters the
+actor through that command.
+
+The actor input is now $4(76+2\times1976)=16,112$ features: four internal-control
+samples and four distinct fresh frames for each device. Its linear layers contain
+4,166,860 actor and 4,166,145 critic parameters, excluding normalizers and Gaussian
+distribution parameters. This is a feature-based MLP, not a raw-image CNN.
+Floor friction is randomized in $[0.3,1.2]$, arm calibration offset in
+$[-0.01,0.01]$ rad; encoder/RGB/depth perturbations and randomized starts/obstacles
+remain active. These distributions are simulation hypotheses rather than measured
+physical uncertainty.
+
+The orchestration saves the policy, then runs three frozen-policy checks:
+full lifting from training-range near starts, full lifting on held-out cube
+positions with broader starts, and the reaching lesson separately. Each uses
+64 arenas, seed 1042 and 2,400 controls; completed episodes, not padded/reset
+fragments, determine outcome counts. The two lift distributions change both
+object positions and start difficulty, so they do not isolate one factor.
+
+After simulation exits, a compact action-conditioned observation model and
+action-ignorant baseline are fitted on eight-step windows from recorded
+transitions. Entire episodes are held out; errors are checked at 1, 8 and 32
+steps against persistence. This is predictive-model validation, not BPTT actor
+training. Episode-end targets also include artificial timeouts without a clock;
+they are not yet valid physical safety/termination predictions. Passing the
+observation-error gate alone would not validate imagined control or safety.
+The final run-specific JSON/report is published separately when execution ends.
+
 \section{Reproducibility and attribution}
 The archived project baseline is commit
 \texttt{0a73282ff42994a89b3c507713e369d9c6754476} in
@@ -483,5 +595,7 @@ Reachability Analysis}. RSS 2025.
 \href{https://github.com/rpiRobotics/oarbots/blob/a6a3aeda52764149a256e0415407ac492d463459/src/oarbot_blue_moveit/config/joint_limits.yaml}{Pinned configuration}, accessed December 3, 2026.
 \bibitem{resolver} RPI Robotics. \emph{Assistive-Robotics redundancy resolver}.
 \href{https://github.com/rpiRobotics/Assistive-Robotics/blob/eefd0498486e6b0c6376941c4b115892d5b9c689/src/oarbot_control/src/oarbot_redundancy_resolver.py}{Pinned source}, accessed December 3, 2026.
+\bibitem{kinovadriver} RPI Robotics. \emph{Kinova ROS~2 joint-state publisher}.
+\href{https://github.com/rpiRobotics/kinova-ros2/blob/3c4a77aed011f21a45bea577e26454282adf8e0f/kinova_driver/src/kinova_arm.cpp}{Jazzy branch, pinned commit 3c4a77ae}, accessed December 3, 2026.
 \end{thebibliography}
 \end{document}
