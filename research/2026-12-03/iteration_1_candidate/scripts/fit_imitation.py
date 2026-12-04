@@ -1,0 +1,76 @@
+"""Supervised warm start from successful simulator demonstrations, not PPO/BPTT."""
+import argparse
+from datetime import datetime,timezone
+import hashlib
+import json
+from pathlib import Path
+import time
+import numpy as np
+import torch
+from imitation_policy import StudentPolicy,imitation_loss
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('dataset',type=Path)
+    parser.add_argument('--template',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--steps',type=int,default=3000);parser.add_argument('--batch-size',type=int,default=256)
+    parser.add_argument('--seed',type=int,default=42);parser.add_argument('--device',default='cuda')
+    args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+    torch.set_num_threads(4);torch.manual_seed(args.seed);rng=np.random.default_rng(args.seed)
+    files=sorted(args.dataset.glob('demonstrations_*.npz'))
+    if not files:raise ValueError('No demonstration chunks')
+    values={}
+    for path in files:
+        with np.load(path) as data:
+            for key in ('observation','action','episode_id'):values.setdefault(key,[]).append(data[key])
+    values={k:np.concatenate(v) for k,v in values.items()}
+    validation=values['episode_id']%5==0;train=~validation
+    if len(np.unique(values['episode_id'][train]))<3 or not validation.any():
+        raise ValueError('Need at least three training demonstrations and a separate validation episode')
+    template=torch.load(args.template,map_location='cpu',weights_only=False)
+    metadata=json.loads((args.dataset/'metadata.json').read_text())
+    if metadata['policy_contract']!=template['infos']['oarbot_policy_contract']:
+        raise ValueError('Demonstration/template sensor contract mismatch')
+    device=torch.device(args.device)
+    model=StudentPolicy(values['observation'].shape[-1]).to(device)
+    train_x=values['observation'][train].astype(np.float32)
+    mean=train_x.mean(0);std=np.maximum(train_x.std(0),.05)
+    model.mean.copy_(torch.from_numpy(mean).to(device));model.std.copy_(torch.from_numpy(std).to(device))
+    x=torch.as_tensor(values['observation'].astype(np.float32),device=device)
+    y=torch.as_tensor(values['action'],device=device)
+    train_ids=np.flatnonzero(train);val_ids=np.flatnonzero(validation)
+    # Initialization is fresh: this isolates demonstration fitting from the old unsuccessful actor.
+    optimizer=torch.optim.Adam(model.parameters(),lr=3e-4)
+    start=time.monotonic();trace=[]
+    for step in range(args.steps):
+        ids=torch.as_tensor(rng.choice(train_ids,args.batch_size),device=device)
+        loss=imitation_loss(model(x[ids]),y[ids])
+        optimizer.zero_grad();loss.backward();torch.nn.utils.clip_grad_norm_(model.parameters(),1.);optimizer.step()
+        if step%100==0 or step==args.steps-1:
+            with torch.no_grad():
+                selected=torch.as_tensor(rng.choice(val_ids,min(2048,len(val_ids)),replace=False),device=device)
+                v=imitation_loss(model(x[selected]),y[selected])
+            row={'step':step,'training_mse_groups':float(loss.detach()),'validation_mse_groups':float(v),
+                 'elapsed_seconds':time.monotonic()-start};trace.append(row)
+            print('IMITATION_FIT',json.dumps(row),flush=True)
+    template['actor_state_dict']=model.rsl_actor(template['actor_state_dict'],int(train.sum()))
+    template['infos'].update(training_method='behavior_cloning_from_privileged_sim_teacher',
+        demonstration_teacher_privileged=True,student_actor_scene_truth=False,
+        imitation_dataset_sha256=hashlib.sha256((args.dataset/'metadata.json').read_bytes()).hexdigest())
+    checkpoint=args.output/'model_bc.pt';torch.save(template,checkpoint)
+    report={'classification':'behavior-cloning warm start; validation action error is not task success',
+        'captured_utc':datetime.now(timezone.utc).isoformat(),'seed':args.seed,
+        'teacher_uses_privileged_simulator_state':True,'student_uses_privileged_simulator_state':False,
+        'training_demonstrations':len(np.unique(values['episode_id'][train])),
+        'validation_demonstrations':len(np.unique(values['episode_id'][validation])),
+        'training_samples':int(train.sum()),'validation_samples':int(validation.sum()),
+        'optimizer_steps':args.steps,'learning_rate':3e-4,'batch_size':args.batch_size,
+        'normalization':'training episodes only; standard-deviation floor0.05, RSL epsilon0.01',
+        'wall_seconds':time.monotonic()-start,'trace':trace,'checkpoint':checkpoint.name,
+        'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'source_chunks':[{'name':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]}
+    (args.output/'imitation_report.json').write_text(json.dumps(report,indent=2)+'\n')
+    print('IMITATION_COMPLETE',json.dumps(report),flush=True)
+
+
+if __name__=='__main__':main()

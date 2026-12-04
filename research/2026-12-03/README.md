@@ -14,6 +14,12 @@ Read the [research note](research_findings.pdf) or its editable
 [LaTeX source](research_findings.tex). [STATUS.json](STATUS.json) lists completed
 and pending work. The production project and November checkpoints are preserved.
 
+The [next intervention](FOLLOWUP_PLAN.md) adds successful simulation demonstrations,
+tests the resulting neural policy without its teacher, then refines it with PPO.
+It is separately labelled imitation-plus-PPO, and no learned success is claimed
+before its frozen evaluation. Compute monitoring now records time-weighted GPU
+allocation and shared-memory measures, utilization, CPU, power and temperature.
+
 ## Main findings
 
 - **Experience collection dominates:** the final recovered update spent 17.95 s

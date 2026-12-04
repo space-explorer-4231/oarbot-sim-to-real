@@ -8,9 +8,11 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {ROOT/'scripts'/name for name in (
-    'view.py', 'check_setup.py', 'physics_diagnostic.py', 'evaluate.py', 'rsl_rl/train.py', 'rsl_rl/play.py')}
+    'view.py', 'check_setup.py', 'physics_diagnostic.py', 'collect_demonstrations.py',
+    'fit_imitation.py', 'evaluate.py', 'rsl_rl/train.py', 'rsl_rl/play.py')}
 ALLOWED.add(ROOT.parent/'fit_world_model.py')
 SUPERVISOR = ROOT/'scripts/research_session.py'
+SUPERVISORS = {SUPERVISOR, ROOT/'scripts/learning_followup.py'}
 
 def _matching_tasks(allowed, proc_root=Path('/proc')):
     found = []
@@ -60,7 +62,7 @@ def cancel_research_sessions():
     Never used by the supervisor's own resource monitor: that monitor should
     stop only its current child. Match this UID and exact project script path.
     """
-    supervisors = _matching_tasks({SUPERVISOR})
+    supervisors = _matching_tasks(SUPERVISORS)
     records = []
     for status_file in (ROOT/'verification/research_sessions').glob('*/status.json'):
         try:
@@ -82,9 +84,9 @@ def cancel_research_sessions():
         except ProcessLookupError: continue
         cancelled.append(pid)
     deadline = time.monotonic()+5
-    while _matching_tasks({SUPERVISOR}) and time.monotonic()<deadline:
+    while _matching_tasks(SUPERVISORS) and time.monotonic()<deadline:
         time.sleep(.1)
-    if _matching_tasks({SUPERVISOR}):
+    if _matching_tasks(SUPERVISORS):
         raise RuntimeError('Research supervisor is still exiting; native stop has not been sent')
     for status_file, status in records:
         from datetime import datetime, timezone

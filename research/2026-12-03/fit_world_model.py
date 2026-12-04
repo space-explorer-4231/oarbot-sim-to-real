@@ -70,7 +70,7 @@ def evaluate(model,data,starts,horizon,mean,std,device,max_windows=512):
             'final_step_persistence_normalized_mse':baselines[-1]}
 
 
-def evaluate_heads(model,data,mask,reward_scale,max_samples=4096):
+def evaluate_heads(model,data,mask,reward_scale,constant_reward,constant_prevalence,max_samples=4096):
     indices=torch.nonzero(mask,as_tuple=False)
     if len(indices)>max_samples:
         indices=indices[torch.linspace(0,len(indices)-1,max_samples,device=indices.device).long()]
@@ -79,10 +79,11 @@ def evaluate_heads(model,data,mask,reward_scale,max_samples=4096):
         _,reward,logit=model(data['observation'][t,b],data['action'][t,b])
         target=data['reward'][t,b];ended=data['done'][t,b].bool()
         error=(reward-target)*reward_scale;probability=logit.sigmoid()
-        prevalence=ended.float().mean()
         result={'samples':len(indices),'reward_rmse':float(error.square().mean().sqrt()),
+            'constant_training_mean_reward_rmse':float(((target-constant_reward)*reward_scale).square().mean().sqrt()),
             'episode_end_positives':int(ended.sum()),'episode_end_brier':float((probability-ended.float()).square().mean()),
-            'constant_prevalence_brier':float((prevalence-ended.float()).square().mean()),
+            'constant_prevalence_brier':float((constant_prevalence-ended.float()).square().mean()),
+            'constant_baselines_fitted_on':'training episodes only',
             'note':'episode-end labels include artificial time limits; these are not physical safety labels'}
         for label,selected in [('ending',ended),('continuing',~ended)]:
             result[label+'_samples']=int(selected.sum())
@@ -147,7 +148,9 @@ def main():
         report['models'][name]={'wall_seconds':time.monotonic()-start,'final_training_loss':last_loss,
                                 'validation':metrics,
                                 'reward_and_episode_end':evaluate_heads(model,data,
-                                    torch.as_tensor(val_mask,device=device),reward_scale)}
+                                    torch.as_tensor(val_mask,device=device),reward_scale,
+                                    float(data['reward'][torch.as_tensor(train_mask,device=device)].mean()),
+                                    float(data['done'][torch.as_tensor(train_mask,device=device)].float().mean()))}
         torch.save({'model':model.state_dict(),'mean':mean,'std':std,'reward_scale':reward_scale,
                     'conditioned':conditioned,'observation_dim':x.shape[-1]},args.output/f'{name}.pt')
         print(name,json.dumps(report['models'][name]),flush=True)

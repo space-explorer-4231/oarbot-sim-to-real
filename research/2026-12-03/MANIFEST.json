@@ -1,5 +1,5 @@
 {
-  "captured_utc": "2026-12-04T00:36:02.655146+00:00",
+  "captured_utc": "2026-12-04T01:10:17.196339+00:00",
   "files": [
     {
       "path": ".gitattributes",
@@ -38,8 +38,13 @@
     },
     {
       "path": "fit_world_model.py",
-      "bytes": 9952,
-      "sha256": "a6e587e13440cdc636fa365ac3ec1fa94380034e3ebbdeac5afb3e01827bbc25"
+      "bytes": 10370,
+      "sha256": "4f1baa7609e8d4dc94d075b4b6b3af2d0425d19e66b82103537a5beb8575cf10"
+    },
+    {
+      "path": "FOLLOWUP_PLAN.md",
+      "bytes": 4218,
+      "sha256": "2ed7df1d3f8b6b8e60fff0a075fe5ea4632f9f887f6d89616171143a24d7c4aa"
     },
     {
       "path": "inspect_saved_run.py",
@@ -53,8 +58,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 7685,
-      "sha256": "b26abf8acb6e61995edbd4f2b7ba78e849d899746450d48ecd9bab51c999339d"
+      "bytes": 8091,
+      "sha256": "bfc224f649b3e916714fc106701aef3cfa35af89d9db8727f1d67d6c89de9c95"
+    },
+    {
+      "path": "render_compute_report.py",
+      "bytes": 5817,
+      "sha256": "1267bd96d938653f94b8c446406f5088f07f37717e0950a03c5a09ae4d23ec2b"
+    },
+    {
+      "path": "render_followup_results.py",
+      "bytes": 6392,
+      "sha256": "14bcf2569cc58ba88ef5d48aaa95ba517c70b3eb8914695b7f849b8f11863fc4"
     },
     {
       "path": "render_session_results.py",
@@ -87,9 +102,19 @@
       "sha256": "cc8bce29e8ebd42bf93dba64667e66fce0aab535a4049ca7b993673ef3d05924"
     },
     {
+      "path": "test_compute_monitor.py",
+      "bytes": 1324,
+      "sha256": "a26b49f38d158514e15be0272361721313ea8cb2a1b001819117cb0d584c5b5e"
+    },
+    {
       "path": "test_episode_analysis.py",
       "bytes": 2551,
       "sha256": "ac229badc6b5e1a215804aba7a840e3ccf76830887bc41c693834728c4736fff"
+    },
+    {
+      "path": "test_imitation_policy.py",
+      "bytes": 1598,
+      "sha256": "c1af36a3ceeb8317572c54beeeae5c656589db0bd6e7e86a07bd3f8f7b7452a9"
     },
     {
       "path": "test_model_dataset.py",
@@ -118,8 +143,8 @@
     },
     {
       "path": "test_world_model.py",
-      "bytes": 1212,
-      "sha256": "563af08a21f2af88f32e9030073bc91fa938953ac456b7440e7692b5df4325c6"
+      "bytes": 1847,
+      "sha256": "5d2f859a2a29bc2e9181db948b44546580f21118e8ad9f220403787f4cdc2671"
     },
     {
       "path": "iteration_1_candidate/.gitignore",
@@ -312,9 +337,34 @@
       "sha256": "56a82a3f8c1a8f540b3445a5953c0d5102d4c4d1ad69623c125398be7d981424"
     },
     {
+      "path": "iteration_1_candidate/scripts/collect_demonstrations.py",
+      "bytes": 10067,
+      "sha256": "8a01f9932529be20e61cc22558b56c12d788f4a3730718d49ae76f7ffed7756d"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/compute_monitor.py",
+      "bytes": 6599,
+      "sha256": "e0bd1dd17a631d3b7466061d1e9a4acc43ab642cf994e3ed0a47f241f92fbd2d"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/fit_imitation.py",
+      "bytes": 4943,
+      "sha256": "640aab1127704f2be0e975db9b796f844703d3c4f1475d7900b3ee456e3957ec"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/imitation_policy.py",
+      "bytes": 1941,
+      "sha256": "82f015b4366c09fadbec90dad3a6db745eaf92e7781ec5e98849baad2c0a4f73"
+    },
+    {
       "path": "iteration_1_candidate/scripts/kinematics_diagnostic.py",
       "bytes": 5621,
       "sha256": "d5fdc2579a65a45e951e2c7ae0cd7a4f66f3627128703938f879ac9fdb1c5189"
+    },
+    {
+      "path": "iteration_1_candidate/scripts/learning_followup.py",
+      "bytes": 9739,
+      "sha256": "0d6761529ecfadb46773cf2ce5d80028fdb956cec177853e3b789c10e3479a7c"
     },
     {
       "path": "iteration_1_candidate/scripts/model_dataset.py",
@@ -338,8 +388,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/processes.py",
-      "bytes": 5578,
-      "sha256": "899aa21ef38f994688124d29aa59babb9449568a6ec1dffe52977429a7911cb6"
+      "bytes": 5692,
+      "sha256": "21ab60acc9b7bc5b49df7d1c8a6304653af29d9fd0c16d9d8789d436eb99842a"
     },
     {
       "path": "iteration_1_candidate/scripts/research_play.sh",
@@ -358,8 +408,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/run.sh",
-      "bytes": 2916,
-      "sha256": "b7665fb0119d1f2a5fdcbb5218868db33078e1f60aa50643b21dc0190871eefd"
+      "bytes": 3035,
+      "sha256": "b3291c4adf1c3f8567528d6e0e180ce209d0c79f449a127cb9bc730af11b0c87"
     },
     {
       "path": "iteration_1_candidate/scripts/setup_assets.py",
@@ -373,8 +423,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/status.py",
-      "bytes": 2231,
-      "sha256": "65e437297658d9ac0c94dad2a39f2edef9b3d9c518c85a5776e36ac43b86f5c2"
+      "bytes": 2410,
+      "sha256": "befdc82145b927da460ddc491b34b6de0fa44854f4a44d5cd345a1b41fac1435"
     },
     {
       "path": "iteration_1_candidate/scripts/stop.py",
@@ -428,8 +478,8 @@
     },
     {
       "path": "iteration_1_candidate/scripts/rsl_rl/train.py",
-      "bytes": 16602,
-      "sha256": "4a2ad14705a729e56470a1ba94921f0c5adb043fe5fcce3c5bb2377ef0b5223a"
+      "bytes": 18028,
+      "sha256": "648173c358377a54814bf58c668c93187f48079a259d07154289e4830881e72b"
     },
     {
       "path": "iteration_1_candidate/source/iteration_1/pyproject.toml",
@@ -592,6 +642,26 @@
       "sha256": "ad0d11165c26ddd30a0bebcea0ada7873831caec73ca0e817b8ad19145177708"
     },
     {
+      "path": "results/long_run_20261203_190526/COMPUTE.md",
+      "bytes": 1553,
+      "sha256": "ce74b52efb3424585e61f6f8f8d531de971130cab08957b35a85d2ad51fcc1af"
+    },
+    {
+      "path": "results/long_run_20261203_190526/compute_metrics.json",
+      "bytes": 13423,
+      "sha256": "a58b839d2da550d34acf529984a97b2b93b33b4e47e201efb74da8997f5f7414"
+    },
+    {
+      "path": "results/long_run_20261203_190526/compute_summary.json",
+      "bytes": 6291,
+      "sha256": "7bb1fa3080e95b69fd749bff358ed019b24b7039cc7903bcc652970c3d6f4306"
+    },
+    {
+      "path": "results/long_run_20261203_190526/compute_usage.png",
+      "bytes": 267001,
+      "sha256": "de0bd35b4928de6b793785ce69b4852d05e004e5fd9d570d71b48d305e4ce7e1"
+    },
+    {
       "path": "results/long_run_20261203_190526/README.md",
       "bytes": 2974,
       "sha256": "7d9784c7b9840ea33789703a30e901b77289c894b2234f5537252fb444333c36"
@@ -644,7 +714,7 @@
     {
       "path": "results/validation.json",
       "bytes": 494,
-      "sha256": "c1d2db06cf7bf4ff2b16ecfadfba090182a036571706d229187aae2bf380c0d2"
+      "sha256": "148e97f227d04e1ae77faea58c919c69215e5dbde32979e1e5a7d55ae2f6b0be"
     }
   ]
 }

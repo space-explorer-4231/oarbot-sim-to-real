@@ -20,6 +20,7 @@ case "$mode" in
   play) entry="$project/scripts/rsl_rl/play.py"; task=Oarbot-Iteration1-Research-Eval-v0; count=8; watch=1 ;;
   check) entry="$project/scripts/check_setup.py"; task=Oarbot-Iteration1-Research-v0; count=4 ;;
   physics) entry="$project/scripts/physics_diagnostic.py"; task=Oarbot-Iteration1-Research-v0; count=1 ;;
+  demo) entry="$project/scripts/collect_demonstrations.py"; task=Oarbot-Iteration1-WholeBody-Curriculum-v0; count=8 ;;
   *) echo "Unknown mode: $mode"; exit 2 ;;
 esac
 if [[ -n "$watch_override" ]]; then watch="$watch_override"; fi

@@ -78,6 +78,7 @@ parser.add_argument(
 )
 parser.add_argument("--seed", type=int, default=None, help="Seed used for the environment")
 parser.add_argument("--max_iterations", type=int, default=None, help="RL Policy training iterations.")
+parser.add_argument('--bc_checkpoint',type=str,default=None,help='Warm start actor only from a trusted demonstration checkpoint; fresh optimizer and critic.')
 parser.add_argument(
     "--distributed", action="store_true", default=False, help="Run training with multiple GPUs or nodes."
 )
@@ -266,6 +267,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             payload['oarbot_policy_contract']=policy_contract(env_cfg)
             payload['oarbot_control_step']=int(env.unwrapped.common_step_counter)
             payload['oarbot_completed_updates']=control.completed_updates
+            if args_cli.bc_checkpoint:
+                payload['training_method']='behavior_cloning_then_ppo'
+                payload['actor_warm_start']='privileged simulator demonstrations; camera/internal student only'
             if hasattr(env.unwrapped, '_success_curriculum'):
                 payload['oarbot_curriculum'] = env.unwrapped._success_curriculum.state_dict()
             original_save(path, payload)
@@ -295,6 +299,21 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
                 runner.current_learning_iteration*agent_cfg.num_steps_per_env) if isinstance(saved_info,dict) else 0
             with torch.inference_mode():
                 env.reset()
+
+        if args_cli.bc_checkpoint:
+            if agent_cfg.resume:raise ValueError('Choose actor-only demonstration warm start or PPO resume, not both')
+            payload=torch.load(args_cli.bc_checkpoint,map_location=agent_cfg.device,weights_only=False)
+            validate_policy_contract(env_cfg,payload['infos'])
+            if payload['infos'].get('training_method')!='behavior_cloning_from_privileged_sim_teacher':
+                raise ValueError('Expected a labelled behavior-cloning checkpoint')
+            runner.alg.actor.load_state_dict(payload['actor_state_dict'])
+            original_optimizer_step=runner.alg.optimizer.step
+            def bounded_student_step(*args,**kwargs):
+                result=original_optimizer_step(*args,**kwargs)
+                with torch.no_grad():runner.alg.actor.distribution.std_param.clamp_(.02,.20)
+                return result
+            runner.alg.optimizer.step=bounded_student_step
+            print('OARBOT_DEMONSTRATION_WARM_START: actor only; optimizer/critic fresh',flush=True)
 
         # dump the configuration into log-directory
         dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)

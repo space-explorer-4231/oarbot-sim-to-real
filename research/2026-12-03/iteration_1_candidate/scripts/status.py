@@ -6,8 +6,12 @@ from processes import ROOT, active_tasks
 print('Active tasks:', active_tasks() or 'none')
 sessions=ROOT/'verification/research_sessions'
 records=sorted(sessions.glob('*/status.json'),key=lambda p:p.stat().st_mtime) if sessions.exists() else []
-if records:
-    record=records[-1]
+live_records=[]
+for record in records:
+    try:
+        if json.loads(record.read_text()).get('running'):live_records.append(record)
+    except (OSError,ValueError):pass
+for record in live_records or records[-1:]:
     try:
         status=json.loads(record.read_text())
         print('Research session:',record.parent.name)
