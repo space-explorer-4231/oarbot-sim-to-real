@@ -31,6 +31,7 @@ def _record_episodes(env, env_ids):
         env._score_values['bad'][active], env._episode_steps[active],
         env.episode_length_buf[active], env._collision_frames[active], env._min_distance[active],
         env._episode_start_stage[active],
+        env._score_values.get('reach_subtask',torch.zeros_like(env._score_values['success']))[active],
     ), -1).detach().cpu().tolist()
     folder = Path(env.cfg.log_dir) if env.cfg.log_dir else PROJECT/'logs/diagnostics'
     folder.mkdir(parents=True, exist_ok=True)
@@ -41,15 +42,15 @@ def _record_episodes(env, env_ids):
         if header:
             writer.writerow(['control_step','mode','outcome','steps_recorded','counter_steps',
                              'seconds_recorded','collision_frames','min_tool_error_m','warm_start','curriculum_stage'])
-        for mode, success, bad, steps, counter, contacts, minimum, start_stage in data:
+        for mode, success, bad, steps, counter, contacts, minimum, start_stage, reached in data:
             outcome = 'success' if success else ('failure' if bad else (
-                'timeout' if counter >= env.max_episode_length-1 else 'manual_reset'))
+                'reach_subtask_success' if reached else ('timeout' if counter >= env.max_episode_length-1 else 'manual_reset')))
             writer.writerow([int(env.common_step_counter), 'push' if mode else 'lift', outcome,
                 int(steps), int(counter), steps*env.step_dt, int(contacts), minimum,
                 int(abs(counter-steps)>1), int(start_stage)])
             if getattr(env.cfg, 'success_gated_curriculum', False) and not env.cfg.eval_mode \
                     and env.cfg.curriculum_stage_override < 0:
-                env._success_curriculum.observe(int(mode), bool(success), int(start_stage),
+                env._success_curriculum.observe(int(mode), bool(success or reached), int(start_stage),
                     warm_start=abs(counter-steps)>1, outcome=outcome)
 
 def reset_task(env, env_ids):
@@ -63,15 +64,18 @@ def reset_task(env, env_ids):
     def rand(lo, hi, shape):
         return torch.empty(shape, device=env.device).uniform_(lo, hi)
     stage = stage_number(env)
+    initial_stage=getattr(env.cfg,'initial_state_stage_override',-1)
+    if initial_stage<0:
+        initial_stage=(0 if stage<2 else 2) if getattr(env.cfg,'skill_curriculum',False) else stage
     if not hasattr(env, '_episode_start_stage'):
         env._episode_start_stage = torch.zeros(env.num_envs, device=env.device)
     env._episode_start_stage[env_ids] = stage
     robot = env.scene['robot']
     pose = tensor(robot.data.default_root_pose)[env_ids].clone()
-    pose[:, 0] = rand(0.60, 0.82, (count,)) if stage == 0 else rand(-0.15, 0.65, (count,))
-    pose[:, 1] = rand(-0.15, 0.15, (count,)) if stage == 0 else rand(-0.75, 0.75, (count,))
+    pose[:, 0] = rand(0.60, 0.82, (count,)) if initial_stage == 0 else rand(-0.15, 0.65, (count,))
+    pose[:, 1] = rand(-0.15, 0.15, (count,)) if initial_stage == 0 else rand(-0.75, 0.75, (count,))
     pose[:, :3] += env.scene.env_origins[env_ids]
-    yaw = rand(-0.15 if stage == 0 else -0.5, 0.15 if stage == 0 else 0.5, (count,))
+    yaw = rand(-0.15 if initial_stage == 0 else -0.5, 0.15 if initial_stage == 0 else 0.5, (count,))
     pose[:, 3:] = quat_from_euler_xyz(torch.zeros_like(yaw), torch.zeros_like(yaw), yaw)
     robot.write_root_pose_to_sim_index(root_pose=pose, env_ids=env_ids)
     robot.write_root_velocity_to_sim_index(root_velocity=torch.zeros((count, 6), device=env.device), env_ids=env_ids)
@@ -89,18 +93,18 @@ def reset_task(env, env_ids):
     obstacle = env.scene['obstacle']
     op = tensor(obstacle.data.default_root_pose)[env_ids].clone()
     op[:, 0] = rand(0.45, 0.95, (count,))
-    op[:, 1] = rand(0.95 if stage < 2 else 0.35, 1.3, (count,))
+    op[:, 1] = rand(0.95 if initial_stage < 2 else 0.35, 1.3, (count,))
     for _ in range(8):
         close = (op[:, :2]+env.scene.env_origins[env_ids, :2]-pose[:, :2]).norm(dim=-1) < 0.75
         op[:, 0] = torch.where(close, rand(0.45, 0.95, (count,)), op[:, 0])
-        op[:, 1] = torch.where(close, rand(0.95 if stage < 2 else 0.35, 1.3, (count,)), op[:, 1])
+        op[:, 1] = torch.where(close, rand(0.95 if initial_stage < 2 else 0.35, 1.3, (count,)), op[:, 1])
     close = (op[:, :2]+env.scene.env_origins[env_ids, :2]-pose[:, :2]).norm(dim=-1) < 0.75
     op[:, 1] = torch.where(close, torch.full_like(op[:, 1], 1.6), op[:, 1])
     op[:, :3] += env.scene.env_origins[env_ids]
     obstacle.write_root_pose_to_sim_index(root_pose=op, env_ids=env_ids)
     if not hasattr(env, '_push_goal'):
         env._push_goal = torch.zeros((env.num_envs, 3), device=env.device)
-        for name in ('_lift_hold','_push_hold','_episode_steps','_collision_frames'):
+        for name in ('_lift_hold','_push_hold','_reach_hold','_episode_steps','_collision_frames'):
             setattr(env, name, torch.zeros(env.num_envs, device=env.device))
         env._min_distance = torch.full((env.num_envs,), float('inf'), device=env.device)
     env._push_goal[env_ids] = cp[:, :3]
@@ -121,7 +125,7 @@ def reset_task(env, env_ids):
         env._last_push_distance = torch.zeros(env.num_envs, device=env.device)
         env._push_progress_initialized = torch.zeros(env.num_envs, device=env.device, dtype=torch.bool)
     env._push_progress_initialized[env_ids] = False
-    for name in ('_lift_hold','_push_hold','_episode_steps','_collision_frames'):
+    for name in ('_lift_hold','_push_hold','_reach_hold','_episode_steps','_collision_frames'):
         getattr(env, name)[env_ids] = 0
     env._min_distance[env_ids] = float('inf')
     env._score_tick = -1
@@ -166,6 +170,10 @@ def scores(env):
     bad = (local[:, 0] < -1.1) | (local[:, 0] > 3.1) | (local[:, 1].abs() > 2.1) | \
           (local[:, 2] < -0.1) | (local[:, 2] > 0.35) | \
           (cube[:, 2]-env.scene.env_origins[:, 2] < 0.4) | (contact_force > 250) | ~finite
+    reaching_lesson=getattr(env.cfg,'skill_curriculum',False) & (env._episode_start_stage==0) & (~push)
+    reached=reaching_lesson & (distance<.03) & (angle<.25) & ~bad
+    env._reach_hold.copy_(torch.where(reached,env._reach_hold+env.step_dt,torch.zeros_like(env._reach_hold)))
+    reach_subtask=(env._reach_hold>=.3)&reaching_lesson&~bad
     lifted = (env._lift_hold >= env.cfg.success_hold_seconds) & ~bad
     pushed = (env._push_hold >= env.cfg.success_hold_seconds) & ~bad
     env._episode_steps.add_(1)
@@ -178,7 +186,7 @@ def scores(env):
         lift=lift/0.15*near*grasped*(~push),
         push=(1-torch.tanh(delta/0.08))*push*on_table,
         push_progress=push_progress*push*on_table,
-        lifted=lifted, pushed=pushed, success=lifted|pushed,
+        lifted=lifted, pushed=pushed, success=lifted|pushed,reach_subtask=reach_subtask,
         collision=(contact_force-15).clamp_min(0)/50, bad=bad)
     env._score_tick = tick
     return env._score_values
@@ -186,7 +194,7 @@ def scores(env):
 def reward(env, key):
     value = scores(env)[key].float()
     # Terminal bonuses/penalties are events, not reward rates multiplied away by dt.
-    return value/env.step_dt if key in ('success','bad','push_progress') else value
+    return value/env.step_dt if key in ('success','bad','push_progress','reach_subtask') else value
 
 def motion_penalty(env, component):
     ramp = min(1., int(env.common_step_counter)/4500.)
@@ -201,3 +209,5 @@ def motion_penalty(env, component):
 def lifted(env): return scores(env)['lifted']
 def pushed(env): return scores(env)['pushed']
 def failed(env): return scores(env)['bad']
+
+def reach_subtask(env):return scores(env)['reach_subtask']

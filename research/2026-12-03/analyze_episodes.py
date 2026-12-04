@@ -22,6 +22,7 @@ def summarize(rows):
     finite_errors=[float(r['min_tool_error_m']) for r in rows if math.isfinite(float(r['min_tool_error_m']))]
     n=len(rows);k=outcomes['success']
     return {'episodes':n,'outcomes':dict(outcomes),'successes':k,
+        'reach_subtask_successes':outcomes['reach_subtask_success'],
         'success_rate':k/n if n else None,'wilson_95_descriptive':wilson(k,n),
         'median_min_tool_error_m':statistics.median(finite_errors) if finite_errors else None,
         'median_episode_seconds':statistics.median(float(r['seconds_recorded']) for r in rows) if n else None,

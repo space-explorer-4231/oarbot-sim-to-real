@@ -42,6 +42,10 @@ def render(folder):
         '',f"Each full update collects `{config['num_envs']} × 64 = {config['num_envs']*64:,}` transitions.",
         'The [research note](../../research_findings.pdf) and [LaTeX source](../../research_findings.tex) contain the objectives, controller equations and attribution.',
         '', '## World-model prediction',''])
+    if evaluation.get('reach_skill'):
+        reach=evaluation['reach_skill']
+        lines.extend([f"Separate reaching-lesson completions: **{reach.get('reach_subtask_successes',0)}/{reach['episodes']}**.",
+            'These reach the pre-grasp pose only and are not counted as successful grasps or lifts.',''])
     prediction_file=folder/'prediction_report.json'
     if prediction_file.exists():
         prediction=json.loads(prediction_file.read_text())

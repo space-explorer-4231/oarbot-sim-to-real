@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--eval-envs',type=int,default=64)
     parser.add_argument('--eval-steps',type=int,default=2400)
     parser.add_argument('--model-steps',type=int,default=1000)
+    parser.add_argument('--task',default='Oarbot-Iteration1-WholeBody-Curriculum-v0')
+    parser.add_argument('--eval-task',default='Oarbot-Iteration1-WholeBody-Curriculum-Eval-v0')
     parser.add_argument('--memory-reserve-gib',type=float,default=20.)
     args=parser.parse_args()
     if active_tasks():raise SystemExit('This project already has an active native task')
@@ -34,7 +36,7 @@ def main():
     out=ROOT/'verification/research_sessions'/stamp;out.mkdir(parents=True,exist_ok=True)
     research=ROOT.parent
     status={'started_utc':datetime.now(timezone.utc).isoformat(),'configuration':vars(args),
-            'scope':'single-seed camera-based whole-body LIFT pilot; push learning and actor BPTT are not run',
+            'scope':'single-seed whole-body lifting with a separately logged reaching lesson; pushing and actor BPTT are not run',
             'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
             'stages':[],'completed':False}
     def save():
@@ -72,7 +74,7 @@ def main():
         if child.returncode or reason:raise RuntimeError(name+' failed or stopped: '+str(row))
     try:
         run_name=f'lift_pilot_hires{args.num_envs}_s{args.seed}_{stamp}'
-        phase('ppo',['bash','scripts/research_train.sh','--task','Oarbot-Iteration1-Research-HiRes-v0',
+        phase('ppo',['bash','scripts/research_train.sh','--task',args.task,
             '--num_envs',str(args.num_envs),'--max_iterations',str(args.iterations),'--hours',str(args.hours),
             '--seed',str(args.seed),'--run_name',run_name,'env.task_mode_override=0'],
             args.hours*3600+1200,{'OARBOT_MODEL_DATA_ENVS':'16'})
@@ -89,8 +91,9 @@ def main():
             (out/'training_episodes.json').write_text(json.dumps(result,indent=2)+'\n')
         status['evaluation']={}
         for label,task,overrides in (
-            ('in_distribution','Oarbot-Iteration1-Research-HiRes-v0',['env.curriculum_stage_override=0']),
-            ('held_out','Oarbot-Iteration1-Research-HiRes-Eval-v0',[])):
+            ('in_distribution',args.task,['env.curriculum_stage_override=1','env.initial_state_stage_override=0']),
+            ('held_out',args.eval_task,[]),
+            ('reach_skill',args.task,['env.curriculum_stage_override=0','env.initial_state_stage_override=0'])):
             before=set((run/'evaluation').glob('*')) if (run/'evaluation').exists() else set()
             phase('eval_'+label,['bash','scripts/run.sh','play','--task',task,'--num_envs',str(args.eval_envs),
                 '--checkpoint',str(checkpoint),'--steps',str(args.eval_steps),'--seed','1042','--no-watch',

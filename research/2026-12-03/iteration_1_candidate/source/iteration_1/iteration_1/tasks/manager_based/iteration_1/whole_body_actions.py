@@ -28,6 +28,7 @@ class WholeBodyAction(ActionTerm):
         self.hi = -self.lo
         env._joint_bias = torch.zeros((env.num_envs, 6), device=env.device)
         env._task_mode = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
+        env._episode_start_stage=torch.zeros(env.num_envs,device=env.device)
         self.research = getattr(env.cfg, 'research_controls', False)
         if self.research:
             self._nominal=tensor(self._asset.data.default_joint_pos)[:,self.arm_ids].clone()

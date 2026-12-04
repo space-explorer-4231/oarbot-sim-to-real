@@ -3,7 +3,8 @@
 Changes are hypotheses to measure separately. This is not a successful policy.
 """
 from isaaclab.utils.configclass import configclass
-from .iteration_1_env_cfg import Iteration1EnvCfg, RewardsCfg, score
+from .iteration_1_env_cfg import Iteration1EnvCfg, RewardsCfg, TerminationsCfg, LOGIC, score
+from isaaclab.managers import TerminationTermCfg
 
 
 @configclass
@@ -58,6 +59,34 @@ class HighResResearchEnvCfg(ResearchEnvCfg):
 
 @configclass
 class HighResResearchEvalEnvCfg(HighResResearchEnvCfg):
+    def __post_init__(self):
+        super().__post_init__()
+        self.eval_mode=True;self.seed=1042;self.scene.num_envs=8
+
+
+@configclass
+class SkillRewardsCfg(ResearchRewardsCfg):
+    reach_subtask=score('reach_subtask',10.)
+
+
+@configclass
+class SkillTerminationsCfg(TerminationsCfg):
+    reach_subtask=TerminationTermCfg(func=LOGIC+'reach_subtask')
+
+
+@configclass
+class SkillCurriculumEnvCfg(HighResResearchEnvCfg):
+    policy_contract_version: int = 5
+    skill_curriculum: bool = True
+    internal_feature_dim: int = 76
+    initial_state_stage_override: int = -1
+    task_mode_override: int = 0
+    rewards: SkillRewardsCfg = SkillRewardsCfg()
+    terminations: SkillTerminationsCfg = SkillTerminationsCfg()
+
+
+@configclass
+class SkillCurriculumEvalEnvCfg(SkillCurriculumEnvCfg):
     def __post_init__(self):
         super().__post_init__()
         self.eval_mode=True;self.seed=1042;self.scene.num_envs=8

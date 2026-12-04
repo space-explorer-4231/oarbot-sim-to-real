@@ -32,6 +32,10 @@ def internal_sensors(env):
         # Commands and reference velocity are controller memory available on a
         # real robot too. They reveal no scene poses or true calibration offsets.
         fields += [action._arm/(2*torch.pi), action._arm_reference.v/action.arm_speed]
+    if getattr(env.cfg,'skill_curriculum',False):
+        # Explicit lesson instruction supplied by the trainer, not a geometric
+        # state or a grasp/contact flag. Deployment requests the full-lift lesson.
+        fields += [F.one_hot((env._episode_start_stage>0).long(),num_classes=2).float()]
     return torch.cat(fields, -1)
 
 def _rotation(q, device):

@@ -141,5 +141,25 @@ class AdapterTests(unittest.TestCase):
         self.assertTrue(bool((raw[:,13:16]>.6).all()))
         self.assertTrue(bool((raw[:,42:48]==.5).all()))
 
+    def test_curriculum_instruction_is_explicit_and_not_a_contact_sensor(self):
+        env,asset,term=make();env.cfg.skill_curriculum=True
+        env._episode_start_stage=torch.tensor([0.,1.,2.,0.])
+        result=sensors.internal_sensors(env)
+        self.assertEqual(tuple(result.shape),(4,76))
+        torch.testing.assert_close(result[:,-2:],torch.tensor([[1.,0.],[0.,1.],[0.,1.],[1.,0.]]))
+
+    def test_reaching_lesson_is_not_logged_as_a_successful_lift(self):
+        env,asset,term=make()
+        with tempfile.TemporaryDirectory() as directory:
+            env.cfg.log_dir=directory;env.cfg.eval_mode=False;env.cfg.curriculum_stage_override=-1
+            env.common_step_counter=100;env._episode_start_stage=torch.zeros(4)
+            env._episode_steps=torch.full((4,),100.);env.episode_length_buf=torch.full((4,),100.)
+            env.max_episode_length=1200;env._collision_frames=torch.zeros(4);env._min_distance=torch.zeros(4)
+            env._score_values={'success':torch.zeros(4,dtype=torch.bool),'bad':torch.zeros(4,dtype=torch.bool),
+                               'reach_subtask':torch.ones(4,dtype=torch.bool)}
+            logic._record_episodes(env,torch.arange(4))
+            with (Path(directory)/'episodes.csv').open() as f:rows=list(csv.DictReader(f))
+            self.assertTrue(all(x['outcome']=='reach_subtask_success' for x in rows))
+
 
 if __name__=='__main__':unittest.main(verbosity=2)

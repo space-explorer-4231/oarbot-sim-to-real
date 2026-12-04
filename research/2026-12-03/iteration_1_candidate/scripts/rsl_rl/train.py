@@ -235,7 +235,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             from iteration_1.tasks.manager_based.iteration_1.policy_contract import policy_contract
             from iteration_1.tasks.manager_based.iteration_1.whole_body_actions import tensor
             recorder=TransitionRecorder(os.path.join(log_dir,'world_model_data'),selected,
-                74 if getattr(env_cfg,'research_controls',False) else 62,contract=policy_contract(env_cfg))
+                getattr(env_cfg,'internal_feature_dim',74 if getattr(env_cfg,'research_controls',False) else 62),
+                contract=policy_contract(env_cfg))
             original_step=env.step
             previous_observation=[env.get_observations()['policy'].clone()]
             def record_step(actions):
