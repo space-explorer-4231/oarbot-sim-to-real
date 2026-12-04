@@ -49,6 +49,11 @@ def render(folder):
         snapshot=json.loads(progress.read_text());counts=snapshot['all_complete']
         lines.extend(['',f"Live snapshot at `{snapshot['snapshot_utc']}`: {counts['episodes']} eligible completed episodes, {counts['successes']} lifts and {counts.get('reach_subtask_successes',0)} reaching-lesson completions.",
             'This is an incomplete progress sample, not the final training or evaluation result.'])
+    checkpoint_file=folder/'checkpoint_check.json'
+    if checkpoint_file.exists():
+        checked=json.loads(checkpoint_file.read_text())
+        lines.extend(['',f"Checkpoint inspection compared `{checked['first_checkpoint']}` with `{checked['last_checkpoint']}`: actor and critic weights are finite and changed.",
+            'This confirms optimizer execution; it does not demonstrate a learned skill.'])
     lines.extend(['','## PPO settings and math','',
         'The starting settings follow Kim et al. Table 3: gamma 0.99, GAE lambda 0.95, learning rate 0.001, clipping 0.2, entropy 0.01, eight epochs, four minibatches, gradient norm 1 and 64 steps per environment.',
         'The adaptive KL schedule, 256/128/64 MLP, whole-body actions, vision features, curriculum and rewards are project adaptations.',

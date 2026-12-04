@@ -1,0 +1,12 @@
+{
+  "captured_utc": "2026-12-04T00:34:30.550565+00:00",
+  "command": "python -m unittest discover -s . -p test_*.py -v",
+  "exit_code": 0,
+  "duration_seconds": 2.1875046570785344,
+  "python": "3.12.13",
+  "torch": "2.10.0+cu130",
+  "platform": "aarch64",
+  "classification": "CPU regression checks in separate process; no native Kit instance or physical hardware launched",
+  "checks": 33,
+  "test_seconds": 0.26
+}

@@ -1,0 +1,16 @@
+{
+  "run": "logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526",
+  "first_checkpoint": "model_0.pt",
+  "last_checkpoint": "model_10.pt",
+  "initial_saved_iteration": 0,
+  "final_saved_iteration": 10,
+  "conclusion": "Finite changed weights demonstrate training execution, not learned task success",
+  "actor": {
+    "finite": true,
+    "changed_layer_weight_values": 2484991
+  },
+  "critic": {
+    "finite": true,
+    "changed_layer_weight_values": 2484288
+  }
+}

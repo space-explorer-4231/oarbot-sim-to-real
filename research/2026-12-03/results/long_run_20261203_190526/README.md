@@ -28,6 +28,9 @@ One training seed and correlated parallel episodes do not establish general reli
 Live snapshot at `2026-12-04T00:29:48.233211+00:00`: 12 eligible completed episodes, 0 lifts and 0 reaching-lesson completions.
 This is an incomplete progress sample, not the final training or evaluation result.
 
+Checkpoint inspection compared `model_0.pt` with `model_10.pt`: actor and critic weights are finite and changed.
+This confirms optimizer execution; it does not demonstrate a learned skill.
+
 ## PPO settings and math
 
 The starting settings follow Kim et al. Table 3: gamma 0.99, GAE lambda 0.95, learning rate 0.001, clipping 0.2, entropy 0.01, eight epochs, four minibatches, gradient norm 1 and 64 steps per environment.
