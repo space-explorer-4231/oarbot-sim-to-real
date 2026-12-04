@@ -1,0 +1,382 @@
+{
+  "classification": "Observed compute monitoring segment; startup and earlier training were not sampled",
+  "memory_semantics": "GB10 unified memory; per-process NVIDIA allocation, RSS and system pressure overlap; device total/used may be unavailable. Do not sum these or call them dedicated VRAM.",
+  "sampling_started_utc": "2026-12-04T04:32:07.220348+00:00",
+  "sampling_ended_utc": "2026-12-04T04:46:32.247100+00:00",
+  "observed_seconds": 865.0267145847902,
+  "samples": 174,
+  "overall": {
+    "gpu_clocks_sm": {
+      "time_weighted_average": 2522.9640652499434,
+      "minimum": 208.0,
+      "maximum": 2567.0,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "gpu_power_draw": {
+      "time_weighted_average": 20.398221037289378,
+      "minimum": 5.53,
+      "maximum": 37.92,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "gpu_temperature_gpu": {
+      "time_weighted_average": 47.511557276977896,
+      "minimum": 44.0,
+      "maximum": 52.0,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "gpu_utilization_gpu": {
+      "time_weighted_average": 64.52013028236435,
+      "minimum": 0.0,
+      "maximum": 81.0,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "gpu_utilization_memory": {
+      "time_weighted_average": 0.0,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "project_cpu_percent_one_core": {
+      "time_weighted_average": 207.69159647877055,
+      "minimum": 0.0,
+      "maximum": 704.9740902075819,
+      "samples": 169,
+      "covered_seconds": 825.0235704407096
+    },
+    "project_gpu_processes_reported": {
+      "time_weighted_average": 0.976877315571506,
+      "minimum": 0,
+      "maximum": 1,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "project_nvidia_reported_memory_gib": {
+      "time_weighted_average": 7.253767593227906,
+      "minimum": 0.18359375,
+      "maximum": 7.41796875,
+      "samples": 169,
+      "covered_seconds": 830.0237260295544
+    },
+    "project_process_rss_gib": {
+      "time_weighted_average": 7.922620238336485,
+      "minimum": 0.0,
+      "maximum": 8.215934753417969,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "system_available_gib": {
+      "time_weighted_average": 105.29922814908323,
+      "minimum": 104.44301986694336,
+      "maximum": 118.42962646484375,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "system_cpu_busy_percent": {
+      "time_weighted_average": 10.1459339312831,
+      "minimum": 0.07003501750875163,
+      "maximum": 35.758731433159376,
+      "samples": 173,
+      "covered_seconds": 860.0263674678281
+    },
+    "system_total_minus_available_gib": {
+      "time_weighted_average": 16.388313812586677,
+      "minimum": 3.257915496826172,
+      "maximum": 17.244522094726562,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    },
+    "system_total_minus_free_gib": {
+      "time_weighted_average": 38.8194424001114,
+      "minimum": 25.620819091796875,
+      "maximum": 39.678043365478516,
+      "samples": 174,
+      "covered_seconds": 865.0266769838054
+    }
+  },
+  "by_phase": {
+    "bc_held_out": {
+      "gpu_clocks_sm": {
+        "time_weighted_average": 2553.2469383941398,
+        "minimum": 2411.0,
+        "maximum": 2567.0,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "gpu_power_draw": {
+        "time_weighted_average": 20.542647763630907,
+        "minimum": 11.94,
+        "maximum": 22.33,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "gpu_temperature_gpu": {
+        "time_weighted_average": 47.19276970362335,
+        "minimum": 45.0,
+        "maximum": 52.0,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "gpu_utilization_gpu": {
+        "time_weighted_average": 68.36142904189755,
+        "minimum": 0.0,
+        "maximum": 81.0,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "gpu_utilization_memory": {
+        "time_weighted_average": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "project_cpu_percent_one_core": {
+        "time_weighted_average": 209.4201201241081,
+        "minimum": 192.19728094489656,
+        "maximum": 523.7927548971066,
+        "samples": 82,
+        "covered_seconds": 405.0112787929829
+      },
+      "project_gpu_processes_reported": {
+        "time_weighted_average": 0.9939754205588857,
+        "minimum": 0,
+        "maximum": 1,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "project_nvidia_reported_memory_gib": {
+        "time_weighted_average": 7.292004731525251,
+        "minimum": 0.970703125,
+        "maximum": 7.41796875,
+        "samples": 83,
+        "covered_seconds": 410.0114343818277
+      },
+      "project_process_rss_gib": {
+        "time_weighted_average": 8.092025687946336,
+        "minimum": 0.0,
+        "maximum": 8.211502075195312,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "system_available_gib": {
+        "time_weighted_average": 104.97390509347112,
+        "minimum": 104.44301986694336,
+        "maximum": 118.41598892211914,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "system_cpu_busy_percent": {
+        "time_weighted_average": 10.330624772265065,
+        "minimum": 6.229041764048371,
+        "maximum": 26.444868831038292,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "system_total_minus_available_gib": {
+        "time_weighted_average": 16.71363686819886,
+        "minimum": 3.2715530395507812,
+        "maximum": 17.244522094726562,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      },
+      "system_total_minus_free_gib": {
+        "time_weighted_average": 39.147249324599635,
+        "minimum": 25.705883026123047,
+        "maximum": 39.678043365478516,
+        "samples": 84,
+        "covered_seconds": 415.01197966281325
+      }
+    },
+    "bc_in_distribution": {
+      "gpu_clocks_sm": {
+        "time_weighted_average": 2536.0407490078874,
+        "minimum": 208.0,
+        "maximum": 2567.0,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "gpu_power_draw": {
+        "time_weighted_average": 20.444987096875632,
+        "minimum": 6.12,
+        "maximum": 22.46,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "gpu_temperature_gpu": {
+        "time_weighted_average": 47.797615082414765,
+        "minimum": 45.0,
+        "maximum": 52.0,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "gpu_utilization_gpu": {
+        "time_weighted_average": 63.976106865329854,
+        "minimum": 0.0,
+        "maximum": 81.0,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "gpu_utilization_memory": {
+        "time_weighted_average": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "project_cpu_percent_one_core": {
+        "time_weighted_average": 208.70971559444556,
+        "minimum": 189.59338042583585,
+        "maximum": 704.9740902075819,
+        "samples": 83,
+        "covered_seconds": 410.0118678328581
+      },
+      "project_gpu_processes_reported": {
+        "time_weighted_average": 0.9880941607890672,
+        "minimum": 0,
+        "maximum": 1,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "project_nvidia_reported_memory_gib": {
+        "time_weighted_average": 7.320985805778875,
+        "minimum": 2.0712890625,
+        "maximum": 7.41796875,
+        "samples": 83,
+        "covered_seconds": 410.0118678328581
+      },
+      "project_process_rss_gib": {
+        "time_weighted_average": 8.057388929637227,
+        "minimum": 0.0,
+        "maximum": 8.215934753417969,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "system_available_gib": {
+        "time_weighted_average": 105.04750628600037,
+        "minimum": 104.46927642822266,
+        "maximum": 118.41296768188477,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "system_cpu_busy_percent": {
+        "time_weighted_average": 10.269031115332613,
+        "minimum": 4.854073773814349,
+        "maximum": 35.758731433159376,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "system_total_minus_available_gib": {
+        "time_weighted_average": 16.64003567566954,
+        "minimum": 3.2745742797851562,
+        "maximum": 17.218265533447266,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      },
+      "system_total_minus_free_gib": {
+        "time_weighted_average": 39.07258946668182,
+        "minimum": 25.70781707763672,
+        "maximum": 39.650718688964844,
+        "samples": 85,
+        "covered_seconds": 420.01308432989754
+      }
+    },
+    "behavior_cloning": {
+      "gpu_clocks_sm": {
+        "time_weighted_average": 2116.4942621228784,
+        "minimum": 208.0,
+        "maximum": 2561.0,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "gpu_power_draw": {
+        "time_weighted_average": 21.11648693886531,
+        "minimum": 5.8,
+        "maximum": 37.92,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "gpu_temperature_gpu": {
+        "time_weighted_average": 49.16663634186991,
+        "minimum": 47.0,
+        "maximum": 52.0,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "gpu_utilization_gpu": {
+        "time_weighted_average": 28.666298398503454,
+        "minimum": 0.0,
+        "maximum": 58.0,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "gpu_utilization_memory": {
+        "time_weighted_average": 0.0,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "project_cpu_percent_one_core": {
+        "time_weighted_average": 95.94508323051947,
+        "minimum": 85.59803905456842,
+        "maximum": 123.79233685877551,
+        "samples": 3,
+        "covered_seconds": 10.000423814868554
+      },
+      "project_gpu_processes_reported": {
+        "time_weighted_average": 0.8333311643606383,
+        "minimum": 0,
+        "maximum": 1,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "project_nvidia_reported_memory_gib": {
+        "time_weighted_average": 2.9301579541969742,
+        "minimum": 0.18359375,
+        "maximum": 3.845703125,
+        "samples": 3,
+        "covered_seconds": 10.000423814868554
+      },
+      "project_process_rss_gib": {
+        "time_weighted_average": 5.56813438691717,
+        "minimum": 0.016742706298828125,
+        "maximum": 6.783599853515625,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "system_available_gib": {
+        "time_weighted_average": 110.65094873967979,
+        "minimum": 107.4163818359375,
+        "maximum": 118.40324783325195,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "system_cpu_busy_percent": {
+        "time_weighted_average": 4.961819712358361,
+        "minimum": 4.480896179235849,
+        "maximum": 6.346346346346343,
+        "samples": 3,
+        "covered_seconds": 10.000423814868554
+      },
+      "system_total_minus_available_gib": {
+        "time_weighted_average": 11.036593221990149,
+        "minimum": 3.2842941284179688,
+        "maximum": 14.271160125732422,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      },
+      "system_total_minus_free_gib": {
+        "time_weighted_average": 33.373140437711854,
+        "minimum": 25.620819091796875,
+        "maximum": 36.60771179199219,
+        "samples": 4,
+        "covered_seconds": 15.000733330845833
+      }
+    }
+  }
+}

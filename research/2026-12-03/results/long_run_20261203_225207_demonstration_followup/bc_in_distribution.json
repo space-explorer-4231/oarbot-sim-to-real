@@ -1,0 +1,94 @@
+{
+  "sha256": "8a49e2de782c7b1fe752742bef7329dc690c34a002bade8ede9568c337948f67",
+  "num_envs": 16,
+  "rows": 32,
+  "excluded": {},
+  "all_complete": {
+    "episodes": 32,
+    "outcomes": {
+      "timeout": 32
+    },
+    "successes": 0,
+    "reach_subtask_successes": 0,
+    "success_rate": 0.0,
+    "wilson_95_descriptive": [
+      0,
+      0.1071791982550706
+    ],
+    "median_min_tool_error_m": 0.10824719443917274,
+    "median_episode_seconds": 20.0,
+    "collision_frame_fraction": 0.00028645833333333333,
+    "median_down_axis_angle_at_closest_rad": 0.07761777937412262,
+    "median_peak_cube_rise_m": 0.0,
+    "median_peak_contact_fingers": 0.0,
+    "median_max_reach_hold_seconds": 0.0,
+    "median_max_lift_hold_seconds": 0.0
+  },
+  "by_mode": {
+    "lift": {
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.1071791982550706
+      ],
+      "median_min_tool_error_m": 0.10824719443917274,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.00028645833333333333,
+      "median_down_axis_angle_at_closest_rad": 0.07761777937412262,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.0,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    },
+    "push": {
+      "episodes": 0,
+      "outcomes": {},
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": null,
+      "wilson_95_descriptive": null,
+      "median_min_tool_error_m": null,
+      "median_episode_seconds": null,
+      "collision_frame_fraction": 0.0
+    }
+  },
+  "by_mode_and_start_stage": {
+    "lift/stage1": {
+      "episodes": 32,
+      "outcomes": {
+        "timeout": 32
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        0,
+        0.1071791982550706
+      ],
+      "median_min_tool_error_m": 0.10824719443917274,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.00028645833333333333,
+      "median_down_axis_angle_at_closest_rad": 0.07761777937412262,
+      "median_peak_cube_rise_m": 0.0,
+      "median_peak_contact_fingers": 0.0,
+      "median_max_reach_hold_seconds": 0.0,
+      "median_max_lift_hold_seconds": 0.0
+    }
+  },
+  "max_recorded_control_step": 2400,
+  "stage_labels_inferred_from_legacy_clock": false,
+  "cautions": [
+    "Wilson intervals describe episode counts under an independence assumption; they do not replace multiple training seeds.",
+    "A low reaching error is not a completed grasp, lift or push.",
+    "Absent episode data cannot establish a success rate."
+  ],
+  "classification": "frozen camera/internal student evaluation; no teacher at inference",
+  "held_out_cube_positions": false,
+  "initial_base_distribution": "near-start training range"
+}
