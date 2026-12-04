@@ -9,15 +9,11 @@ Observed duration: **140.8 minutes**; **1690 samples**.
 
 | Measurement | Time-weighted average | Maximum |
 | --- | ---: | ---: |
-| NVIDIA-reported project GPU allocation | 34.22 GiB | 34.28 GiB |
-| Project process RSS | 18.62 GiB | 19.05 GiB |
-| System total minus available memory | 54.68 GiB | 55.33 GiB |
-| NVIDIA GPU utilization | 75.40 % | 96.00 % |
+| GPU utilization | 75.40 % | 96.00 % |
+| NVIDIA-reported GPU allocation | 34.22 GiB | 34.28 GiB |
 | Project CPU use (100%=one core) | 348.20 % | 401.39 % |
-| NVIDIA power reading | 40.53 W | 46.45 W |
-| GPU temperature | 61.05 C | 72.00 C |
 
-Integrated NVIDIA power reading over covered samples: **95.08 Wh**. This excludes unsampled time and is not total computer wall energy.
+Average project CPU use equals **3.48 busy cores**, or **17.41%** of SVR2's verified 20-core capacity.
 
 ![Observed compute plots](compute_usage.png)
 

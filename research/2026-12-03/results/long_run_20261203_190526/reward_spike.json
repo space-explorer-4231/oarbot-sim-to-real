@@ -1,0 +1,830 @@
+{
+  "classification": "Logged penalty spike, not a new task-success result",
+  "rows": [
+    {
+      "iteration": 0,
+      "Mean reward": 0.3,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0
+    },
+    {
+      "iteration": 1,
+      "Mean reward": 0.67,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0
+    },
+    {
+      "iteration": 2,
+      "Mean reward": 0.82,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0
+    },
+    {
+      "iteration": 3,
+      "Mean reward": 0.51,
+      "Episode_Reward/collision": -0.0009,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 4,
+      "Mean reward": 0.04,
+      "Episode_Reward/collision": -0.0045,
+      "Episode_Reward/joint_velocity": -0.0
+    },
+    {
+      "iteration": 5,
+      "Mean reward": -0.36,
+      "Episode_Reward/collision": -0.0004,
+      "Episode_Reward/joint_velocity": -0.0
+    },
+    {
+      "iteration": 6,
+      "Mean reward": -0.39,
+      "Episode_Reward/collision": -0.0041,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 7,
+      "Mean reward": -0.58,
+      "Episode_Reward/collision": -0.0198,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 8,
+      "Mean reward": -1.09,
+      "Episode_Reward/collision": -0.0006,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 9,
+      "Mean reward": -1.71,
+      "Episode_Reward/collision": -0.0017,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 10,
+      "Mean reward": -1.57,
+      "Episode_Reward/collision": -0.045,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 11,
+      "Mean reward": -1.47,
+      "Episode_Reward/collision": -0.0134,
+      "Episode_Reward/joint_velocity": -0.0019
+    },
+    {
+      "iteration": 12,
+      "Mean reward": -1.49,
+      "Episode_Reward/collision": -0.0001,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 13,
+      "Mean reward": -1.76,
+      "Episode_Reward/collision": -0.0243,
+      "Episode_Reward/joint_velocity": -0.0001
+    },
+    {
+      "iteration": 14,
+      "Mean reward": -1.73,
+      "Episode_Reward/collision": -0.0677,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 15,
+      "Mean reward": -3.36,
+      "Episode_Reward/collision": -0.0147,
+      "Episode_Reward/joint_velocity": -0.0002
+    },
+    {
+      "iteration": 16,
+      "Mean reward": -3.73,
+      "Episode_Reward/collision": -0.006,
+      "Episode_Reward/joint_velocity": -0.0002
+    },
+    {
+      "iteration": 17,
+      "Mean reward": -4.48,
+      "Episode_Reward/collision": -0.0008,
+      "Episode_Reward/joint_velocity": -0.0002
+    },
+    {
+      "iteration": 18,
+      "Mean reward": -5.02,
+      "Episode_Reward/collision": -0.0062,
+      "Episode_Reward/joint_velocity": -0.0003
+    },
+    {
+      "iteration": 19,
+      "Mean reward": -5.88,
+      "Episode_Reward/collision": -0.0352,
+      "Episode_Reward/joint_velocity": -0.0003
+    },
+    {
+      "iteration": 20,
+      "Mean reward": -6.45,
+      "Episode_Reward/collision": -0.0178,
+      "Episode_Reward/joint_velocity": -0.0003
+    },
+    {
+      "iteration": 21,
+      "Mean reward": -6.62,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0005
+    },
+    {
+      "iteration": 22,
+      "Mean reward": -7.04,
+      "Episode_Reward/collision": -0.0046,
+      "Episode_Reward/joint_velocity": -0.0004
+    },
+    {
+      "iteration": 23,
+      "Mean reward": -6.74,
+      "Episode_Reward/collision": -0.0278,
+      "Episode_Reward/joint_velocity": -0.0036
+    },
+    {
+      "iteration": 24,
+      "Mean reward": -6.58,
+      "Episode_Reward/collision": -0.0004,
+      "Episode_Reward/joint_velocity": -0.0004
+    },
+    {
+      "iteration": 25,
+      "Mean reward": -7.12,
+      "Episode_Reward/collision": -0.0006,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 26,
+      "Mean reward": -7.04,
+      "Episode_Reward/collision": -0.0025,
+      "Episode_Reward/joint_velocity": -0.0003
+    },
+    {
+      "iteration": 27,
+      "Mean reward": -6.9,
+      "Episode_Reward/collision": -0.0033,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 28,
+      "Mean reward": -6.8,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0004
+    },
+    {
+      "iteration": 29,
+      "Mean reward": -7.33,
+      "Episode_Reward/collision": -0.0044,
+      "Episode_Reward/joint_velocity": -0.0019
+    },
+    {
+      "iteration": 30,
+      "Mean reward": -7.43,
+      "Episode_Reward/collision": -0.0041,
+      "Episode_Reward/joint_velocity": -0.0005
+    },
+    {
+      "iteration": 31,
+      "Mean reward": -7.29,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0004
+    },
+    {
+      "iteration": 32,
+      "Mean reward": -7.19,
+      "Episode_Reward/collision": -0.0003,
+      "Episode_Reward/joint_velocity": -0.0004
+    },
+    {
+      "iteration": 33,
+      "Mean reward": -7.29,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 34,
+      "Mean reward": -7.41,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0014
+    },
+    {
+      "iteration": 35,
+      "Mean reward": -7.73,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 36,
+      "Mean reward": -7.52,
+      "Episode_Reward/collision": -0.0033,
+      "Episode_Reward/joint_velocity": -0.0005
+    },
+    {
+      "iteration": 37,
+      "Mean reward": -7.05,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0005
+    },
+    {
+      "iteration": 38,
+      "Mean reward": -6.94,
+      "Episode_Reward/collision": -0.0165,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 39,
+      "Mean reward": -6.51,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 40,
+      "Mean reward": -7.17,
+      "Episode_Reward/collision": -0.0033,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 41,
+      "Mean reward": -6.78,
+      "Episode_Reward/collision": -0.0002,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 42,
+      "Mean reward": -6.52,
+      "Episode_Reward/collision": -0.0115,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 43,
+      "Mean reward": -5.99,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0005
+    },
+    {
+      "iteration": 44,
+      "Mean reward": -5.84,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0014
+    },
+    {
+      "iteration": 45,
+      "Mean reward": -5.86,
+      "Episode_Reward/collision": -0.0071,
+      "Episode_Reward/joint_velocity": -0.0105
+    },
+    {
+      "iteration": 46,
+      "Mean reward": -5.12,
+      "Episode_Reward/collision": -0.011,
+      "Episode_Reward/joint_velocity": -0.0024
+    },
+    {
+      "iteration": 47,
+      "Mean reward": -5.24,
+      "Episode_Reward/collision": -0.0005,
+      "Episode_Reward/joint_velocity": -0.0013
+    },
+    {
+      "iteration": 48,
+      "Mean reward": -5.54,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0031
+    },
+    {
+      "iteration": 49,
+      "Mean reward": -5.67,
+      "Episode_Reward/collision": -0.0015,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 50,
+      "Mean reward": -5.14,
+      "Episode_Reward/collision": -0.003,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 51,
+      "Mean reward": -5.23,
+      "Episode_Reward/collision": -0.0009,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 52,
+      "Mean reward": -4.54,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0006
+    },
+    {
+      "iteration": 53,
+      "Mean reward": -4.39,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 54,
+      "Mean reward": -3.92,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 55,
+      "Mean reward": -3.4,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0043
+    },
+    {
+      "iteration": 56,
+      "Mean reward": -2.85,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 57,
+      "Mean reward": -3.41,
+      "Episode_Reward/collision": -0.0006,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 58,
+      "Mean reward": -3.48,
+      "Episode_Reward/collision": -0.0066,
+      "Episode_Reward/joint_velocity": -0.0015
+    },
+    {
+      "iteration": 59,
+      "Mean reward": -2.6,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 60,
+      "Mean reward": -2.36,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 61,
+      "Mean reward": -1.95,
+      "Episode_Reward/collision": -0.0005,
+      "Episode_Reward/joint_velocity": -0.0027
+    },
+    {
+      "iteration": 62,
+      "Mean reward": -1.68,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 63,
+      "Mean reward": -1.25,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0016
+    },
+    {
+      "iteration": 64,
+      "Mean reward": -0.42,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 65,
+      "Mean reward": -0.13,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0007
+    },
+    {
+      "iteration": 66,
+      "Mean reward": 0.22,
+      "Episode_Reward/collision": -0.0,
+      "Episode_Reward/joint_velocity": -0.0105
+    },
+    {
+      "iteration": 67,
+      "Mean reward": -0.29,
+      "Episode_Reward/collision": -0.0225,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 68,
+      "Mean reward": -0.11,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 69,
+      "Mean reward": -0.18,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 70,
+      "Mean reward": 0.31,
+      "Episode_Reward/collision": -0.0005,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 71,
+      "Mean reward": 0.16,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 72,
+      "Mean reward": 0.58,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0136
+    },
+    {
+      "iteration": 73,
+      "Mean reward": 0.51,
+      "Episode_Reward/collision": -0.0072,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 74,
+      "Mean reward": 0.64,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 75,
+      "Mean reward": 0.67,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.003
+    },
+    {
+      "iteration": 76,
+      "Mean reward": 1.54,
+      "Episode_Reward/collision": -0.0027,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 77,
+      "Mean reward": 2.22,
+      "Episode_Reward/collision": -0.0008,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 78,
+      "Mean reward": 2.73,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 79,
+      "Mean reward": 2.92,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0015
+    },
+    {
+      "iteration": 80,
+      "Mean reward": 2.76,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0092
+    },
+    {
+      "iteration": 81,
+      "Mean reward": 3.96,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 82,
+      "Mean reward": 5.17,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 83,
+      "Mean reward": 4.51,
+      "Episode_Reward/collision": -0.0052,
+      "Episode_Reward/joint_velocity": -0.003
+    },
+    {
+      "iteration": 84,
+      "Mean reward": 4.59,
+      "Episode_Reward/collision": -0.0021,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 85,
+      "Mean reward": 4.63,
+      "Episode_Reward/collision": -0.0139,
+      "Episode_Reward/joint_velocity": -0.0045
+    },
+    {
+      "iteration": 86,
+      "Mean reward": 5.51,
+      "Episode_Reward/collision": -0.0028,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 87,
+      "Mean reward": 5.48,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0079
+    },
+    {
+      "iteration": 88,
+      "Mean reward": 5.1,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0011
+    },
+    {
+      "iteration": 89,
+      "Mean reward": 5.35,
+      "Episode_Reward/collision": -0.0048,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 90,
+      "Mean reward": 5.17,
+      "Episode_Reward/collision": -0.0059,
+      "Episode_Reward/joint_velocity": -0.0117
+    },
+    {
+      "iteration": 91,
+      "Mean reward": 4.84,
+      "Episode_Reward/collision": -0.0341,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 92,
+      "Mean reward": 4.42,
+      "Episode_Reward/collision": -0.01,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 93,
+      "Mean reward": 5.15,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 94,
+      "Mean reward": 5.21,
+      "Episode_Reward/collision": -0.0042,
+      "Episode_Reward/joint_velocity": -0.0026
+    },
+    {
+      "iteration": 95,
+      "Mean reward": 5.75,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 96,
+      "Mean reward": 5.58,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 97,
+      "Mean reward": 6.12,
+      "Episode_Reward/collision": -0.001,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 98,
+      "Mean reward": 6.94,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0012
+    },
+    {
+      "iteration": 99,
+      "Mean reward": 8.48,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 100,
+      "Mean reward": 8.97,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 101,
+      "Mean reward": 7.99,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 102,
+      "Mean reward": 8.58,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 103,
+      "Mean reward": 8.96,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 104,
+      "Mean reward": 8.99,
+      "Episode_Reward/collision": -0.0011,
+      "Episode_Reward/joint_velocity": -0.0011
+    },
+    {
+      "iteration": 105,
+      "Mean reward": 8.02,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 106,
+      "Mean reward": 8.15,
+      "Episode_Reward/collision": -0.001,
+      "Episode_Reward/joint_velocity": -0.0051
+    },
+    {
+      "iteration": 107,
+      "Mean reward": 9.53,
+      "Episode_Reward/collision": -0.0008,
+      "Episode_Reward/joint_velocity": -0.0025
+    },
+    {
+      "iteration": 108,
+      "Mean reward": 10.94,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 109,
+      "Mean reward": 10.02,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 110,
+      "Mean reward": 10.2,
+      "Episode_Reward/collision": -0.0009,
+      "Episode_Reward/joint_velocity": -0.0011
+    },
+    {
+      "iteration": 111,
+      "Mean reward": 9.63,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0011
+    },
+    {
+      "iteration": 112,
+      "Mean reward": 9.95,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 113,
+      "Mean reward": 11.03,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 114,
+      "Mean reward": 11.29,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 115,
+      "Mean reward": 10.37,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 116,
+      "Mean reward": 10.39,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 117,
+      "Mean reward": 10.34,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0008
+    },
+    {
+      "iteration": 118,
+      "Mean reward": 11.15,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 119,
+      "Mean reward": 11.51,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 120,
+      "Mean reward": 11.25,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 121,
+      "Mean reward": 12.82,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 122,
+      "Mean reward": 13.75,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 123,
+      "Mean reward": 14.0,
+      "Episode_Reward/collision": -0.0004,
+      "Episode_Reward/joint_velocity": -0.0015
+    },
+    {
+      "iteration": 124,
+      "Mean reward": 13.84,
+      "Episode_Reward/collision": -0.0003,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 125,
+      "Mean reward": 14.22,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 126,
+      "Mean reward": 13.86,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 127,
+      "Mean reward": 14.41,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 128,
+      "Mean reward": 14.26,
+      "Episode_Reward/collision": -0.0032,
+      "Episode_Reward/joint_velocity": -0.0026
+    },
+    {
+      "iteration": 129,
+      "Mean reward": 13.45,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 130,
+      "Mean reward": -4528.47,
+      "Episode_Reward/collision": -91.7668,
+      "Episode_Reward/joint_velocity": -617.8246
+    },
+    {
+      "iteration": 131,
+      "Mean reward": -4529.31,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0011
+    },
+    {
+      "iteration": 132,
+      "Mean reward": -4529.13,
+      "Episode_Reward/collision": -0.0003,
+      "Episode_Reward/joint_velocity": -0.0015
+    },
+    {
+      "iteration": 133,
+      "Mean reward": -4529.65,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 134,
+      "Mean reward": -4529.31,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    },
+    {
+      "iteration": 135,
+      "Mean reward": -4529.19,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.0009
+    },
+    {
+      "iteration": 136,
+      "Mean reward": -4529.18,
+      "Episode_Reward/collision": 0.0,
+      "Episode_Reward/joint_velocity": -0.001
+    }
+  ],
+  "spike_iteration": 130,
+  "interpretation": "Joint-velocity and collision penalties spike in the same update as the return drop. The rolling mean retains that outlier after per-term logs return to their usual range. The exact physical failure state was not captured for every arena.",
+  "scope": "This late outlier cannot explain the absence of goal completions before update130."
+}
