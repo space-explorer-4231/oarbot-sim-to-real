@@ -14,8 +14,27 @@
   },
   "scope": "single-seed whole-body lifting with a separately logged reaching lesson; pushing and actor BPTT are not run",
   "source_commit": "e52a7ab8c54109a75a5defa1ef0b609ddf219ded",
-  "stages": [],
+  "stages": [
+    {
+      "stage": "ppo",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_seconds": 10949.422963302117,
+      "minimum_available_gib": 66.32839584350586
+    },
+    {
+      "stage": "eval_in_distribution",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_seconds": 10.005214613862336,
+      "minimum_available_gib": 115.61946487426758
+    }
+  ],
   "completed": false,
-  "running": "ppo",
-  "updated_utc": "2026-12-04T00:05:26.530563+00:00"
+  "running": null,
+  "updated_utc": "2026-12-04T03:08:05.986884+00:00",
+  "training_run": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526",
+  "checkpoint": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526/model_136_interrupted.pt",
+  "evaluation": {},
+  "error": "eval_in_distribution failed or stopped: {'stage': 'eval_in_distribution', 'exit_code': 1, 'stop_reason': None, 'wall_seconds': 10.005214613862336, 'minimum_available_gib': 115.61946487426758}"
 }

@@ -1,0 +1,82 @@
+{
+  "sha256": "f5672098df34e1f62d8e499db09d3f461731a46c736f36fe14e0735e0cffd150",
+  "num_envs": 256,
+  "rows": 1947,
+  "excluded": {
+    "partial_warm_start": 256
+  },
+  "all_complete": {
+    "episodes": 1691,
+    "outcomes": {
+      "failure": 280,
+      "timeout": 1411
+    },
+    "successes": 0,
+    "reach_subtask_successes": 0,
+    "success_rate": 0.0,
+    "wilson_95_descriptive": [
+      2.168404344971009e-19,
+      0.002266559388609181
+    ],
+    "median_min_tool_error_m": 0.1271207183599472,
+    "median_episode_seconds": 20.0,
+    "collision_frame_fraction": 0.0010330061459221799
+  },
+  "by_mode": {
+    "lift": {
+      "episodes": 1691,
+      "outcomes": {
+        "failure": 280,
+        "timeout": 1411
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        2.168404344971009e-19,
+        0.002266559388609181
+      ],
+      "median_min_tool_error_m": 0.1271207183599472,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.0010330061459221799
+    },
+    "push": {
+      "episodes": 0,
+      "outcomes": {},
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": null,
+      "wilson_95_descriptive": null,
+      "median_min_tool_error_m": null,
+      "median_episode_seconds": null,
+      "collision_frame_fraction": 0.0
+    }
+  },
+  "by_mode_and_start_stage": {
+    "lift/stage0": {
+      "episodes": 1691,
+      "outcomes": {
+        "failure": 280,
+        "timeout": 1411
+      },
+      "successes": 0,
+      "reach_subtask_successes": 0,
+      "success_rate": 0.0,
+      "wilson_95_descriptive": [
+        2.168404344971009e-19,
+        0.002266559388609181
+      ],
+      "median_min_tool_error_m": 0.1271207183599472,
+      "median_episode_seconds": 20.0,
+      "collision_frame_fraction": 0.0010330061459221799
+    }
+  },
+  "max_recorded_control_step": 8787,
+  "stage_labels_inferred_from_legacy_clock": false,
+  "cautions": [
+    "Training episodes are not held-out evaluation.",
+    "Wilson intervals describe episode counts under an independence assumption; they do not replace multiple training seeds.",
+    "A low reaching error is not a completed grasp, lift or push.",
+    "Absent episode data cannot establish a success rate."
+  ]
+}
