@@ -12,8 +12,31 @@
   },
   "source_commit": "cd387237de3493f0c9044def48afa87f8388723e",
   "scope": "Simulation demonstration teacher -> camera/internal student -> PPO refinement; not pure PPO or a BPTT result",
-  "running": "waiting_previous",
+  "running": null,
   "completed": false,
-  "stages": [],
-  "updated_utc": "2026-12-04T01:12:22.599228+00:00"
+  "stages": [
+    {
+      "stage": "demonstrations",
+      "command": [
+        "bash",
+        "scripts/run.sh",
+        "demo",
+        "--num_envs",
+        "8",
+        "--batches",
+        "8",
+        "--seed",
+        "742",
+        "--output",
+        "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_201222_demonstration_followup/demonstrations"
+      ],
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_seconds": 8.003907414153218,
+      "minimum_available_gib": 116.26412582397461
+    }
+  ],
+  "updated_utc": "2026-12-04T03:08:21.013005+00:00",
+  "previous_checkpoint": "/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/logs/rsl_rl/oarbot_iteration_1_research/2026-12-03_19-05-33_lift_pilot_hires256_s42_20261203_190526/model_136_interrupted.pt",
+  "error": "demonstrations failed/stopped: {'stage': 'demonstrations', 'command': ['bash', 'scripts/run.sh', 'demo', '--num_envs', '8', '--batches', '8', '--seed', '742', '--output', '/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_201222_demonstration_followup/demonstrations'], 'exit_code': 1, 'stop_reason': None, 'wall_seconds': 8.003907414153218, 'minimum_available_gib': 116.26412582397461}"
 }

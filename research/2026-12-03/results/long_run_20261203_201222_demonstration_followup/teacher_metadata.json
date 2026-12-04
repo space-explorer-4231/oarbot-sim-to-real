@@ -1,0 +1,49 @@
+{
+  "classification": "privileged simulator teacher demonstrations for imitation; not learned task success",
+  "started_utc": "2026-12-04T03:08:14.323305+00:00",
+  "seed": 742,
+  "num_envs": 8,
+  "batches": 8,
+  "episode_seconds": 20,
+  "policy_contract": {
+    "version": 5,
+    "joint_observations": "ros2_exported_fingers_v1",
+    "arm_mapping": "ready_centered_cubic_v1",
+    "arm_local_scale": 0.5,
+    "arm_speed_factor": 0.5,
+    "base_speed": 0.2,
+    "yaw_rate": 0.4,
+    "targets": "hsv_component_v1",
+    "fresh_camera_history": true,
+    "lesson_instruction": "reach_or_full_lift_v1",
+    "actuator_calibration": "hidden_after_reference_v1",
+    "cameras": {
+      "room_rgb": [
+        640,
+        360,
+        0.06666666666666667
+      ],
+      "room_depth": [
+        320,
+        288,
+        0.06666666666666667
+      ],
+      "wrist_rgb": [
+        160,
+        90,
+        0.06666666666666667
+      ],
+      "wrist_depth": [
+        128,
+        128,
+        0.06666666666666667
+      ]
+    }
+  },
+  "student_inputs": "existing actor observation only: both RGB-D devices, available joint states, controller memory",
+  "teacher_inputs": "simulator cube/base/riser transforms, numerical IK and joint tracking",
+  "randomization": "existing near-start distribution, friction/calibration/sensor noise retained",
+  "selection": "successful contact lifts within20s only; every attempted demonstration is reported",
+  "source_sha256": "cf1cd319f47b4e64e020e81a42ba248db85aabb04dddc9beb0c1769337c1d8a7",
+  "attempts": []
+}

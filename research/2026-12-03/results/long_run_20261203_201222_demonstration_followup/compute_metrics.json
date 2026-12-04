@@ -1,0 +1,19 @@
+{
+  "bin_seconds": 60,
+  "description": "Means within observed one-minute bins; averages in compute_summary are time-weighted from original samples",
+  "rows": [
+    {
+      "elapsed_minutes": 0.08334064515074716,
+      "phase": null,
+      "project_nvidia_reported_memory_gib": 0.927734375,
+      "project_process_rss_gib": 0.7786089579264323,
+      "system_available_gib": 117.6340700785319,
+      "system_total_minus_available_gib": 4.0534718831380205,
+      "gpu_utilization_gpu": 0.0,
+      "system_cpu_busy_percent": 3.8578841725150363,
+      "gpu_power_draw": 8.226666666666667,
+      "gpu_temperature_gpu": 47.666666666666664,
+      "gpu_clocks_sm": 942.3333333333334
+    }
+  ]
+}

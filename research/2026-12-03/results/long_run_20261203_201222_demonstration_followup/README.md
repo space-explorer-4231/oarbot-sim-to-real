@@ -1,6 +1,6 @@
 # Demonstration warm start and PPO refinement
 
-Queued; waiting for the preceding pilot and its evaluations to finish.
+Pipeline stopped before completion.
 
 Source commit: `cd387237de3493f0c9044def48afa87f8388723e`.
 
@@ -24,7 +24,8 @@ These factors change together. Results cannot identify which factor caused any d
 
 ## Demonstration collection
 
-No completed demonstration report is available.
+Teacher contact-lift successes: **0/0** attempted demonstrations.
+These are scripted teacher outcomes, not learned successes. Successful examples within the 20-second limit are retained for supervision; failed attempts remain in the report.
 
 ## Frozen learned-policy results
 
@@ -43,6 +44,11 @@ One training seed and correlated episodes do not establish general reliability, 
 
 | Phase | Wall seconds | Result |
 | --- | ---: | --- |
+| demonstrations | 8.0 | exit 1; normal |
+
+[Measured GPU/shared memory, utilization, power and temperature](COMPUTE.md).
+
+Stop/error: `demonstrations failed/stopped: {'stage': 'demonstrations', 'command': ['bash', 'scripts/run.sh', 'demo', '--num_envs', '8', '--batches', '8', '--seed', '742', '--output', '/home/zalewm3/isaac_lab/research_20261203_repo/research/2026-12-03/iteration_1_candidate/verification/research_sessions/20261203_201222_demonstration_followup/demonstrations'], 'exit_code': 1, 'stop_reason': None, 'wall_seconds': 8.003907414153218, 'minimum_available_gib': 116.26412582397461}`.
 
 ## Scope and credit
 
